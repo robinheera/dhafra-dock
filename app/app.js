@@ -11,7 +11,14 @@
     TEAM_WHATSAPP: '',   // team WhatsApp in international format, digits only, e.g. 9715XXXXXXXX
     // Shared mode: paste the firebaseConfig object from the Firebase console here, for example
     // FIREBASE: { apiKey: '...', authDomain: '...', projectId: '...', appId: '...' },
-    FIREBASE: null,
+    FIREBASE: {
+  apiKey: "AIzaSyAhiG1urKOzQU1McIGjULcAxZyVirlZuEA",
+  authDomain: "dhafra-dock.firebaseapp.com",
+  projectId: "dhafra-dock",
+  storageBucket: "dhafra-dock.firebasestorage.app",
+  messagingSenderId: "291821195665",
+  appId: "1:291821195665:web:5d0b2a66e191e4b8f8ca30"
+    },
     VEHICLES: ['buggy', 'quad', '4x4', 'moto', 'caravan'],
     LOCATIONS: ['liwa', 'mz'],
     // Prices in AED, from your survey results. null = "price to be confirmed", 0 = free.

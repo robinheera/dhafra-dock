@@ -1,6 +1,6 @@
 /* Dhafra Dock: keeps a copy of the app so it opens with a weak signal in the desert. */
-var CACHE = 'dhafra-dock-v3';
-var FILES = ['./', 'index.html', 'app.css', 'app.js', 'i18n.js', 'cloud.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+var CACHE = 'dhafra-dock-v4';
+var FILES = ['./', 'index.html', 'app.css', 'app.js', 'i18n.js', 'names.js', 'cloud.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).catch(function () {}));
   self.skipWaiting();

@@ -89,6 +89,10 @@ input[type=tel] { direction: ltr; }
 .option .o-icon svg { width: 22px; height: 22px; }
 .option b { display: block; }
 .option small { color: var(--muted); }
+/* directions to a place, opens Google Maps */
+.dir-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--teal); text-decoration: none; }
+.dir-link svg { width: 15px; height: 15px; flex: none; }
+.loc-dir { display: flex; flex-direction: column; gap: 2px; }
 .option:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
 .option.check::after { content: ""; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); margin-inline-start: auto; flex: none; align-self: center; background: var(--card); }
 .option.check:has(input:checked)::after { border-color: var(--brand); background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat; }

@@ -95,10 +95,10 @@ Rescue apps answer emergencies. Dhafra Dock keeps visitors' vehicles in Liwa, re
 | Buggy rental companies, mostly around Dubai | Rent out their own vehicles | Owners keep their own vehicles, stored and prepared in Liwa |
 | City storage yards, such as [Dubai RTA's yard for caravans, boats and trailers](https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/launching-al-ruwayyah-yard-to-streamline-parking-for-caravans-boats-and-trailers) | Parking in the city | Storage at the desert, with preparation and delivery to the camp |
 
-## AI tools used
-
-- Claude (Anthropic): planning, research and code drafting.
 
 ## Team
 
-Add each team member's name and role here.
+Consists of three members:
+1. Robin Heera
+2. Mohammed Nahyan Ashraf
+3. Jeriah Daniel Stephenson

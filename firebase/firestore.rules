@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// Security rules for Dhafra Dock's shared mode.
+// Paste this into Firebase console > Firestore Database > Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isHost() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(me()))
+        && get(/databases/$(database)/documents/users/$(me())).data.role == 'host';
+    }
+    // a visitor creates their own request; it always keeps the same owner
+    function ownNew() { return signedIn() && request.resource.data.userId == me(); }
+    function sameOwner() { return request.resource.data.userId == resource.data.userId; }
+    function ownerOrHost() { return signedIn() && (resource.data.userId == me() || isHost()); }
+
+    // People. Anyone signed in can see names and phone numbers, so hosts and visitors can call each other.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && me() == uid && request.resource.data.role in ['visitor', 'host'];
+      allow update: if signedIn() && me() == uid && request.resource.data.role == resource.data.role;
+      allow delete: if signedIn() && me() == uid;
+    }
+
+    // Requests. Visitors create their own. The visitor or a host can update them. Only the visitor deletes.
+    match /storage/{id} {
+      allow read: if signedIn();
+      allow create: if ownNew();
+      allow update: if ownerOrHost() && sameOwner();
+      allow delete: if signedIn() && resource.data.userId == me();
+    }
+    match /tyres/{id} {
+      allow read: if signedIn();
+      allow create: if ownNew();
+      allow update: if ownerOrHost() && sameOwner();
+      allow delete: if signedIn() && resource.data.userId == me();
+    }
+    match /rescues/{id} {
+      allow read: if signedIn();
+      allow create: if ownNew();
+      allow update: if ownerOrHost() && sameOwner();
+      allow delete: if signedIn() && resource.data.userId == me();
+    }
+
+    // Photo check-ins. Only hosts add them. The host who took a photo, or the vehicle's owner, can delete it.
+    match /photos/{id} {
+      allow read: if signedIn();
+      allow create: if isHost() && request.resource.data.by == me();
+      allow update: if false;
+      allow delete: if signedIn() && (resource.data.by == me()
+        || get(/databases/$(database)/documents/storage/$(resource.data.bookingId)).data.userId == me());
+    }
+  }
+}

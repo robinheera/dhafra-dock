@@ -7,15 +7,93 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
     function me() { return request.auth.uid; }
-    function isHost() {
+    function roleIs(r) {
       return signedIn()
         && exists(/databases/$(database)/documents/users/$(me()))
-        && get(/databases/$(database)/documents/users/$(me())).data.role == 'host';
+        && get(/databases/$(database)/documents/users/$(me())).data.role == r;
     }
-    // a visitor creates their own request; it always keeps the same owner
-    function ownNew() { return signedIn() && request.resource.data.userId == me(); }
+    function isHost() { return roleIs('host'); }
+    function isOwner() { return resource.data.userId == me(); }
     function sameOwner() { return request.resource.data.userId == resource.data.userId; }
-    function ownerOrHost() { return signedIn() && (resource.data.userId == me() || isHost()); }
+    function ownerOrHost() { return signedIn() && (isOwner() || isHost()); }
+    // the fields this update changes
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    function reviewFields() { return ['rating', 'ratedAt', 'review', 'reviewedAt']; }
+    // set once when a visitor books: the points voucher, the business they chose (toHostId),
+    // the recovery option (kind), and on older requests the host they asked first
+    function bookingFields() { return ['pointsUsed', 'voucherAed', 'askHostId', 'askUntil', 'toHostId', 'kind']; }
+    // the agreed price: set when the visitor books, or by the host who takes a request sent to everyone
+    function priceFields() { return ['priceAed', 'listAed', 'offerPct']; }
+
+    // A visitor creates their own request. It starts with no host and no review.
+    // A request sent to one business names a host account.
+    function cleanNew(firstStatus) {
+      return signedIn() && roleIs('visitor')
+        && request.resource.data.userId == me()
+        && request.resource.data.status == firstStatus
+        && !request.resource.data.keys().hasAny(reviewFields().concat(['hostId', 'helperId', 'declinedAt']))
+        && (!request.resource.data.keys().hasAny(['toHostId'])
+          || get(/databases/$(database)/documents/users/$(request.resource.data.toHostId)).data.role == 'host')
+        && (!request.resource.data.keys().hasAny(['priceAed'])
+          || (request.resource.data.priceAed is number && request.resource.data.priceAed >= 0));
+    }
+    // Only a host takes a job, only for themselves, only while nobody has it,
+    // and only if it was sent to every business or to them.
+    function providerOk(provider) {
+      return !changed().hasAny([provider])
+        || (isHost() && resource.data.get(provider, '') == '' && request.resource.data.get(provider, '') == me()
+          && resource.data.get('toHostId', '') in ['', me()]);
+    }
+    // The price is fixed once set. A host who takes a request that has no price yet adds theirs.
+    function priceOk(provider) {
+      return !changed().hasAny(priceFields())
+        || (isHost() && resource.data.get('priceAed', null) == null
+          && resource.data.get(provider, '') == '' && request.resource.data.get(provider, '') == me()
+          && request.resource.data.priceAed is number && request.resource.data.priceAed >= 0);
+    }
+    // The business a request was sent to can decline it while it waits, and change nothing else.
+    function declineOk(provider, firstStatus) {
+      return isHost() && resource.data.get('toHostId', '') == me()
+        && resource.data.get(provider, '') == ''
+        && resource.data.status == firstStatus
+        && request.resource.data.status == 'declined'
+        && changed().hasOnly(['status', 'declinedAt']);
+    }
+    // The visitor can only cancel, or ask for a stored vehicle to be made ready.
+    // A host moves a job forward only once it is theirs.
+    function statusOk(visitorMay, provider, firstStatus) {
+      return !changed().hasAny(['status'])
+        || (isOwner() && request.resource.data.status in visitorMay)
+        || (isHost() && request.resource.data.get(provider, '') == me()
+          && !(request.resource.data.status in ['cancelled', 'declined']))
+        || declineOk(provider, firstStatus);
+    }
+    // A review is written only by the visitor who got the service, once the job is finished,
+    // about the host who did it: 1 to 5 stars and at most 300 characters.
+    function reviewOk(finished, provider) {
+      return !changed().hasAny(reviewFields())
+        || (isOwner()
+          && resource.data.status in finished
+          && resource.data.get(provider, '') != ''
+          && resource.data.get(provider, '') != me()
+          && request.resource.data.rating is number
+          && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+          && request.resource.data.get('review', '') is string
+          && request.resource.data.get('review', '').size() <= 300);
+    }
+    // Hosts never write reviews or vouchers, and nobody changes a voucher, the chosen business or the
+    // recovery option after booking.
+    function fixedFields() {
+      return !changed().hasAny(bookingFields())
+        && (isOwner() || !changed().hasAny(reviewFields()));
+    }
+    function updateOk(visitorMay, finished, provider, firstStatus) {
+      return ownerOrHost() && sameOwner() && fixedFields()
+        && providerOk(provider) && priceOk(provider) && statusOk(visitorMay, provider, firstStatus)
+        && reviewOk(finished, provider)
+        && (!changed().hasAny(['declinedAt']) || declineOk(provider, firstStatus));
+    }
 
     // People. Anyone signed in can see names and phone numbers, so hosts and visitors can call each other.
     match /users/{uid} {
@@ -25,24 +103,24 @@ service cloud.firestore {
       allow delete: if signedIn() && me() == uid;
     }
 
-    // Requests. Visitors create their own. The visitor or a host can update them. Only the visitor deletes.
+    // Requests. Visitors create their own and can delete them. Reviews sit on the request they are about.
     match /storage/{id} {
       allow read: if signedIn();
-      allow create: if ownNew();
-      allow update: if ownerOrHost() && sameOwner();
-      allow delete: if signedIn() && resource.data.userId == me();
+      allow create: if cleanNew('requested');
+      allow update: if updateOk(['cancelled', 'preparing'], ['ready'], 'hostId', 'requested');
+      allow delete: if signedIn() && isOwner();
     }
     match /tyres/{id} {
       allow read: if signedIn();
-      allow create: if ownNew();
-      allow update: if ownerOrHost() && sameOwner();
-      allow delete: if signedIn() && resource.data.userId == me();
+      allow create: if cleanNew('booked');
+      allow update: if updateOk(['cancelled'], ['done'], 'hostId', 'booked');
+      allow delete: if signedIn() && isOwner();
     }
     match /rescues/{id} {
       allow read: if signedIn();
-      allow create: if ownNew();
-      allow update: if ownerOrHost() && sameOwner();
-      allow delete: if signedIn() && resource.data.userId == me();
+      allow create: if cleanNew('open');
+      allow update: if updateOk(['cancelled'], ['done'], 'helperId', 'open');
+      allow delete: if signedIn() && isOwner();
     }
 
     // Photo check-ins. Only hosts add them. The host who took a photo, or the vehicle's owner, can delete it.

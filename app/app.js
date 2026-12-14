@@ -58,7 +58,8 @@
     // It weighs each business's price, distance and reviews. Every host starts from priorRating,
     // counted as priorWeight reviews, so one good review can't lift a host above many and a new
     // host isn't pushed down. Hosts within nearKm of each other count as equally close.
-    SMART_PICK: { priorRating: 4, priorWeight: 3, nearKm: 1 },
+    // farKm: the smart pick never suggests a business more than this many km farther than the nearest one
+    SMART_PICK: { priorRating: 4, priorWeight: 3, nearKm: 1, farKm: 50 },
     // Points for reviews: every review earns the same points, good or bad. voucherPoints buy voucherAed
     // off one storage or tyre booking. voucherPaidBy: 'team' (the team pays the host that amount)
     // or 'host' (the host gives the discount).
@@ -363,7 +364,8 @@
       var ds = h.dist === null || minD === null ? 0.5 : (minD + 2) / (h.dist + 2);
       return w.price * ps + w.dist * ds + w.rev * (h.score - 1) / 4;
     };
-    var best = list.slice().sort(function (a, b) {
+    var far = CONFIG.SMART_PICK.farKm, pool = list.filter(function (h) { return !far || h.dist === null || minD === null || h.dist <= minD + far; });
+    var best = pool.slice().sort(function (a, b) {
       return (value(b) - value(a)) || (b.jobs - a.jobs) || byDistance(a, b) || byPrice(a, b) || String(a.user.id).localeCompare(String(b.user.id));
     })[0];
     var others = list.filter(function (h) { return h !== best; });
@@ -409,6 +411,28 @@
     return p ? { name: p[lang] || p.en, lat: p.lat, lon: p.lon } : { name: t('pl.other'), lat: null, lon: null };
   }
   function hostShort(u) { return String(hostPlace(u).name).split(/[,،]/)[0]; }
+  // Where a storage or tyre request is: a named place, or a place the visitor typed ("Somewhere else"),
+  // with its map position if they shared their location. lat/lon are null when unknown.
+  function spotOf(kind, x) {
+    if ((kind === 'storage' ? x.location : x.point) === 'other') {
+      var has = hasCoords({ lat: x.placeLat, lon: x.placeLon });
+      return { name: String(x.placeName || '').trim() || t('pl.other'), lat: has ? Number(x.placeLat) : null, lon: has ? Number(x.placeLon) : null };
+    }
+    var p = kind === 'storage' ? locById(x.location) : pointById(x.point);
+    return p ? { name: p[lang] || p.en, lat: p.lat, lon: p.lon } : { name: kind === 'storage' ? locName(x.location) : pointName(x.point), lat: null, lon: null };
+  }
+  // directions to a spot, or a map search for its name when there is no map position
+  function spotUrl(sp) {
+    return sp.lat !== null ? dirUrl(sp) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.name);
+  }
+  // a place name without "Al", spaces or punctuation, so "Al Ain" and "al-ain" match
+  function normPlace(s) { return String(s || '').toLowerCase().replace(/^(al|ال)[\s-]*/, '').replace(/[^a-z0-9\u0600-\u06ff]/g, ''); }
+  // is a request at this host's place? (within 30 km, or the same place name when there is no map position)
+  function nearHost(sp, user) {
+    var hp = hostPlace(user);
+    if (sp.lat !== null && hp.lat !== null) return km(sp, hp) <= 30;
+    return !!normPlace(sp.name) && normPlace(sp.name) === normPlace(hp.name);
+  }
   function monthYear(s) { var d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString(locale(), { month: 'short', year: 'numeric' }); }
   function clock(s) { var d = new Date(s); return isNaN(d) ? '' : d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }); }
   function kindName(kind) { return t(kind === 'storage' ? 'rq.storage' : kind === 'tyres' ? 'rq.tyre' : 'rq.rescue'); }
@@ -458,13 +482,22 @@
   function formContext(service) {
     var v = function (id) { var el = document.getElementById(id); return el ? el.value : null; };
     var radio = function (name) { var el = document.querySelector('input[name=' + name + ']:checked'); return el ? el.value : null; };
+    // "Somewhere else": distances from the visitor's shared location, named with what they typed
+    var typed = function (prefix) {
+      var nm = String(v(prefix + '-place') || '').replace(/\s+/g, ' ').trim();
+      return { place: placeLoc[prefix] || null, name: nm ? nm.split(/[,،]/)[0] : t('pv.you') };
+    };
     if (service === 'storage') {
       var loc = v('st-loc') || CONFIG.LOCATIONS[0].id, days = document.getElementById('st-days') ? readDays() : null;
-      return { place: locById(loc), name: shortLoc(loc), opt: { plan: v('st-plan') || planIds()[0], days: days } };
+      var sopt = { plan: v('st-plan') || planIds()[0], days: days };
+      if (loc === 'other') return Object.assign(typed('st'), { opt: sopt });
+      return { place: locById(loc), name: shortLoc(loc), opt: sopt };
     }
     if (service === 'tyre') {
+      var topt = radio('tyreSvc') || 'deflate';
+      if (radio('point') === 'other') return Object.assign(typed('ty'), { opt: topt });
       var pt = pointById(radio('point')) || CONFIG.TYRE_POINTS[0];
-      return { place: pt, name: String(pt[lang] || pt.en).split(/[,،]/)[0], opt: radio('tyreSvc') || 'deflate' };
+      return { place: pt, name: String(pt[lang] || pt.en).split(/[,،]/)[0], opt: topt };
     }
     return { place: rescueLoc, name: t('pv.you'), opt: radio('rsKind') || 'pull' };
   }
@@ -647,7 +680,7 @@
   // ---------------- routing ----------------
   function go(path) { if (location.hash === '#/' + path) render(); else location.hash = '#/' + path; }
   function route() { return (location.hash || '').replace(/^#\/?/, '').split('/'); }
-  window.addEventListener('hashchange', function () { deleteArmed = false; nameEditArmed = false; nameTyped = {}; pricesDirty = false; render(true); });
+  window.addEventListener('hashchange', function () { deleteArmed = false; nameEditArmed = false; nameTyped = {}; pricesDirty = false; delete placeLoc.st; delete placeLoc.ty; render(true); });
 
   // keep typed values when the language is switched
   function snapshot() {
@@ -676,6 +709,7 @@
     app.querySelectorAll('select[data-veh]').forEach(syncVehicle);
     var loc = document.getElementById('st-loc');
     if (loc) setLocDir(loc.value);
+    syncTyrePlace();
     syncPlan(false);
     refreshPrices();
   }
@@ -910,6 +944,26 @@
       '<p class="small" id="' + prefix + '-place-status" style="margin:8px 0 4px;color:var(--green);font-weight:600">' + esc(had ? t('pl.located') : '') + '</p>' +
       '<p class="small muted" style="margin:0 0 14px">' + esc(t('pl.locateHint')) + '</p></div>';
   }
+  // On the storage and tyre forms: the name of the place the visitor typed, and their location if they share it
+  function visitorPlaceBox(prefix, hintKey) {
+    return '<div id="' + prefix + '-place-other" hidden>' +
+      '<label class="field"><span>' + esc(t('pl.vName')) + '</span><input type="text" id="' + prefix + '-place" maxlength="60" aria-required="true" placeholder="' + esc(t('pl.vNamePh')) + '"></label>' +
+      '<button class="btn ghost block" type="button" data-act="place-locate" data-v="' + prefix + '">' + icon('pin') + esc(t('pl.locate')) + '</button>' +
+      '<p class="small" id="' + prefix + '-place-status" style="margin:8px 0 4px;color:var(--green);font-weight:600">' + esc(placeLoc[prefix] ? t('pl.located') : '') + '</p>' +
+      '<p class="small muted" style="margin:0 0 14px">' + esc(t(hintKey)) + '</p></div>';
+  }
+  function syncTyrePlace() {
+    var box = document.getElementById('ty-place-other'), el = document.querySelector('input[name=point]:checked');
+    if (box) box.hidden = !el || el.value !== 'other';
+  }
+  // the place a visitor typed: { placeName, placeLat?, placeLon? }, or null after showing the error
+  function readVisitorPlace(prefix) {
+    var box = document.getElementById(prefix + '-place'), name = box.value.replace(/\s+/g, ' ').trim();
+    if (!name) { document.getElementById('err').textContent = t('err.vPlace'); box.focus(); return null; }
+    var out = { placeName: name }, g = placeLoc[prefix];
+    if (g) { out.placeLat = Math.round(g.lat * 1e5) / 1e5; out.placeLon = Math.round(g.lon * 1e5) / 1e5; }
+    return out;
+  }
   function syncPlace(sel) {   // show the "Somewhere else" boxes when it is chosen
     var box = document.getElementById(sel.getAttribute('data-place') + '-place-other');
     if (box) box.hidden = sel.value !== 'other';
@@ -924,17 +978,18 @@
     return { area: 'other', areaName: name, areaLat: g ? Math.round(g.lat * 1e5) / 1e5 : null, areaLon: g ? Math.round(g.lon * 1e5) / 1e5 : null };
   }
   function placeLocate(prefix) {
-    var st = document.getElementById(prefix + '-place-status');
+    var st = document.getElementById(prefix + '-place-status'), fail = prefix === 'st' || prefix === 'ty' ? 'pl.vLocFail' : 'pl.locFail';
     if (!st) return;
-    if (!navigator.geolocation) { st.style.color = 'var(--red)'; st.textContent = t('pl.locFail'); return; }
+    if (!navigator.geolocation) { st.style.color = 'var(--red)'; st.textContent = t(fail); return; }
     st.style.color = 'var(--muted)'; st.textContent = t('pl.locWait');
     navigator.geolocation.getCurrentPosition(function (pos) {
       placeLoc[prefix] = { lat: pos.coords.latitude, lon: pos.coords.longitude };
       var s2 = document.getElementById(prefix + '-place-status');
       if (s2) { s2.style.color = 'var(--green)'; s2.textContent = t('pl.located'); }
+      refreshPrices();   // distances from each business to this place
     }, function () {
       var s2 = document.getElementById(prefix + '-place-status');
-      if (s2) { s2.style.color = 'var(--red)'; s2.textContent = t('pl.locFail'); }
+      if (s2) { s2.style.color = 'var(--red)'; s2.textContent = t(fail); }
     }, { enableHighAccuracy: true, timeout: 12000 });
   }
   // A host's price boxes, one group per service. values: pricesOf(user), or the suggested prices.
@@ -1208,8 +1263,10 @@
       body: '<p class="muted">' + esc(t('st.lead')) + '</p><form data-form="storage" novalidate>' +
         vehicleField('st-vehicle', 'st.vehicle') +
         '<label class="field"><span>' + esc(t('st.nick')) + '</span><input type="text" id="st-nick" placeholder="' + esc(t('st.nickPh')) + '"></label>' +
-        '<label class="field"><span>' + esc(t('st.loc')) + '</span><select id="st-loc">' + options(locIds(), locName) + '</select>' +
+        '<label class="field"><span>' + esc(t('st.loc')) + '</span><select id="st-loc" data-place="st">' + options(locIds(), locName) +
+        '<option value="other">' + esc(t('pl.other')) + '</option></select>' +
         '<small class="hint loc-dir" id="st-loc-dir">' + dirLink(CONFIG.LOCATIONS[0]) + '<span>' + esc(t('st.locHint')) + '</span></small></label>' +
+        visitorPlaceBox('st', 'pl.vLocateHint') +
         '<label class="field"><span>' + esc(t('st.plan')) + '</span><select id="st-plan">' + options(planIds(), planOption) + '</select></label>' +
         '<label class="field" id="st-days-f" hidden><span>' + esc(t('st.days')) + '</span>' +
         '<input type="number" id="st-days" min="1" max="365" step="1" inputmode="numeric" aria-required="true">' +
@@ -1252,15 +1309,17 @@
     }
     var start = document.getElementById('st-start').value;
     if (!start) { document.getElementById('err').textContent = t('err.date'); return; }
+    var where = document.getElementById('st-loc').value, place = {};
+    if (where === 'other') { place = readVisitorPlace('st'); if (!place) return; }
     var chosen = chosenFor('storage', { plan: plan, days: days });
     if (!chosen) return;
     var voucher = voucherFor(chosen.priceAed);
     if (voucher === false) { document.getElementById('err').textContent = t('pt.noPrice'); return; }
     var b = Object.assign({
       id: uid(), userId: db.session,
-      nickname: document.getElementById('st-nick').value.trim(), location: document.getElementById('st-loc').value,
+      nickname: document.getElementById('st-nick').value.trim(), location: where,
       plan: plan, start: start, status: 'requested', created: now()
-    }, veh, chosen, voucher || {});
+    }, place, veh, chosen, voucher || {});
     if (days) b.days = days;
     db.storage.push(b); save();
     go('done/storage/' + b.id);
@@ -1271,7 +1330,7 @@
     if (!b) return screenHome(me());
     return {
       title: t('rd.title'), back: 'home',
-      body: '<div class="item"><div class="item-head"><div class="v-icon i-brand">' + icon('garage') + '</div><div class="grow"><b>' + esc(b.nickname || vehLabel(b)) + '</b><span class="meta">' + esc(locName(b.location)) + '</span></div>' + pill(b.status) + '</div></div>' +
+      body: '<div class="item"><div class="item-head"><div class="v-icon i-brand">' + icon('garage') + '</div><div class="grow"><b>' + esc(b.nickname || vehLabel(b)) + '</b><span class="meta">' + esc(spotOf('storage', b).name) + '</span></div>' + pill(b.status) + '</div></div>' +
         '<p class="muted">' + esc(t('rd.lead')) + '</p><form data-form="ready" data-id="' + esc(b.id) + '" novalidate>' +
         '<label class="field"><span>' + esc(t('rd.when')) + '</span><input type="date" id="rd-date" value="' + todayStr() + '" min="' + todayStr() + '"></label>' +
         '<label class="checkline"><input type="checkbox" id="rd-deliver"><span>' + esc(t('rd.deliver')) + '</span></label>' +
@@ -1293,7 +1352,8 @@
   function screenTyre() {
     var points = CONFIG.TYRE_POINTS.map(function (p, i) {
       return '<label class="option"><input type="radio" name="point" id="ty-' + p.id + '" value="' + p.id + '"' + (i === 0 ? ' checked' : '') + '><div class="o-icon">' + icon('pin') + '</div><div><b>' + esc(p[lang] || p.en) + '</b>' + dirLink(p) + '</div></label>';
-    }).join('');
+    }).join('') +
+      '<label class="option"><input type="radio" name="point" id="ty-other" value="other"><div class="o-icon">' + icon('pin') + '</div><div><b>' + esc(t('pl.other')) + '</b><small>' + esc(t('ty.otherD')) + '</small></div></label>';
     var services = ['deflate', 'inflate', 'both'].map(function (s, i) {
       var from = fromPrice('tyre', s);
       return '<label class="option"><input type="radio" name="tyreSvc" id="tys-' + s + '" value="' + s + '"' + (i === 0 ? ' checked' : '') + '><div><b>' + esc(t('ty.' + s)) + '</b>' + (from ? '<small>' + esc(from) + '</small>' : '') + '</div></label>';
@@ -1302,6 +1362,7 @@
       title: t('ty.title'), back: 'home',
       body: '<p class="muted">' + esc(t('ty.lead')) + '</p><form data-form="tyre" novalidate>' +
         '<label class="field"><span>' + esc(t('ty.point')) + '</span></label><div class="options" style="margin:-6px 0 6px">' + points + '</div>' +
+        visitorPlaceBox('ty', 'ty.otherHint') +
         '<p class="small muted" style="margin:0 0 16px">' + esc(t('ty.sample')) + '</p>' +
         '<label class="field"><span>' + esc(t('ty.service')) + '</span></label><div class="options" style="margin:-6px 0 16px">' + services + '</div>' +
         vehicleField('ty-vehicle', 'ty.vehicle', '4x4') +
@@ -1318,14 +1379,16 @@
     var when = document.getElementById('ty-when').value;
     if (!when) { document.getElementById('err').textContent = t('err.date'); return; }
     var service = document.querySelector('input[name=tyreSvc]:checked').value;
+    var point = document.querySelector('input[name=point]:checked').value, place = {};
+    if (point === 'other') { place = readVisitorPlace('ty'); if (!place) return; }
     var chosen = chosenFor('tyre', service);
     if (!chosen) return;
     var voucher = voucherFor(chosen.priceAed);
     if (voucher === false) { document.getElementById('err').textContent = t('pt.noPrice'); return; }
     var x = Object.assign({
-      id: uid(), userId: db.session, point: document.querySelector('input[name=point]:checked').value,
+      id: uid(), userId: db.session, point: point,
       service: service, when: when, status: 'booked', created: now()
-    }, veh, chosen, voucher || {});
+    }, place, veh, chosen, voucher || {});
     db.tyres.push(x); save();
     go('done/tyre/' + x.id);
   }
@@ -1395,13 +1458,16 @@
     if (kind === 'storage' || kind === 'ready') {
       lines.push(t('msg.type') + ': ' + (kind === 'ready' ? t('rd.title') : t('svc.storage.t')));
       lines.push(t('st.vehicle') + ': ' + vehLabel(x) + (x.nickname ? ' (' + x.nickname + ')' : ''));
-      lines.push(t('st.loc') + ': ' + locName(x.location));
+      var ssp = spotOf('storage', x);
+      lines.push(t('st.loc') + ': ' + ssp.name);
+      if (x.location === 'other' && ssp.lat !== null) lines.push(t('msg.location') + ': ' + mapsLink(ssp.lat, ssp.lon));
       if (kind === 'storage') { lines.push(t('msg.plan') + ': ' + bookingPlan(x)); lines.push(t('st.start') + ': ' + fmtDate(x.start)); }
       else { lines.push(t('msg.when') + ': ' + fmtDate(x.readyFor)); if (x.deliverTo) lines.push(t('rq.deliverTo', { c: x.deliverTo })); }
     } else if (kind === 'tyre') {
       lines.push(t('msg.type') + ': ' + t('svc.tyre.t') + ' (' + t('ty.' + x.service) + ')');
-      lines.push(t('msg.point') + ': ' + pointName(x.point));
-      if (pointById(x.point) && pointById(x.point).lat !== undefined) lines.push(t('msg.location') + ': ' + dirUrl(pointById(x.point)));
+      var tsp = spotOf('tyres', x);
+      lines.push(t('msg.point') + ': ' + tsp.name);
+      if (tsp.lat !== null) lines.push(t('msg.location') + ': ' + dirUrl(tsp));
       lines.push(t('ty.vehicle') + ': ' + vehLabel(x));
       lines.push(t('msg.when') + ': ' + fmtDateTime(x.when));
     } else if (kind === 'rescue') {
@@ -1466,7 +1532,7 @@
       if (b.status === 'declined') actions += '<a class="btn sm" href="#/storage">' + esc(t('pv.another')) + '</a>';
       if (host) actions += callBtn(host.phone);
     }
-    var meta = [locName(b.location), planTitle(b.plan, b.days)];
+    var meta = [spotOf('storage', b).name, planTitle(b.plan, b.days)];
     if (hostView && owner) meta.unshift(t('from', { n: nameOf(owner) }));
     if (!hostView && host) meta.push(t('rq.host', { n: nameOf(host) }) + (ratingText(host.id) ? ' ' + ratingText(host.id) : ''));
     var extra = '';
@@ -1477,8 +1543,8 @@
       (actions ? '<div class="btn-row">' + actions + '</div>' : '') + '</div>';
   }
   function tyreItem(x, hostView) {
-    var owner = userById(x.userId), host = userById(x.hostId), actions = '', pt = pointById(x.point);
-    if (x.status === 'booked' && pt && pt.lat !== undefined) actions += '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(dirUrl(pt)) + '">' + icon('pin') + esc(t('loc.dir')) + '</a>';
+    var owner = userById(x.userId), host = userById(x.hostId), actions = '', sp = spotOf('tyres', x);
+    if (x.status === 'booked' && (sp.lat !== null || x.point === 'other')) actions += '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(spotUrl(sp)) + '">' + icon('pin') + esc(t('loc.dir')) + '</a>';
     if (hostView) {
       if (!x.hostId && x.status === 'booked') actions = '<button class="btn teal sm" type="button" data-act="accept-tyre" data-id="' + esc(x.id) + '">' + esc(t('act.accept')) + '</button>' + declineBtn(x) + actions;
       if (x.hostId === db.session && x.status === 'booked') actions = '<button class="btn green sm" type="button" data-act="done-tyre" data-id="' + esc(x.id) + '">' + esc(t('act.done')) + '</button>' + actions;
@@ -1488,7 +1554,7 @@
       if (x.status === 'declined') actions += '<a class="btn teal sm" href="#/tyre">' + esc(t('pv.another')) + '</a>';
       if (host) actions += callBtn(host.phone);
     }
-    var meta = [pointName(x.point), fmtDateTime(x.when)];
+    var meta = [sp.name, fmtDateTime(x.when)];
     if (hostView && owner) meta.unshift(t('from', { n: nameOf(owner) }));
     if (!hostView && host) meta.push(t('rq.host', { n: nameOf(host) }) + (ratingText(host.id) ? ' ' + ratingText(host.id) : ''));
     return '<div class="item"><div class="item-head"><div class="v-icon i-teal">' + icon('tyre') + '</div><div class="grow"><b>' + esc(t('ty.' + x.service)) + '</b><span class="meta">' + esc(vehLabel(x) + ' · ' + meta.join(' · ')) + '</span></div>' + pill(x.status) + '</div>' +
@@ -1545,7 +1611,7 @@
     db.rescues.filter(function (x) {
       return x.status === 'open' && (x.toHostId ? x.toHostId === user.id : offers(user, 'rescue') && user.available);
     }).sort(byNewest).forEach(function (x) { newReq.push(rescueItem(x, true)); });
-    var nearFirst = function (a, b) { return (a.location === user.area ? 0 : 1) - (b.location === user.area ? 0 : 1) || byNewest(a, b); };
+    var nearFirst = function (a, b) { return (nearHost(spotOf('storage', a), user) ? 0 : 1) - (nearHost(spotOf('storage', b), user) ? 0 : 1) || byNewest(a, b); };
     // requests a visitor offered to another host first stay hidden until that host's time is up
     var vis = function (x) { return visibleTo(x, user); };
     var chosenFirst = function (a, b) {
@@ -1874,6 +1940,7 @@
     }
     if (e.target && e.target.id) autoName(e.target);
     if (e.target && e.target.id === 'st-days') showDaysTotal();
+    if (e.target && (e.target.id === 'st-place' || e.target.id === 'ty-place')) refreshPrices();
     if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-rv')) {
       var rid = e.target.getAttribute('data-rv');
       reviewDraft[rid] = Object.assign(reviewDraft[rid] || {}, { text: e.target.value, open: true });
@@ -1889,6 +1956,7 @@
     if (el.id === 'rd-deliver') document.getElementById('campField').hidden = !el.checked;
     if (el.hasAttribute('data-veh')) { syncVehicle(el); if (el.value === 'other') focusEl(el.id + '-other'); }
     if (el.id === 'st-loc') { setLocDir(el.value); refreshPrices(); }
+    if (el.name === 'point') { syncTyrePlace(); if (el.value === 'other') focusEl('ty-place'); }
     if (el.name === 'point' || el.name === 'tyreSvc' || el.name === 'rsKind') refreshPrices();
     if (el.id === 'st-plan') syncPlan(true);
     if (el.getAttribute('data-act') === 'avail') { var u = me(); if (u) { u.available = el.checked; save(); } }

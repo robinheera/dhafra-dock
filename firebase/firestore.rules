@@ -21,8 +21,12 @@ service cloud.firestore {
 
     function reviewFields() { return ['rating', 'ratedAt', 'review', 'reviewedAt']; }
     // set once when a visitor books: the points voucher, the business they chose (toHostId),
-    // the recovery option (kind), and on older requests the host they asked first
-    function bookingFields() { return ['pointsUsed', 'voucherAed', 'askHostId', 'askUntil', 'toHostId', 'kind']; }
+    // the recovery option (kind), where it is (a named place, or one the visitor typed with its
+    // map position), and on older requests the host they asked first
+    function bookingFields() {
+      return ['pointsUsed', 'voucherAed', 'askHostId', 'askUntil', 'toHostId', 'kind',
+        'location', 'point', 'placeName', 'placeLat', 'placeLon'];
+    }
     // the agreed price: set when the visitor books, or by the host who takes a request sent to everyone
     function priceFields() { return ['priceAed', 'listAed', 'offerPct']; }
 
@@ -82,8 +86,8 @@ service cloud.firestore {
           && request.resource.data.get('review', '') is string
           && request.resource.data.get('review', '').size() <= 300);
     }
-    // Hosts never write reviews or vouchers, and nobody changes a voucher, the chosen business or the
-    // recovery option after booking.
+    // Hosts never write reviews or vouchers, and nobody changes a voucher, the chosen business, the
+    // recovery option or the place after booking.
     function fixedFields() {
       return !changed().hasAny(bookingFields())
         && (isOwner() || !changed().hasAny(reviewFields()));

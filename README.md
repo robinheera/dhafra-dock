@@ -37,7 +37,7 @@ Many visitors who come to Liwa for off-roading and camping own dune buggies, qua
 | Sign up as a visitor, or as a host or helper who chooses their place (one of the named places, or **somewhere else**: they type its name and can share their location so visitors see how far they are), their services and **their own prices** (the form starts with suggested prices), with an optional opening offer. The name is asked in English and Arabic (the app fills in the second one), so it shows in the language on screen | Sign-up screens, Profile |
 | Vehicle storage booking for 2 days, 1 week, 1 month, the Liwa festival season or any number of days (each business can set a cheaper price for 1 month and the festival season), and "Get it ready" requests with delivery to the camp | Visitor home |
 | Tyre air point booking: let air out, pump air in, or both, each with every business's own price | Visitor home |
-| Named places in Liwa and Madinat Zayed, each with a Directions button that opens Google Maps | Storage and tyre forms |
+| Named places in Liwa and Madinat Zayed, each with a Directions button that opens Google Maps, or **somewhere else**: the visitor types the place (for example Al Ain) and can share their location, so the price list shows how far away each business is. For a tyre job somewhere else, the business comes to them, with directions to the shared location | Storage and tyre forms |
 | Vehicle types with "Other": the person types what the vehicle is | Every request form |
 | "Stuck in the sand?" recovery request that shares the phone's location, with **two options**: pull the vehicle out of the sand (cheaper), or pull it out and tow it to the nearest garage. The visitor picks a helper from the price list or sends it to every available helper. A reminder to call 999 or 998 first if anyone is hurt, and an optional backup recovery partner | Visitor home |
 | My requests: status, photo check-ins, a call button, and a review once the job is done | My requests |
@@ -119,10 +119,10 @@ The smart pick is a scoring rule, not a trained AI model, so anyone can check wh
 
 2. Give it a price score (the lowest price scores 1, a price twice as high scores 0.5) and a distance score (the nearest scores 1, further ones less).
 3. Add them up with weights. For storage and tyres: price 45%, reviews 35%, distance 20%. For recovery, where speed matters most: distance 50%, price 25%, reviews 25%.
-4. The highest total is suggested, with up to three reasons that are true compared with every other business: lowest price, a special offer, closest (by more than 1 km), best reviews, or most jobs done. If none of these stands out, the reason is "best mix of price, distance and reviews".
+4. Only businesses within 50 km of the nearest one can be suggested, so a cheap business far away is never suggested over a nearby one. The highest total is suggested, with up to three reasons that are true compared with every other business: lowest price, a special offer, closest (by more than 1 km), best reviews, or most jobs done. If none of these stands out, the reason is "best mix of price, distance and reviews".
 5. The visitor can sort the list by price, distance or reviews, and chooses any business. The request goes to that business only, who accepts or declines it.
 
-**Assumptions:** a village centre stands in for each business's exact location, and distance is a straight line, not a road route. The weights and numbers (4 stars, 3 reviews, 1 km) are starting values in `SMART_PICK` and `PICK_WEIGHTS` in `app/app.js`, to be tuned with real pilot data.
+**Assumptions:** a village centre stands in for each business's exact location (a business or visitor somewhere else can share their own), and distance is a straight line, not a road route. Without a shared location, a place somewhere else has no distance. The weights and numbers (4 stars, 3 reviews, 1 km, 50 km) are starting values in `SMART_PICK` and `PICK_WEIGHTS` in `app/app.js`, to be tuned with real pilot data.
 
 ---
 

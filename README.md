@@ -18,7 +18,7 @@ Dhafra Dock connects visitors who bring desert vehicles to Liwa with local hosts
 
 Many visitors who come to Liwa for off-roading and camping own dune buggies, quad bikes, caravans or camping trailers. They keep them in Abu Dhabi, Dubai or Al Ain and tow them for hours to Liwa and back on every trip. That makes each visit harder and more expensive, so they come less often and mostly in festival season. When they leave, everything they brought leaves with them, and Liwa families earn little from these regular visitors.
 
-- **Tyres:** tyres have to be let down before the dunes and pumped back up before the highway, and many visitors have no compressor, so they drive home on soft tyres.
+- **Tyres:** tyres have to be let down before the dunes and pumped back up before the highway, and many visitors have no compressor, so they drive home or to the nearest pump on soft tyres.
 - **Getting stuck:** vehicles get stuck in soft sand, and drivers without recovery gear or experience have to wait for help.
 - **Storage:** storing these vehicles is a recognised problem in the UAE. Dubai's RTA opened a 335-space yard for caravans, boats and trailers to reduce random parking ([RTA](https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/launching-al-ruwayyah-yard-to-streamline-parking-for-caravans-boats-and-trailers)), and Abu Dhabi City Municipality asks people not to leave vehicles and boats in public spaces ([WAM](https://www.wam.ae/en/article/c1w8zus-abu-dhabi-municipality-urges-public-not-abandon)).
 

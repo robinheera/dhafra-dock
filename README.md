@@ -41,7 +41,7 @@ Many visitors who come to Liwa for off-roading and camping own dune buggies, qua
 | Tyre air point booking: let air out, pump air in, or both, each with every business's own price | Visitor home |
 | Named places in Liwa and Madinat Zayed, each with a Directions button that opens Google Maps, or **somewhere else**: the visitor types the place (for example Al Ain) and can share their location, so the price list shows how far away each business is. For a tyre job somewhere else, the business comes to them, with directions to the shared location | Storage and tyre forms |
 | Vehicle types with "Other": the person types what the vehicle is | Every request form |
-| "Stuck in the sand?" recovery request that shares the phone's location, with **two options**: pull the vehicle out of the sand (cheaper), or pull it out and tow it to the nearest garage. The visitor picks a helper from the price list or sends it to every available helper. A reminder to call 999 or 998 first if anyone is hurt, and an optional backup recovery partner | Visitor home |
+| "Stuck in the sand?" recovery request that shares the phone's location, with **two options**: pull the vehicle out of the sand (cheaper), or pull it out and tow it to the nearest garage. The visitor picks a helper from the price list or sends it to every available helper. A reminder to call 999 or 998 first if anyone is hurt | Visitor home |
 | My requests: status, photo check-ins, a call button, and a review once the job is done | My requests |
 | **Verified reviews:** after a finished job, the visitor gives 1 to 5 stars and can add a few words. Only the visitor who got that service can review it, and they can edit their review later. Reviews show as "Verified booking" with no reviewer name | My requests, host Profile, `firebase/firestore.rules` |
 | **Price list:** every request form lists the businesses that offer the service, each with its own price for what the visitor picked, any offer, rating, distance and jobs done. It can be sorted by price, distance or reviews. The visitor chooses, the request goes to that business only, and they accept or decline it | Storage, tyre and recovery forms |
@@ -103,7 +103,7 @@ With only one phone (prototype mode), do the visitor steps, log out, then sign u
 |---|---|---|
 | Sign-up survey in UAE off-road and caravan groups (contact details removed) | Survey ready, results to be added | `docs/signup_form.md`, `proof/` |
 | At least 2 real people using the app (a visitor and a host on two phones) | Done: a tyre shop worker and a 4x4 owner from Al Ain tested it, and both are very likely to use it. The video shows the app before the changes we made from their feedback | `proof/testers/`, [test video](https://www.youtube.com/watch?v=UH3eGjff3qE) |
-| Activity summary and CSV from the app | To be added | `proof/dhafra_dock_activity.csv` |
+| The app's own record of the test | Done: the tester customer chose the tester business from the price list and booked tyre inflating for a 4x4 on 14 December, at AED 20 with the business's 20% offer. The business accepted it and marked it done | `proof/dhafra_dock_activity.csv` |
 
 ---
 
@@ -132,8 +132,8 @@ The smart pick is a scoring rule, not a trained AI model, so anyone can check wh
 
 | Today's option | What it does well | What it misses |
 |---|---|---|
-| **[UAE Rescue Group's app (إنقاذ الإمارات)](https://apps.apple.com/ae/app/id1455614366)** and volunteer teams such as **[BlueRex Offroad Rescue](https://gulfnews.com/uae/people/the-uae-couple-rescuing-stranded-drivers-for-free-and-how-theyve-helped-more-than-6000-vehicles-1.500672635)** | Free volunteer rescue anywhere in the UAE: the app shares your location and the nearest volunteer contacts you | Emergency rescue only: no storage or tyre points, and no income for Liwa locals. They stay the backup for emergencies |
-| **Recovery companies** such as **[Bada Zayed Recovery Service](https://carrecoverybadazayed.odoo.com)** | Paid 24/7 towing and desert recovery in the Western Region, including Liwa | No storage or tyre points. They can be listed in the app as the backup recovery partner |
+| **[UAE Rescue Group's app (إنقاذ الإمارات)](https://apps.apple.com/ae/app/id1455614366)** and volunteer teams such as **[BlueRex Offroad Rescue](https://gulfnews.com/uae/people/the-uae-couple-rescuing-stranded-drivers-for-free-and-how-theyve-helped-more-than-6000-vehicles-1.500672635)** | Free volunteer rescue anywhere in the UAE: the app shares your location and the nearest volunteer contacts you | Emergency rescue only: no storage or tyre points, and no income for Liwa locals |
+| **Recovery companies** such as **[Bada Zayed Recovery Service](https://carrecoverybadazayed.odoo.com)** | Paid 24/7 towing and desert recovery in the Western Region, including Liwa | No storage or tyre points |
 | **Tyre checkpoints at organised drives**, such as the **[KT Desert Drive](https://www.khaleejtimes.com/videos/kt-desert-drive-pay-extra-attention-to-the-tyres-before-cruising-up-the-dunes)** | Safe tyre pressure for that event's drivers | Only during the event |
 | **Buggy rental companies**, mostly around Dubai | Vehicles ready to ride | You ride their vehicles, not your own |
 | **City storage yards**, such as **[Dubai RTA's yard for caravans, boats and trailers](https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/launching-al-ruwayyah-yard-to-streamline-parking-for-caravans-boats-and-trailers)** | Organised parking in the city | Far from the desert, with no preparation or camp delivery |
@@ -158,7 +158,6 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 - In shared mode, signed-in users can see each other's names and phone numbers, so visitors and hosts can call each other. Only signed-in users can read anything, and the security rules stop people from changing other people's requests.
 - A visitor's location is shared only when they ask for recovery, or when they tap *Share my location* for a place somewhere else.
 - The activity CSV has no names or phone numbers, and survey results are published without contact details.
-- A backup recovery partner is listed only with their agreement.
 - Reviews show no reviewer name, only the stars, the words, the service and the month.
 
 ## Scalability and next steps
@@ -166,7 +165,6 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 - **More areas and tyre points:** add them in the settings at the top of `app/app.js`. No other code changes are needed.
 - **Real prices** from the survey and the first hosts.
 - **Licensed partners first:** start with garages that already have yards and a licence, then more Liwa families as the service grows.
-- **Volunteer teams as backup:** list a rescue team or recovery company as the backup partner in every area.
 
 ---
 
@@ -184,7 +182,7 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 ### 1. The app
 
 1. Turn on GitHub Pages for this repo (**Settings → Pages →** deploy from the `main` branch, root folder). The app appears at `https://robinheera.github.io/dhafra-dock/app/`.
-2. Fill in the settings at the top of `app/app.js`: the team WhatsApp number, the suggested starting prices in AED that a new business's price form starts with (`0` = free; storage has a price per day with cheaper 1-month and festival plans, the tyre service has one price per option, and recovery has `RESCUE_PRICES` for pulling out and for towing to a garage), the special-offer limit (`OFFERS`), the festival dates, the backup recovery partner (a name and phone number, only with their agreement), vehicle types, the areas and the tyre points (each with map coordinates).
+2. Fill in the settings at the top of `app/app.js`: the team WhatsApp number, the suggested starting prices in AED that a new business's price form starts with (`0` = free; storage has a price per day with cheaper 1-month and festival plans, the tyre service has one price per option, and recovery has `RESCUE_PRICES` for pulling out and for towing to a garage), the special-offer limit (`OFFERS`), the festival dates, vehicle types, the areas and the tyre points (each with map coordinates).
 3. All English and Arabic text is in `app/i18n.js`.
 
 To try it on a computer, run `python -m http.server` inside `app/` and open http://localhost:8000.
@@ -202,11 +200,7 @@ To try it on a computer, run `python -m http.server` inside `app/` and open http
 
 The free plan's daily limits are far above what a pilot needs. Photos are stored as small compressed images inside the database, so no paid storage is needed.
 
-### 3. Proof from the app
-
-Open **Profile → Activity summary**, take a screenshot, then press **Download activity** and save the file as `proof/dhafra_dock_activity.csv`.
-
-### 4. Sign-up survey
+### 3. Sign-up survey
 
 Make the Google Form from `docs/signup_form.md`. Before uploading the results to `proof/`, delete the contact details column.
 
@@ -231,7 +225,7 @@ firebase/
 docs/
   signup_form.md                   bilingual sign-up survey and group message
 
-proof/                             survey results (no contact details), tester videos, screenshots
+proof/                             the testers' feedback and the app's record of their booking (no names)
 partnership/                       where letters or emails from partners go
 ```
 

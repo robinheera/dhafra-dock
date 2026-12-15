@@ -51,9 +51,6 @@
     // Special offers: a host can take up to maxPct percent off all their prices, for example to win
     // their first customers. Hosts with fewer than newJobs finished jobs show as "New".
     OFFERS: { maxPct: 50, newJobs: 3 },
-    // Optional backup for recovery: a recovery company or rescue team that agreed to be listed.
-    // When both are filled in, visitors waiting for a helper see a button to call them.
-    BACKUP_RECOVERY: { name: '', phone: '' },
     // Smart pick (see README) only suggests a business and says why; the visitor always chooses.
     // It weighs each business's price, distance and reviews. Every host starts from priorRating,
     // counted as priorWeight reviews, so one good review can't lift a host above many and a new
@@ -226,14 +223,6 @@
   }
   function aed(n) { return t('price.aed', { p: Number(n).toLocaleString('en-US') }); }   // AED 1,750
   function priceText(v) { var n = priceNum(v); return n === null ? t('price.tbc') : n === 0 ? t('price.free') : aed(n); }
-  function backupPhone() {
-    var b = CONFIG.BACKUP_RECOVERY || {}, ph = String(b.phone || '').replace(/[^\d+]/g, '');
-    return b.name && ph ? ph : '';
-  }
-  function backupCall(cls) {
-    var ph = backupPhone();
-    return ph ? '<a class="btn ghost ' + cls + '" href="tel:' + esc(ph) + '">' + icon('phone') + esc(t('rs.callBackup', { n: CONFIG.BACKUP_RECOVERY.name })) + '</a>' : '';
-  }
   function hostRating(hostId) {
     var rs = reviewsOf(hostId);
     if (!rs.length) return null;
@@ -1513,7 +1502,6 @@
         '<div class="summary">' + esc(text) + '</div>' +
         (hostWa ? '<a class="btn block green" target="_blank" rel="noopener" href="' + esc(hostWa) + '">' + icon('send') + esc(t('ok.waHost', { n: nameOf(host) })) + '</a>' +
           '<p class="small muted" style="text-align:center;margin:8px 0 14px">' + esc(t('ok.waHostHint')) + '</p>' : '') +
-        (kind === 'rescue' && backupPhone() ? '<div class="notice teal">' + icon('info') + '<span>' + esc(t('rs.backup', { n: CONFIG.BACKUP_RECOVERY.name })) + '</span></div>' + backupCall('block') + '<div style="height:12px"></div>' : '') +
         (wa ? '<a class="btn block green" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(text) + '">' + esc(t('ok.wa')) + '</a><p class="small muted" style="text-align:center;margin-top:8px">' + esc(t('ok.waHint')) + '</p>'
           : (CLOUD_ON ? '' : '<div class="notice teal">' + icon('info') + '<span>' + esc(t('ok.live')) + '</span></div>')) +
         '<div class="btn-row"><a class="btn ghost" style="flex:1" href="#/requests">' + esc(t('ok.view')) + '</a><a class="btn ghost" style="flex:1" href="#/home">' + esc(t('ok.back')) + '</a></div>'
@@ -1609,8 +1597,8 @@
       if (x.status === 'onway' && x.helperId === db.session) actions = '<button class="btn green sm" type="button" data-act="done-rescue" data-id="' + esc(x.id) + '">' + esc(t('act.done')) + '</button>' + actions;
       if (owner && x.status !== 'done') actions += callBtn(owner.phone);
     } else {
-      if (x.status === 'open') actions += waBtn('rescue', x) + '<button class="btn ghost sm" type="button" data-act="cancel-rescue" data-id="' + esc(x.id) + '">' + esc(t('rq.cancel')) + '</button>' + backupCall('sm');
-      if (x.status === 'declined') actions += '<a class="btn red sm" href="#/rescue">' + esc(t('pv.another')) + '</a>' + backupCall('sm');
+      if (x.status === 'open') actions += waBtn('rescue', x) + '<button class="btn ghost sm" type="button" data-act="cancel-rescue" data-id="' + esc(x.id) + '">' + esc(t('rq.cancel')) + '</button>';
+      if (x.status === 'declined') actions += '<a class="btn red sm" href="#/rescue">' + esc(t('pv.another')) + '</a>';
       if (helper && x.status === 'onway') actions += callBtn(helper.phone);
     }
     var meta = [t(x.kind === 'tow' ? 'rs.towShort' : x.kind === 'pull' ? 'rs.pullShort' : 'svc.rescue.t'), vehLabel(x), t('people', { n: x.people }), fmtDateTime(x.created)];

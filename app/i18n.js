@@ -156,8 +156,6 @@ window.I18N = {
     'rs.notes': 'What happened? (optional)',
     'rs.submit': 'Send help request',
     'rs.stay': 'Stay with your vehicle, keep water and shade close, and keep your phone charged.',
-    'rs.backup': 'If no Liwa helper takes your request soon, you can call {n}.',
-    'rs.callBackup': 'Call {n}',
 
     'ok.title': 'Request sent',
     'ok.saved': 'Your request is saved in My requests.',
@@ -612,8 +610,6 @@ window.I18N = {
     'rs.notes': 'ماذا حدث؟ (اختياري)',
     'rs.submit': 'أرسل طلب المساعدة',
     'rs.stay': 'ابقَ قرب مركبتك، واحتفظ بالماء والظل قريباً منك، وحافظ على شحن هاتفك.',
-    'rs.backup': 'إذا لم يتولَّ أحد المساعدين في ليوا طلبك قريباً، يمكنك الاتصال بـ {n}.',
-    'rs.callBackup': 'اتصل بـ {n}',
 
     'ok.title': 'تم إرسال الطلب',
     'ok.saved': 'تم حفظ طلبك في «طلباتي».',

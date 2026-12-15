@@ -235,7 +235,6 @@ partnership/                       where letters or emails from partners go
 
 - Fonts: **IBM Plex Sans** and **IBM Plex Sans Arabic** (Google Fonts, SIL Open Font License).
 - Shared mode: **Firebase** by Google.
-- AI tools: **Claude** (Anthropic) for planning, research and code drafting.
 
 ## Team
 

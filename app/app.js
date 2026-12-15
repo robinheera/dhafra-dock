@@ -330,7 +330,7 @@
   function providers(service, place, opt) {
     var S = CONFIG.SMART_PICK;
     return db.users.filter(function (u) {
-      return u.role === 'host' && u.id !== db.session && offers(u, service) && (service !== 'rescue' || u.available);
+      return u.role === 'host' && u.id !== db.session && offers(u, service) && taking(u);
     }).map(function (u) {
       var area = hostPlace(u), r = hostRating(u.id), n = r ? r.n : 0, avg = r ? r.avg : 0;
       return {
@@ -411,6 +411,8 @@
     return p ? { name: p[lang] || p.en, lat: p.lat, lon: p.lon } : { name: t('pl.other'), lat: null, lon: null };
   }
   function hostShort(u) { return String(hostPlace(u).name).split(/[,،]/)[0]; }
+  // is this business taking new requests? Busy businesses leave the price list until they switch back.
+  function taking(u) { return !!u && u.available !== false; }
   // Where a storage or tyre request is: a named place, or a place the visitor typed ("Somewhere else"),
   // with its map position if they shared their location. lat/lon are null when unknown.
   function spotOf(kind, x) {
@@ -544,6 +546,7 @@
     if (el.value === '*') return {};
     var u = userById(el.value);
     if (!u || u.role !== 'host') { refreshPrices(); err.textContent = t('err.pickHost'); return null; }
+    if (!taking(u)) { refreshPrices(); err.textContent = t('err.hostBusy'); return null; }
     var q = quote(u, service, opt), out = { toHostId: u.id };
     if (q.price !== null) { out.priceAed = q.price; out.listAed = q.list; if (q.pct) out.offerPct = q.pct; }
     return out;
@@ -809,7 +812,7 @@
       if (user.role === 'host') {
         if (before) return;   // only brand-new requests
         var chose = x.toHostId === user.id || x.askHostId === user.id;
-        if (col === 'rescues' && x.status === 'open' && (x.toHostId ? x.toHostId === user.id : offers(user, 'rescue') && user.available)) notes.push(t(chose ? 'live.chosenRescue' : 'live.rescue'));
+        if (col === 'rescues' && x.status === 'open' && (x.toHostId ? x.toHostId === user.id : offers(user, 'rescue') && taking(user))) notes.push(t(chose ? 'live.chosenRescue' : 'live.rescue'));
         else if (col === 'storage' && x.status === 'requested' && offers(user, 'storage') && visibleTo(x, user)) notes.push(t(chose ? 'live.chosen' : 'live.storage'));
         else if (col === 'tyres' && x.status === 'booked' && !x.hostId && offers(user, 'tyre') && visibleTo(x, user)) notes.push(t(chose ? 'live.chosen' : 'live.tyre'));
         return;
@@ -1609,7 +1612,7 @@
     var newReq = [], mineReq = [];
     // recovery calls: those sent to this helper, and those sent to every available helper
     db.rescues.filter(function (x) {
-      return x.status === 'open' && (x.toHostId ? x.toHostId === user.id : offers(user, 'rescue') && user.available);
+      return x.status === 'open' && (x.toHostId ? x.toHostId === user.id : offers(user, 'rescue') && taking(user));
     }).sort(byNewest).forEach(function (x) { newReq.push(rescueItem(x, true)); });
     var nearFirst = function (a, b) { return (nearHost(spotOf('storage', a), user) ? 0 : 1) - (nearHost(spotOf('storage', b), user) ? 0 : 1) || byNewest(a, b); };
     // requests a visitor offered to another host first stay hidden until that host's time is up
@@ -1633,7 +1636,10 @@
       body: '<div class="hello"><h2>' + esc(t('home.hi', { n: firstName(nameOf(user)) })) + '</h2><p class="muted">' + esc(t('hh.title')) + ' · ' + esc(hostPlace(user).name) + (rt ? ' · ' + esc(rt) : '') + '</p></div>' +
         '<div class="stats"><div><b>' + storedCount + '</b><span>' + esc(t('hh.stored')) + '</span></div><div><b>' + doneCount + '</b><span>' + esc(t('hh.jobs')) + '</span></div><div><b>' + newReq.length + '</b><span>' + esc(t('hh.open')) + '</span></div></div>' +
         (income.known && income.total > 0 ? '<p class="small muted" style="margin:8px 0 0">' + esc(t('hh.income', { p: aed(income.total) })) + '</p>' : '') +
-        (offers(user, 'rescue') && !user.available ? '<div class="notice amber" style="margin-top:12px">' + icon('info') + '<span>' + esc(t('hh.offline')) + '</span></div>' : '') +
+        '<div class="rows" style="margin:12px 0 0"><div class="row"><label for="avail-home"><b>' + esc(t('pf.available')) + '</b></label>' +
+        '<span class="switch"><input type="checkbox" id="avail-home" data-act="avail"' + (taking(user) ? ' checked' : '') + '><i></i></span></div></div>' +
+        (taking(user) ? '<p class="small muted" style="margin:6px 2px 0">' + esc(t('hh.takingOn')) + '</p>'
+          : '<div class="notice amber" style="margin-top:8px">' + icon('info') + '<span>' + esc(t('hh.takingOff')) + '</span></div>') +
         '<div class="section-title"><h3>' + esc(t('hh.newReq')) + '</h3></div>' + (newReq.length ? newReq.join('') : '<div class="empty">' + esc(t('hh.none')) + '</div>') +
         '<div class="section-title"><h3>' + esc(t('hh.mine')) + '</h3></div>' + (mineReq.length ? mineReq.join('') : '<div class="empty">' + esc(t('hh.noMine')) + '</div>') +
         (CLOUD_ON ? '' : '<div class="notice teal" style="margin-top:16px">' + icon('info') + '<span>' + esc(t('demo.host')) + '</span></div>')
@@ -1672,7 +1678,7 @@
       rows += '<div class="row"><span>' + esc(t('pf.area')) + '</span><b style="text-align:end">' + esc(hostPlace(user).name) + '</b></div>';
       rows += '<div class="row"><span>' + esc(t('pf.services')) + '</span><b style="text-align:end">' + esc(user.services.map(function (s) { return t('off.' + s); }).join(lang === 'ar' ? '، ' : ', ')) + '</b></div>';
       rows += '<div class="row"><span>' + esc(t('pf.rating')) + '</span><b>' + esc(ratingText(user.id) || t('rate.none')) + '</b></div>';
-      if (offers(user, 'rescue')) rows += '<div class="row"><label for="avail">' + esc(t('pf.available')) + '</label><span class="switch"><input type="checkbox" id="avail" data-act="avail"' + (user.available ? ' checked' : '') + '><i></i></span></div>';
+      rows += '<div class="row"><label for="avail">' + esc(t('pf.available')) + '</label><span class="switch"><input type="checkbox" id="avail" data-act="avail"' + (taking(user) ? ' checked' : '') + '><i></i></span></div>';
       var pct = offerPct(user);
       rows += '<div class="row"><span>' + esc(t('pr.offerNow')) + '</span><b>' + esc(pct ? t('sp.off', { n: pct }) + (user.offer.until ? ' · ' + t('pr.untilShort', { d: fmtDate(user.offer.until) }) : '') : t('pr.noOffer')) + '</b></div>';
     } else {
@@ -1959,7 +1965,10 @@
     if (el.name === 'point') { syncTyrePlace(); if (el.value === 'other') focusEl('ty-place'); }
     if (el.name === 'point' || el.name === 'tyreSvc' || el.name === 'rsKind') refreshPrices();
     if (el.id === 'st-plan') syncPlan(true);
-    if (el.getAttribute('data-act') === 'avail') { var u = me(); if (u) { u.available = el.checked; save(); } }
+    if (el.getAttribute('data-act') === 'avail') {
+      var u = me();
+      if (u) { u.available = el.checked; save(); if ((route()[0] || 'home') === 'home') render(false); }
+    }
     if (el.hasAttribute('data-photo') && el.files && el.files[0]) addPhoto(el.getAttribute('data-photo'), el.files[0]);
   });
   app.addEventListener('submit', function (e) {

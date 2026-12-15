@@ -43,6 +43,7 @@ Many visitors who come to Liwa for off-roading and camping own dune buggies, qua
 | My requests: status, photo check-ins, a call button, and a review once the job is done | My requests |
 | **Verified reviews:** after a finished job, the visitor gives 1 to 5 stars and can add a few words. Only the visitor who got that service can review it, and they can edit their review later. Reviews show as "Verified booking" with no reviewer name | My requests, host Profile, `firebase/firestore.rules` |
 | **Price list:** every request form lists the businesses that offer the service, each with its own price for what the visitor picked, any offer, rating, distance and jobs done. It can be sorted by price, distance or reviews. The visitor chooses, the request goes to that business only, and they accept or decline it | Storage, tyre and recovery forms |
+| **Busy switch:** a business turns *Taking new requests* off on its home screen when it already has a queue. It then leaves every price list until it turns it back on, and the jobs it already has stay. Our business tester asked for this | Business home, Profile |
 | **Special offers for new businesses:** a business can take up to 50% off all its prices, for 1 day, 1 week, 1 month or until they turn it off. Businesses with fewer than 3 finished jobs show a "New" badge, and offers show as "20% off" in the price list | Sign-up, host Profile → My prices (and My place) |
 | **Smart pick (suggests only):** it weighs each business's price, distance and reviews, and suggests one with up to three reasons, such as "Lowest price: AED 80" or "Closest to Mezaira'a: 3 km". Nothing is chosen for the visitor, so new businesses get the same chance | Storage, tyre and recovery forms |
 | **Points for reviews:** every review earns 20 points, good or bad, and 80 points take AED 10 off one storage or tyre booking. Points are counted from reviews each time, never stored, so nobody can type in extra points | Visitor home, Profile, booking forms |
@@ -99,7 +100,7 @@ With only one phone (prototype mode), do the visitor steps, log out, then sign u
 |---|---|---|
 | Sign-up survey in UAE off-road and caravan groups (contact details removed) | Survey ready, results to be added | `docs/signup_form.md`, `proof/` |
 | Written agreement from at least one host in Liwa or Madinat Zayed | To be added | `partnership/` |
-| At least 2 real people using the app (a visitor and a host on two phones) | Planned before 15 December | `proof/` |
+| At least 2 real people using the app (a visitor and a host on two phones) | Done: a tyre shop worker and a 4x4 owner from Al Ain tested it, and both are very likely to use it | `proof/testers/` |
 | Activity summary and CSV from the app | After testing | `proof/dhafra_dock_activity.csv` |
 | Tyre air point pilot day (photos and counts) | Planned | `proof/` |
 

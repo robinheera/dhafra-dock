@@ -1,6 +1,6 @@
 # Dhafra Dock sign-up form (English and Arabic)
 
-Make one Google Form with each question in both languages, for example "What do you own? / ماذا تملك؟". Bilingual forms usually get more answers in UAE off-road groups.
+The survey we share in UAE off-road and caravan groups. Each question is asked in English and Arabic.
 
 ---
 
@@ -41,17 +41,3 @@ Make one Google Form with each question in both languages, for example "What do 
 9. **هل تريد حجز مكان عند الإطلاق؟** نعم، تواصلوا معي · ربما · لا
 10. **رقم الهاتف أو البريد الإلكتروني** (اختياري، فقط إذا أردت أن نتواصل معك)
 11. **الموافقة** (مطلوب): أوافق على استخدام إجاباتي بشكل مجهول لمشروع طلابي ضمن هاكاثون تطوير. لن تتم مشاركة بيانات التواصل الخاصة بي أو نشرها.
-
----
-
-## Message to post in groups
-
-**English**
-> Salam all 👋 We're university students building a service for desert lovers: store your buggy, quad or caravan in Liwa so it's ready when you arrive, with no more towing 250 km. Could you fill in our 1-minute survey? [link] Shukran!
-
-**العربية**
-> السلام عليكم 👋 نحن طلاب جامعيون نعمل على خدمة لعشاق الصحراء: خزّن باجيك أو دراجتك الرباعية أو كرفانك في ليوا لتكون جاهزة عند وصولك، بدون سحبها 250 كم في كل رحلة. ممكن تعبئة استبياننا (دقيقة واحدة)؟ [الرابط] شكراً لكم!
-
----
-
-**Before uploading results to the repo:** delete question 10 (contact details) from the export, so no personal data is published.

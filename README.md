@@ -202,7 +202,7 @@ The free plan's daily limits are far above what a pilot needs. Photos are stored
 
 ### 3. Sign-up survey
 
-Make the Google Form from `docs/signup_form.md`. Before uploading the results to `proof/`, delete the contact details column.
+The questions are in `docs/signup_form.md`. The results go in `proof/` without contact details.
 
 ---
 
@@ -223,7 +223,7 @@ firebase/
   firestore.rules                  who can read and change what in shared mode
 
 docs/
-  signup_form.md                   bilingual sign-up survey and group message
+  signup_form.md                   bilingual sign-up survey
 
 proof/                             the testers' feedback and the app's record of their booking (no names)
 partnership/                       where letters or emails from partners go

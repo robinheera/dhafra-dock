@@ -147,7 +147,7 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 
 - Requests pop up live while the app is open. When it is closed, the business gets them by WhatsApp.
 - The starting prices (for example AED 100 to pull a vehicle out of the sand) and the three tyre points are samples until real businesses set their own.
-- Some checks run in the app, not on a server: the agreed price and a visitor's points. Phone numbers are not checked by SMS yet. Businesses see every booking, price and voucher before they accept, and SMS sign-in is the next step.
+- Some checks run in the app, not on a server: the agreed price and a visitor's points. Phone numbers are not checked by SMS. Businesses see every booking, price and voucher before they accept.
 - Storing vehicles for money needs a business licence, so the service starts with hosts that already have one, such as garages with yards.
 - Recovery is not an emergency service. If anyone is hurt, call 999 or 998 first.
 

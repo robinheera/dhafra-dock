@@ -2,7 +2,7 @@
 
 Two people who are not on our team tested Dhafra Dock on their own phones. One played a business offering a tyre air service, and the other played a customer booking it. Afterwards, each answered our feedback form in Microsoft Forms on 15 December 2026.
 
-Both agreed that we can use their answers and screen recordings in this project without their names, so names, phone numbers and faces are left out. The test video is linked from our Milestone 3 submission.
+Both agreed that we can use their answers and screen recordings in this project without their names, so names, phone numbers and faces are left out. **Test video:** [watch it on YouTube](https://www.youtube.com/watch?v=UH3eGjff3qE). It shows the app as they tested it, before the changes we made from their feedback (see [What we learned](#what-we-learned)).
 
 Their answers are copied below exactly as they typed them.
 

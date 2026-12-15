@@ -535,7 +535,14 @@
   }
   function refreshPrices() {
     var box = document.getElementById('pv-box');
-    if (box) box.outerHTML = priceBox(box.getAttribute('data-service'), true);
+    if (!box) return;
+    var was = document.querySelector('input[name=pv]:checked'), wasId = was ? was.value : '';
+    box.outerHTML = priceBox(box.getAttribute('data-service'), true);
+    // the business the visitor had chosen just switched to busy: say so
+    if (wasId && wasId !== '*' && !document.getElementById('pv-' + wasId)) {
+      var u = userById(wasId), err = document.getElementById('err');
+      if (err && u && !taking(u)) err.textContent = t('err.hostBusy');
+    }
   }
   // The business the visitor chose and the price they agreed, to save with the request:
   // {} when it goes to every business (or nobody offers it yet), null after showing an error.
@@ -674,7 +681,8 @@
     gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8H8.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8zM12 8h3.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/>',
     spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
     truck: '<path d="M2 16V7h11v9"/><path d="M13 10h4l4 4v2h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
-    tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'
+    tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>'
   };
   function icon(name, cls) {
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
@@ -1498,11 +1506,13 @@
     var x = list.find(function (r) { return r.id === id; });
     if (!x) return screenHome(me());
     var text = summaryText(kind, x, me());
-    var wa = CONFIG.TEAM_WHATSAPP.replace(/\D/g, '');
+    var wa = CONFIG.TEAM_WHATSAPP.replace(/\D/g, ''), host = waitingOn(kind, x), hostWa = waToHost(kind, x);
     return {
       title: t('ok.title'), back: 'home',
       body: '<div class="done-screen"><div class="tick">' + icon('check') + '</div><h2>' + esc(t('ok.title')) + '</h2><p class="muted">' + esc(t('ok.saved')) + '</p></div>' +
         '<div class="summary">' + esc(text) + '</div>' +
+        (hostWa ? '<a class="btn block green" target="_blank" rel="noopener" href="' + esc(hostWa) + '">' + icon('send') + esc(t('ok.waHost', { n: nameOf(host) })) + '</a>' +
+          '<p class="small muted" style="text-align:center;margin:8px 0 14px">' + esc(t('ok.waHostHint')) + '</p>' : '') +
         (kind === 'rescue' && backupPhone() ? '<div class="notice teal">' + icon('info') + '<span>' + esc(t('rs.backup', { n: CONFIG.BACKUP_RECOVERY.name })) + '</span></div>' + backupCall('block') + '<div style="height:12px"></div>' : '') +
         (wa ? '<a class="btn block green" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(text) + '">' + esc(t('ok.wa')) + '</a><p class="small muted" style="text-align:center;margin-top:8px">' + esc(t('ok.waHint')) + '</p>'
           : (CLOUD_ON ? '' : '<div class="notice teal">' + icon('info') + '<span>' + esc(t('ok.live')) + '</span></div>')) +
@@ -1520,6 +1530,33 @@
     return '<div class="photos">' + ph.map(function (p) { return '<figure><img src="' + esc(p.src) + '" alt=""><figcaption>' + esc(fmtDate(p.date)) + '</figcaption></figure>'; }).join('') + '</div>';
   }
   function callBtn(phone) { return phone ? '<a class="btn ghost sm" href="tel:' + esc(phone) + '">' + icon('phone') + esc(t('act.call')) + '</a>' : ''; }
+  // A WhatsApp message to a business reaches them even when the app is closed.
+  // Phones are saved as +9715..., and wa.me wants the digits only.
+  function waUrl(phone, text) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (/^05\d{8}$/.test(d)) d = '971' + d.slice(1);
+    return d ? 'https://wa.me/' + d + '?text=' + encodeURIComponent(text) : '';
+  }
+  // the business a request is waiting on: the one the visitor chose, or for "get it ready" the host who stores it
+  function waitingOn(kind, x) {
+    var id = kind === 'ready' ? x.hostId : x.toHostId;
+    var u = id ? userById(id) : null;
+    return u && u.role === 'host' && u.phone ? u : null;
+  }
+  // the request as a WhatsApp message to that business, with a link to open the app and answer it
+  function waToHost(kind, x) {
+    var host = waitingOn(kind, x), owner = userById(x.userId) || me();
+    if (!host || !owner) return '';
+    return waUrl(host.phone, summaryText(kind, x, owner) + '\n' + t('msg.openApp') + ': ' + location.href.split('#')[0]);
+  }
+  // still waiting for the chosen business to answer?
+  function awaiting(kind, x) {
+    return kind === 'storage' ? x.status === 'requested' : kind === 'tyre' ? x.status === 'booked' && !x.hostId : x.status === 'open';
+  }
+  function waBtn(kind, x) {
+    var url = awaiting(kind, x) ? waToHost(kind, x) : '';
+    return url ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + esc(url) + '">' + icon('send') + esc(t('act.wa')) + '</a>' : '';
+  }
 
   function storageItem(b, full, hostView) {
     var owner = userById(b.userId), host = userById(b.hostId);
@@ -1531,7 +1568,7 @@
       if (owner) actions += callBtn(owner.phone);
     } else {
       if (b.status === 'stored' || b.status === 'ready') actions += '<a class="btn sm" href="#/ready/' + encodeURIComponent(b.id) + '">' + esc(t('rq.ready')) + '</a>';
-      if (b.status === 'requested') actions += '<button class="btn ghost sm" type="button" data-act="cancel-storage" data-id="' + esc(b.id) + '">' + esc(t('rq.cancel')) + '</button>';
+      if (b.status === 'requested') actions += waBtn('storage', b) + '<button class="btn ghost sm" type="button" data-act="cancel-storage" data-id="' + esc(b.id) + '">' + esc(t('rq.cancel')) + '</button>';
       if (b.status === 'declined') actions += '<a class="btn sm" href="#/storage">' + esc(t('pv.another')) + '</a>';
       if (host) actions += callBtn(host.phone);
     }
@@ -1553,7 +1590,7 @@
       if (x.hostId === db.session && x.status === 'booked') actions = '<button class="btn green sm" type="button" data-act="done-tyre" data-id="' + esc(x.id) + '">' + esc(t('act.done')) + '</button>' + actions;
       if (owner) actions += callBtn(owner.phone);
     } else {
-      if (x.status === 'booked' && !x.hostId) actions += '<button class="btn ghost sm" type="button" data-act="cancel-tyre" data-id="' + esc(x.id) + '">' + esc(t('rq.cancel')) + '</button>';
+      if (x.status === 'booked' && !x.hostId) actions += waBtn('tyre', x) + '<button class="btn ghost sm" type="button" data-act="cancel-tyre" data-id="' + esc(x.id) + '">' + esc(t('rq.cancel')) + '</button>';
       if (x.status === 'declined') actions += '<a class="btn teal sm" href="#/tyre">' + esc(t('pv.another')) + '</a>';
       if (host) actions += callBtn(host.phone);
     }
@@ -1572,7 +1609,7 @@
       if (x.status === 'onway' && x.helperId === db.session) actions = '<button class="btn green sm" type="button" data-act="done-rescue" data-id="' + esc(x.id) + '">' + esc(t('act.done')) + '</button>' + actions;
       if (owner && x.status !== 'done') actions += callBtn(owner.phone);
     } else {
-      if (x.status === 'open') actions += '<button class="btn ghost sm" type="button" data-act="cancel-rescue" data-id="' + esc(x.id) + '">' + esc(t('rq.cancel')) + '</button>' + backupCall('sm');
+      if (x.status === 'open') actions += waBtn('rescue', x) + '<button class="btn ghost sm" type="button" data-act="cancel-rescue" data-id="' + esc(x.id) + '">' + esc(t('rq.cancel')) + '</button>' + backupCall('sm');
       if (x.status === 'declined') actions += '<a class="btn red sm" href="#/rescue">' + esc(t('pv.another')) + '</a>' + backupCall('sm');
       if (helper && x.status === 'onway') actions += callBtn(helper.phone);
     }
@@ -2051,7 +2088,8 @@
   function refresh() {
     // new data from another phone: redraw, unless the person is filling in a form
     var page = route()[0] || '';
-    if (FORM_PAGES.indexOf(page) >= 0) return;
+    // on a form, only the price list follows: businesses joining, changing prices or switching to busy
+    if (FORM_PAGES.indexOf(page) >= 0) { refreshPrices(); return; }
     if (page === 'profile' && (deleteArmed || nameEditArmed || pricesDirty)) return;
     render();
   }

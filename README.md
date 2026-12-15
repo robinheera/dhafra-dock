@@ -145,7 +145,7 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 
 ## Limits
 
-- Requests pop up live while the app is open. When it is closed, the business gets them by WhatsApp. Push notifications are a next step.
+- Requests pop up live while the app is open. When it is closed, the business gets them by WhatsApp.
 - The starting prices (for example AED 100 to pull a vehicle out of the sand) and the three tyre points are samples until real businesses set their own.
 - Some checks run in the app, not on a server: the agreed price and a visitor's points. Phone numbers are not checked by SMS yet. Businesses see every booking, price and voucher before they accept, and SMS sign-in is the next step.
 - Storing vehicles for money needs a business licence, so the service starts with hosts that already have one, such as garages with yards.
@@ -164,7 +164,6 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 ## Scalability and next steps
 
 - **More areas and tyre points:** add them in the settings at the top of `app/app.js`. No other code changes are needed.
-- **Push notifications:** so businesses get requests on a closed app without needing WhatsApp.
 - **Real prices** from the survey and the first hosts.
 - **Licensed partners first:** start with garages that already have yards and a licence, then more Liwa families as the service grows.
 - **Volunteer teams as backup:** list a rescue team or recovery company as the backup partner in every area.

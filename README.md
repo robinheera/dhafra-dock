@@ -102,10 +102,8 @@ With only one phone (prototype mode), do the visitor steps, log out, then sign u
 | What | Result | File |
 |---|---|---|
 | Sign-up survey in UAE off-road and caravan groups (contact details removed) | Survey ready, results to be added | `docs/signup_form.md`, `proof/` |
-| Written agreement from at least one host in Liwa or Madinat Zayed | To be added | `partnership/` |
 | At least 2 real people using the app (a visitor and a host on two phones) | Done: a tyre shop worker and a 4x4 owner from Al Ain tested it, and both are very likely to use it. The video shows the app before the changes we made from their feedback | `proof/testers/`, [test video](https://www.youtube.com/watch?v=UH3eGjff3qE) |
 | Activity summary and CSV from the app | To be added | `proof/dhafra_dock_activity.csv` |
-| Tyre air point pilot day (photos and counts) | Planned | `proof/` |
 
 ---
 
@@ -235,7 +233,7 @@ docs/
   signup_form.md                   bilingual sign-up survey and group message
 
 proof/                             survey results (no contact details), tester videos, screenshots
-partnership/                       letters or emails from hosts, garages or Liwa organisations
+partnership/                       where letters or emails from partners go
 ```
 
 ---

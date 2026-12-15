@@ -61,9 +61,9 @@
     // farKm: the smart pick never suggests a business more than this many km farther than the nearest one
     SMART_PICK: { priorRating: 4, priorWeight: 3, nearKm: 1, farKm: 50 },
     // Points for reviews: every review earns the same points, good or bad. voucherPoints buy voucherAed
-    // off one storage or tyre booking. voucherPaidBy: 'team' (the team pays the host that amount)
-    // or 'host' (the host gives the discount).
-    REWARDS: { pointsPerReview: 20, voucherPoints: 80, voucherAed: 10, voucherPaidBy: 'team' },
+    // off one storage or tyre booking. voucherPaidBy: 'host' (the business gives the discount)
+    // or 'team' (the team pays the business that amount).
+    REWARDS: { pointsPerReview: 20, voucherPoints: 80, voucherAed: 10, voucherPaidBy: 'host' },
     // Sample tyre points at real places: replace with the spots your hosts agree to use.
     TYRE_POINTS: [
       { id: 'p1', en: 'Tal Moreeb car park, at the end of Moreeb Road', ar: 'موقف تل مرعب، في نهاية طريق مرعب', lat: 22.97967, lon: 53.78622 },

@@ -101,7 +101,7 @@ With only one phone (prototype mode), do the visitor steps, log out, then sign u
 
 | What | Result | File |
 |---|---|---|
-| Sign-up survey (no names or contact details asked) | Done: **26 people**, none from our team, gave their answers by chat or phone, and our team entered them into the form. **21 of 26** would visit Liwa more often if their vehicle waited there, **19** would pay AED 200–700 a month for storage, **20** got stuck in the sand in the last 12 months, and **20** would use a tyre air point | `docs/signup_form.md`, `proof/dhafra_dock_survey.csv` |
+| Sign-up survey (no names or contact details asked) | Done: **26 people**, none from our team. **21 of 26** would visit Liwa more often if their vehicle waited there, **19** would pay AED 200–700 a month for storage, **20** got stuck in the sand in the last 12 months, and **20** would use a tyre air point | `docs/signup_form.md`, `proof/dhafra_dock_survey.csv` |
 | At least 2 real people using the app (a visitor and a host on two phones) | Done: a tyre shop worker and a 4x4 owner from Al Ain tested it, and both are very likely to use it. The video shows the app before the changes we made from their feedback | `proof/testers/`, [test video](https://www.youtube.com/watch?v=UH3eGjff3qE) |
 | The app's own record of the test | Done: the tester customer chose the tester business from the price list and booked tyre inflating for a 4x4 on 14 December, at AED 20 with the business's 20% offer. The business accepted it and marked it done | `proof/dhafra_dock_activity.csv` |
 

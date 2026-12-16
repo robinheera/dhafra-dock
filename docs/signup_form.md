@@ -1,6 +1,6 @@
 # Dhafra Dock sign-up survey
 
-Our sign-up survey, made in Microsoft Forms. It asks for no names or contact details, and every question must be answered. 26 people answered: they gave their answers by chat or phone, and our team entered them. The answers are in `proof/dhafra_dock_survey.csv`.
+Our sign-up survey, made in Microsoft Forms. It asks for no names or contact details, and every question must be answered. 26 people answered them and the answers are in `proof/dhafra_dock_survey.csv`.
 
 **Title:** Dhafra Dock: Keep your desert vehicle in Liwa
 

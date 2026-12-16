@@ -101,7 +101,7 @@ With only one phone (prototype mode), do the visitor steps, log out, then sign u
 
 | What | Result | File |
 |---|---|---|
-| Sign-up survey in UAE off-road and caravan groups (contact details removed) | Survey ready, results to be added | `docs/signup_form.md`, `proof/` |
+| Sign-up survey (no names or contact details asked) | Done: **26 people**, none from our team, gave their answers by chat or phone, and our team entered them into the form. **21 of 26** would visit Liwa more often if their vehicle waited there, **19** would pay AED 200–700 a month for storage, **20** got stuck in the sand in the last 12 months, and **20** would use a tyre air point | `docs/signup_form.md`, `proof/dhafra_dock_survey.csv` |
 | At least 2 real people using the app (a visitor and a host on two phones) | Done: a tyre shop worker and a 4x4 owner from Al Ain tested it, and both are very likely to use it. The video shows the app before the changes we made from their feedback | `proof/testers/`, [test video](https://www.youtube.com/watch?v=UH3eGjff3qE) |
 | The app's own record of the test | Done: the tester customer chose the tester business from the price list and booked tyre inflating for a 4x4 on 14 December, at AED 20 with the business's 20% offer. The business accepted it and marked it done | `proof/dhafra_dock_activity.csv` |
 
@@ -157,7 +157,7 @@ We found no service in Liwa that stores and prepares visitors' desert vehicles o
 - Passwords are never stored as plain text: salted SHA-256 hashes in prototype mode, and Firebase Authentication in shared mode.
 - In shared mode, signed-in users can see each other's names and phone numbers, so visitors and hosts can call each other. Only signed-in users can read anything, and the security rules stop people from changing other people's requests.
 - A visitor's location is shared only when they ask for recovery, or when they tap *Share my location* for a place somewhere else.
-- The activity CSV has no names or phone numbers, and survey results are published without contact details.
+- The activity CSV has no names or phone numbers, and the survey asks for no names or contact details.
 - Reviews show no reviewer name, only the stars, the words, the service and the month.
 
 ## Scalability and next steps
@@ -202,7 +202,7 @@ The free plan's daily limits are far above what a pilot needs. Photos are stored
 
 ### 3. Sign-up survey
 
-The questions are in `docs/signup_form.md`. The results go in `proof/` without contact details.
+The questions are in `docs/signup_form.md`, and the 26 answers are in `proof/dhafra_dock_survey.csv`.
 
 ---
 
@@ -223,9 +223,9 @@ firebase/
   firestore.rules                  who can read and change what in shared mode
 
 docs/
-  signup_form.md                   bilingual sign-up survey
+  signup_form.md                   sign-up survey questions
 
-proof/                             the testers' feedback and the app's record of their booking (no names)
+proof/                             the testers' feedback, the app's record of their booking and the survey answers (no names)
 partnership/                       where letters or emails from partners go
 ```
 

@@ -71,9 +71,18 @@
   // ----------------------------------------------------------
 
   var T = window.I18N;
-  var KEY = 'dhafraDock.v2';
+  // app/?demo: a demo that stays in this browser, with two sample businesses, so anyone can try every
+  // step on one phone without an account in shared mode (README, "Try it in 2 minutes").
+  var DEMO = /(?:^|[?&])demo(?:[=&]|$)/.test(location.search);
+  var KEY = DEMO ? 'dhafraDock.demo' : 'dhafraDock.v2';
   var app = document.getElementById('app');
-  var CLOUD_ON = !!(CONFIG.FIREBASE && CONFIG.FIREBASE.apiKey && CONFIG.FIREBASE.projectId);
+  var CLOUD_ON = !DEMO && !!(CONFIG.FIREBASE && CONFIG.FIREBASE.apiKey && CONFIG.FIREBASE.projectId);
+  // the demo's sample businesses: the suggested prices, and an opening offer on the second
+  var DEMO_PASS = 'demo123';
+  var DEMO_HOSTS = [
+    { phone: '+971500000001', nameEn: 'Garage (sample)', nameAr: 'كراج (تجريبي)', area: 'liwa', services: ['storage', 'tyre', 'rescue'] },
+    { phone: '+971500000002', nameEn: 'Tyres (sample)', nameAr: 'إطارات (تجريبي)', area: 'hameem', services: ['tyre', 'rescue'], offer: { pct: 20 } }
+  ];
   var cloud = null;                       // the shared-mode connection, once loaded
   var cloudState = { authKnown: false, usersLoaded: false, failed: false };
   var flash = '';                         // a message to show once on the welcome or login screen
@@ -127,7 +136,8 @@
   function now() { return new Date().toISOString(); }
   function pad(n) { return String(n).padStart(2, '0'); }
   function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function nowLocal() { var d = new Date(Date.now() + 3600e3); return todayStr() + 'T' + pad(d.getHours()) + ':00'; }
+  // the next full hour, as a date-time box value (an hour after 11 pm falls on the next day)
+  function nowLocal() { var d = new Date(Date.now() + 3600e3); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':00'; }
   function locale() { return lang === 'ar' ? 'ar-AE' : 'en-GB'; }
   function fmtDate(s) {
     if (!s) return '';
@@ -868,6 +878,24 @@
     var msg = flash; flash = '';
     return '<div class="notice red">' + icon('alert') + '<span>' + esc(t(msg)) + '</span></div>';
   }
+  // demo only: what the demo is, the sample businesses' log-ins, and a way to start again
+  function demoNotice() {
+    if (!DEMO) return '';
+    return '<div class="notice teal">' + icon('info') + '<span>' + esc(t('demo.banner')) +
+      ' <button class="btn link" type="button" data-act="demo-reset">' + esc(t('demo.reset')) + '</button></span></div>';
+  }
+  // demo only: add the sample businesses the first time the demo opens in this browser
+  async function seedDemo() {
+    if (!DEMO || db.users.length) return;
+    for (var i = 0; i < DEMO_HOSTS.length; i++) {
+      var h = DEMO_HOSTS[i], salt = uid();
+      var u = { id: uid(), role: 'host', name: h.nameEn, nameEn: h.nameEn, nameAr: h.nameAr, phone: h.phone, salt: salt,
+        pass: await hashPass(DEMO_PASS, salt), created: now(), area: h.area, services: h.services.slice(), available: true, prices: null };
+      if (h.offer) u.offer = { pct: h.offer.pct };
+      db.users.push(u);
+    }
+    save();
+  }
 
   // ---------------- language and welcome ----------------
   function screenLang() {
@@ -892,7 +920,7 @@
         '<button class="lang-pill" type="button" data-act="toggle-lang">' + esc(t('lang.switch')) + '</button>' +
         '<img class="logo" src="icons/icon-192.png" alt=""><h1>' + esc(t('app.name')) + '</h1><p>' + esc(t('app.tag')) + '</p></div>' +
         '<div class="features">' + feature('garage', 'i-brand', 'welcome.s1') + feature('tyre', 'i-teal', 'welcome.s2') + feature('rescue', 'i-red', 'welcome.s3') + '</div>' +
-        '<div class="welcome-actions">' + flashNotice() + '<a class="btn block" href="#/signup">' + esc(t('welcome.create')) + '</a>' +
+        '<div class="welcome-actions">' + flashNotice() + demoNotice() + '<a class="btn block" href="#/signup">' + esc(t('welcome.create')) + '</a>' +
         '<a class="btn ghost block" href="#/login">' + esc(t('welcome.login')) + '</a></div></div>'
     };
   }
@@ -1159,7 +1187,7 @@
   function screenLogin() {
     return {
       title: t('li.title'), back: 'welcome',
-      body: flashNotice() + '<form data-form="login" novalidate>' +
+      body: flashNotice() + demoNotice() + '<form data-form="login" novalidate>' +
         '<label class="field"><span>' + esc(t('su.phone')) + '</span><input type="tel" id="li-phone" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX"></label>' +
         '<label class="field"><span>' + esc(t('su.pass')) + '</span><input type="password" id="li-pass" autocomplete="current-password"></label>' +
         '<button class="btn block" type="submit">' + esc(t('li.submit')) + '</button><p class="err" id="err" role="alert"></p>' +
@@ -1334,7 +1362,10 @@
         '<p class="muted">' + esc(t('rd.lead')) + '</p><form data-form="ready" data-id="' + esc(b.id) + '" novalidate>' +
         '<label class="field"><span>' + esc(t('rd.when')) + '</span><input type="date" id="rd-date" value="' + todayStr() + '" min="' + todayStr() + '"></label>' +
         '<label class="checkline"><input type="checkbox" id="rd-deliver"><span>' + esc(t('rd.deliver')) + '</span></label>' +
-        '<label class="field" id="campField" hidden><span>' + esc(t('rd.camp')) + '</span><input type="text" id="rd-camp"></label>' +
+        '<label class="field" id="campField" hidden><span>' + esc(t('rd.camp')) + '</span><input type="text" id="rd-camp" maxlength="80"></label>' +
+        // Coming by train: the host brings the vehicle to Liwa station
+        '<button class="btn ghost block" type="button" data-act="ready-station">' + icon('pin') + esc(t('rd.station.btn')) + '</button>' +
+        '<p class="small muted" style="margin:8px 0 16px">' + esc(t('rd.station.hint')) + '</p>' +
         '<button class="btn block" type="submit">' + esc(t('rd.submit')) + '</button><p class="err" id="err" role="alert"></p></form>'
     };
   }
@@ -1517,10 +1548,12 @@
     if (!ph.length) return emptyText ? '<p class="small muted" style="margin:8px 0 0">' + esc(emptyText) + '</p>' : '';
     return '<div class="photos">' + ph.map(function (p) { return '<figure><img src="' + esc(p.src) + '" alt=""><figcaption>' + esc(fmtDate(p.date)) + '</figcaption></figure>'; }).join('') + '</div>';
   }
-  function callBtn(phone) { return phone ? '<a class="btn ghost sm" href="tel:' + esc(phone) + '">' + icon('phone') + esc(t('act.call')) + '</a>' : ''; }
+  // the demo's sample numbers aren't real, so the demo never offers to call or message them
+  function callBtn(phone) { return phone && !DEMO ? '<a class="btn ghost sm" href="tel:' + esc(phone) + '">' + icon('phone') + esc(t('act.call')) + '</a>' : ''; }
   // A WhatsApp message to a business reaches them even when the app is closed.
   // Phones are saved as +9715..., and wa.me wants the digits only.
   function waUrl(phone, text) {
+    if (DEMO) return '';
     var d = String(phone || '').replace(/\D/g, '');
     if (/^05\d{8}$/.test(d)) d = '971' + d.slice(1);
     return d ? 'https://wa.me/' + d + '?text=' + encodeURIComponent(text) : '';
@@ -1872,6 +1905,13 @@
     switch (act) {
       case 'set-lang':
         lang = v; db.lang = v; save(); go(me() ? 'home' : 'welcome'); return;
+      case 'demo-reset':      // demo only: forget everything in this browser and start again
+        if (DEMO) { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
+        return;
+      case 'ready-station':   // deliver the stored vehicle to Liwa train station
+        var dl = document.getElementById('rd-deliver'), cf = document.getElementById('campField'), cp = document.getElementById('rd-camp');
+        if (dl && cf && cp) { dl.checked = true; cf.hidden = false; cp.value = t('rd.station.place'); }
+        return;
       case 'toggle-lang':
         var vals = snapshot();
         lang = lang === 'ar' ? 'en' : 'ar'; db.lang = lang; save(); render(); restore(vals); return;
@@ -2120,4 +2160,5 @@
   }
 
   render();
+  if (DEMO) seedDemo().then(function () { render(); });
 })();

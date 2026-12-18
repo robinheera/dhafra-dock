@@ -1,0 +1,31 @@
+Dhafra Dock automated test: 28 of 28 checks passed, 0 page errors
+Run: 18 December 2026, 21:13 +04
+
+PASS  sign up business 1 (Mezaira'a: storage, tyres, recovery)
+PASS  sign up business 2 (Hameem: tyres, recovery, 20% offer)
+PASS  sign up visitor
+PASS  Arabic name filled in from the English one  (أحمد علي)
+PASS  price list shows both businesses and the 20% offer
+PASS  smart pick suggests one business with a reason
+PASS  booking saves the agreed price after the offer  (AED 24 from 30)
+PASS  WhatsApp button goes to the chosen business
+PASS  business accepts and marks the job done
+PASS  visitor leaves a 5-star review
+PASS  review earns 20 points
+PASS  storage booking for 1 month at the business price  (AED 300)
+PASS  business checks the vehicle in
+PASS  Get it ready with delivery to Liwa train station
+PASS  business sees where to deliver
+PASS  business marks the vehicle ready
+PASS  a busy business leaves the price list
+PASS  business declines a request
+PASS  recovery request with location sent to every available helper
+PASS  helper goes and finishes the recovery
+PASS  whole app switches to Arabic, right to left
+PASS  activity summary counts income for local businesses
+PASS  demo link opens with two sample businesses and its log-ins shown
+PASS  demo visitor sees both sample businesses and the 20% offer
+PASS  demo never offers to call or message the sample numbers
+PASS  demo business logs in with demo123, accepts and finishes the job
+PASS  "Start the demo again" clears the demo and brings back the sample businesses
+PASS  the demo never contacts the shared database

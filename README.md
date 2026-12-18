@@ -1,34 +1,199 @@
 # Dhafra Dock · مرسى الظفرة
 
-**Desert vehicle services in Liwa, run by Liwa locals: vehicle storage, tyre air points and recovery of stuck vehicles.**
+**A home base in Liwa for visitors' own desert vehicles, run by Liwa locals: vehicle storage, tyre air points and help when you're stuck in the sand.**
 
 Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 
-🌐 **Live app:** https://robinheera.github.io/dhafra-dock/app/
+![Dhafra Dock: welcome screen, price list with smart pick, "Get it ready" with delivery to Liwa train station, and the price list in Arabic](docs/img/hero.png)
 
-🎥 **Tester video:** https://www.youtube.com/watch?v=UH3eGjff3qE (a business and a customer testing it on their own phones, before the changes we made from their feedback)
+| | |
+|---|---|
+| ▶️ **Try it in 2 minutes** | **https://robinheera.github.io/dhafra-dock/app/?demo**: a demo in your browser with two sample businesses. No account in our shared database and no real phone number needed ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
+| 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
+| 🎬 **Demo video (1 min 46 s)** | [Watch it in your browser](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4): the whole app, step by step, with captions ([file](docs/Dhafra-Dock-demo.mp4)) |
+| 📊 **Pitch deck (8 slides)** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
+| 🧪 **Tester video** | https://www.youtube.com/watch?v=UH3eGjff3qE (two outside testers on their own phones, before the changes we made from their feedback) |
 
-## Summary
+**In short:** people who drive Liwa's dunes tow their buggies, quad bikes and caravans about 3 hours each way, because there is nowhere in Liwa to leave them between trips. Dhafra Dock lets Liwa businesses store those vehicles, run tyre air points and pull out stuck vehicles, each at their own prices, in English and Arabic. Two outside testers did a full booking on their own phones without help, and the app passes 28 of 28 automated checks.
 
-Dhafra Dock connects visitors who bring desert vehicles to Liwa with local hosts and helpers. Owners can leave their buggy, quad bike, 4x4 or caravan with a trusted host in Liwa instead of towing it from the city on every trip, book a tyre air point before the dunes and before the highway, and get a nearby helper when they are stuck in soft sand. Each business sets its own prices, so visitors compare them and choose who to book; new businesses can add a special offer to win their first customers. A smart pick suggests one business and says why, but it never chooses for the visitor. Visitors pay the business directly and review each job, earning points toward money off their next booking. Only real customers can review, so good hosts build a reputation people can trust, and Liwa families earn from regular visitors all year. The app works in English and Arabic and can be installed on a phone as a web app.
+### For the committee: where each criterion is answered
+
+| Criterion | Section |
+|---|---|
+| **Working MVP** | [1. Working MVP: try it in 2 minutes](#1-working-mvp-try-it-in-2-minutes) |
+| **Problem and fit** | [2. Problem and fit](#2-problem-and-fit) |
+| **Evidence from real users** | [3. Evidence from real users](#3-evidence-from-real-users) and [Changes since Milestone 3](#changes-since-milestone-3) |
+| **Novelty** | [4. Novelty: what's new, and what already exists](#4-novelty-whats-new-and-what-already-exists) |
+| **Feasibility and impact** | [5. Feasibility and impact: who runs it, what it costs, who benefits](#5-feasibility-and-impact-who-runs-it-what-it-costs-who-benefits) |
+| **Partnership** | [6. Partnerships](#6-partnerships) |
+| **AI tools used** | [AI tools used](#ai-tools-used) |
 
 ---
 
-## The problem
+## Changes since Milestone 3
 
-Many visitors who come to Liwa for off-roading and camping own dune buggies, quad bikes, caravans or camping trailers. They keep them in Abu Dhabi, Dubai or Al Ain and tow them for hours to Liwa and back on every trip. That makes each visit harder and more expensive, so they come less often and mostly in festival season. When they leave, everything they brought leaves with them, and Liwa families earn little from these regular visitors.
+At Milestone 3 on 15 December, two outside testers had tried a full tyre booking on their own phones, one as the business and one as the customer, and we had already built the two things they asked for: the busy switch and a shared GPS location for off-road places. Since then:
 
-- **Tyres:** tyres have to be let down before the dunes and pumped back up before the highway, and many visitors have no compressor, so they drive home or to the nearest pump on soft tyres.
-- **Getting stuck:** vehicles get stuck in soft sand, and drivers without recovery gear or experience have to wait for help.
-- **Storage:** storing these vehicles is a recognised problem in the UAE. Dubai's RTA opened a 335-space yard for caravans, boats and trailers to reduce random parking ([RTA](https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/launching-al-ruwayyah-yard-to-streamline-parking-for-caravans-boats-and-trailers)), and Abu Dhabi City Municipality asks people not to leave vehicles and boats in public spaces ([WAM](https://www.wam.ae/en/article/c1w8zus-abu-dhabi-municipality-urges-public-not-abandon)).
+| When | What changed | See it |
+|---|---|---|
+| 16 Dec | **Requests reach the business on WhatsApp.** After booking, one tap sends the request to the chosen business on WhatsApp, so they see it even when the app is closed | [Live app](https://robinheera.github.io/dhafra-dock/app/) |
+| 16 Dec | **The busy switch works live.** Price lists update while a visitor fills in a form, and the visitor is told straight away if the business they chose has just switched to busy | [Live app](https://robinheera.github.io/dhafra-dock/app/) |
+| 16 Dec | **The app's own record as proof:** the testers' booking, downloaded from the app's activity summary | [`proof/dhafra_dock_activity.csv`](proof/dhafra_dock_activity.csv) |
+| Final | **Meet me at Liwa station.** In *Get it ready*, one tap asks the host to bring the vehicle to Liwa train station, for visitors arriving on the new Etihad Rail line | [Screenshot](docs/img/get-ready-train.png) |
+| Final | **A demo link for judges.** `app/?demo` runs in your browser with two sample businesses, so every step can be tried on one phone | [Try it](https://robinheera.github.io/dhafra-dock/app/?demo) |
+| Final | **Tested and fixed.** An automated test runs every main flow and the demo link (28 of 28 checks passed with 0 errors on 18 December), and a booking made between 11 pm and midnight no longer suggests a time that has already passed | [`tests/last_run.txt`](tests/last_run.txt) |
+| Final | **README rebuilt around the judging criteria**, with what already exists, each claim with its proof and status, sourced numbers, and who runs it and what it costs. Also new: screenshots, a demo video, an 8-slide pitch deck and a handover guide | [Demo video](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4), [deck](docs/Dhafra-Dock-pitch.pdf), [handover guide](docs/HANDOVER.md) |
 
-## Who it's for
+---
 
-| User | What they get |
+## 1. Working MVP: try it in 2 minutes
+
+Everything below works today on one phone or computer, with no account in our shared database:
+
+1. Open **https://robinheera.github.io/dhafra-dock/app/?demo** and choose English or العربية.
+2. **Create account → Visiting Liwa.** Use any name, any 05 number and any password of 6 or more characters: in the demo, it all stays in your browser.
+3. **Book a tyre air point.** Pick a place and *Pump air in*. The price list shows both sample businesses with their own prices, the 20% offer and the smart pick's reasons. Choose one and send.
+4. **Profile → Log out**, then **I already have an account**: log in as the business you chose, the garage (050 000 0001) or the tyre service (050 000 0002), with the password `demo123`. Accept the job and mark it done.
+5. Log back in as yourself, open **My requests**, leave a review and see your 20 points.
+6. **Store a vehicle** with the garage. Once the garage has checked it in, tap **Get it ready → By train? Meet me at Liwa station**: the garage now sees "Deliver to: Liwa train station".
+7. Press **Stuck in the sand?** to send a recovery request with your location, then switch the whole app to **Arabic** with the language button.
+
+*Start the demo again* on the welcome screen resets it. The [live app](https://robinheera.github.io/dhafra-dock/app/) works the same way in shared mode, between two phones, with an alert as each request arrives.
+
+### What backs each claim
+
+| Claim | Evidence | Status |
+|---|---|---|
+| The app works end to end: storage, Get it ready (including delivery to the station), tyre points, recovery, accept and decline, the busy switch, reviews, points, English and Arabic | The demo link above; our [automated test](tests/last_run.txt) of every main flow and of the demo link (28 of 28 checks passed, 0 errors, 18 December); the [demo video](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4) | ✅ Proven |
+| Real people can use it without help | Two people outside our team, a tyre shop worker and a 4x4 owner from Al Ain, booked and did a tyre job on their own phones, both without help ([their answers](proof/testers/README.md), [video](https://www.youtube.com/watch?v=UH3eGjff3qE)) | ✅ Proven, small test |
+| Prices are clear before booking | Both testers said yes; every form shows each business's price before booking | ✅ Proven |
+| We change it for its users | Both testers' requests were built within a day: the *Taking new requests* switch, and a shared GPS location for off-road places ([what we changed](proof/testers/README.md#what-we-learned)) | ✅ Proven |
+| The app keeps its own record | [`proof/dhafra_dock_activity.csv`](proof/dhafra_dock_activity.csv), downloaded from the app: the testers' booking on 14 December, AED 20 after the business's 20% offer, accepted and marked done | ✅ Proven, one job |
+| Only the customer who booked can review | [`firebase/firestore.rules`](firebase/firestore.rules) accept a review only from the visitor on that job, only after it's finished, never from the business. Limit: phone numbers aren't checked by SMS yet, so one person could open two accounts | ✅ With a stated limit |
+| Liwa businesses will join | No business in Liwa has signed up yet. The prices and the three tyre points in the app are samples | ❌ Not yet: our first step after the hackathon |
+| Train visitors will use it | The station delivery is built and tested, but no train visitor has used it yet | ⚠️ Built, not yet tried by a visitor |
+
+---
+
+## 2. Problem and fit
+
+### The problem
+
+People who come to Liwa for dune driving and camping own buggies, quad bikes, 4x4s and caravans, but they keep them in Abu Dhabi, Dubai or Al Ain. Liwa is about 3 hours by car from Abu Dhabi and 4 to 4.5 hours from Dubai ([YallaMotor](https://www.yallamotor.com/en/news/the-liwa-international-festival-2025-54905)), and there is nowhere in Liwa to leave a vehicle between trips, so buggies, quad bikes and caravans travel there and back on a trailer every time. Nothing they own stays behind for a Liwa business to look after.
+
+Three things go wrong on these trips:
+
+- **Towing.** With nowhere to leave a buggy or a caravan, it goes home on the trailer after every trip, 3 hours each way.
+- **Tyres.** Tyres are let down before the dunes and pumped back up before the highway ([Khaleej Times](https://www.khaleejtimes.com/videos/kt-desert-drive-pay-extra-attention-to-the-tyres-before-cruising-up-the-dunes)). Our customer tester, a 4x4 owner who drives to Liwa for weekend dune trips, wanted a tyre service *"instead of driving slowly on low PSI tires searching for an open petrol station or waiting in long queues"*.
+- **Getting stuck.** One volunteer rescue couple alone has helped more than 6,000 stranded vehicles in the UAE for free ([Gulf News](https://gulfnews.com/uae/people/the-uae-couple-rescuing-stranded-drivers-for-free-and-how-theyve-helped-more-than-6000-vehicles-1.500672635)).
+
+The new train makes this sharper: since late November 2026, **Etihad Rail runs passenger trains to Liwa**, about 1 hour 20 minutes from Abu Dhabi ([Khaleej Times](https://www.khaleejtimes.com/uae/transport/etihad-rail-8-daily-train-trips-liwa-festival-abu-dhabi)). But a train can't carry your buggy, and from the station visitors need a taxi or a rental car ([Khaleej Times](https://www.khaleejtimes.com/transport/liwa-festival-tickets-train-taxi-fares-food-guide)).
+
+### Who it's for
+
+| Who | What they need | How they use Dhafra Dock |
+|---|---|---|
+| **Visitors** who bring their own buggy, quad bike, 4x4 or caravan to Liwa | No towing, safe tyre pressure, and help nearby when stuck | Store the vehicle in Liwa, book a tyre point, ask for recovery, and compare every business's price first |
+| **Liwa and Madinat Zayed businesses**: garages with yards, tyre shops, recovery drivers, young locals with a pickup | Paid work from these regular visitors | Set their own prices and offers, accept or decline jobs, and build a rating |
+| **Train visitors** on the new Etihad Rail line | Their own vehicle in Liwa without the 3-hour drive | *Get it ready* at Liwa train station |
+
+### Why it fits Track 2: Community
+
+- **The money stays in Al Dhafra.** Local businesses set their own prices and keep all of it: we take no commission, and visitors pay them directly.
+- **The work goes to locals.** Hosts and helpers are Liwa and Madinat Zayed people and businesses, and a new one gets a fair start: an opening offer, a "New" badge and the same starting rating as everyone else.
+- **Visitors can come back more often**, outside festival season too, because their vehicle is already waiting in Liwa.
+- **Safer trips:** tyres done right before the highway, and a nearby helper when someone is stuck. The app says to call 999 or 998 first if anyone is hurt.
+- **Arabic and English** on every screen, with one button.
+
+---
+
+## 3. Evidence from real users
+
+Two people outside our team tested Dhafra Dock on their own phones on 14 December, in the desert near Al Ain: one as the business and one as the customer.
+
+| Tester | Who they are, in their words | What they did | What they told us |
+|---|---|---|---|
+| **A, the business** | Works at a tyre and 4x4 service shop in Al Ain providing *"the exact same desert vehicle services that garages offer in Al Dhafra"* | Joined as a business, set a 20% offer, accepted the booking and marked it done | Did it without help; setting prices and an offer was clear; *"very likely"* to offer services on an app like this |
+| **B, the customer** | Al Ain resident and 4x4 owner who drives *"out to Liwa and across Al Dhafra for weekend dune driving and desert camping"* | Compared the prices and booked a tyre air service | Did it without help; knew the price before booking; *"very likely"* to use it on a real trip to Liwa |
+
+**What they asked for, and what we built**
+
+| They asked | What we built | When |
+|---|---|---|
+| The business: *"An easy toggle to mark myself busy or offline when the shop or mobile unit already has a queue"* | A *Taking new requests* switch: a busy business leaves every price list until it switches back. Since 16 December, a visitor is told at once if their chosen business goes busy | 15 December, improved 16 December |
+| The customer: *"a live GPS pin drop option for desert exit points in Liwa, since street addresses do not work off-road"* | *Somewhere else* with *Share my location* on tyre jobs; the business gets directions to the pin | 15 December |
+
+The app's own record of their booking is in [`proof/dhafra_dock_activity.csv`](proof/dhafra_dock_activity.csv): a tyre job on 14 December, AED 20 after the business's 20% offer, accepted and marked done. Their full answers, their consent and the [test video](https://www.youtube.com/watch?v=UH3eGjff3qE) are in [`proof/testers/`](proof/testers/README.md).
+
+**Limits:** two testers, both from Al Ain rather than Liwa, and one real job. No Liwa business and no train visitor has used it yet.
+
+---
+
+## 4. Novelty: what's new, and what already exists
+
+### What's new
+
+1. **A home base for your own vehicle, all year.** Your buggy, quad bike, 4x4 or caravan waits in Liwa between trips, checked and ready. Nothing we found does this outside festival season.
+2. **Train + your own vehicle.** With the new rail line, a visitor can take the train to Liwa and find their own buggy or 4x4 waiting at the station, ready to ride. No towing and no 3-hour drive. Without Dhafra Dock, coming by train means leaving your own vehicle at home.
+3. **Bookable tyre air points at the dune edge**, with each business's price shown before booking.
+4. **Liwa locals are the providers, and they keep every dirham.** We take no commission. New businesses get a fair start: everyone starts with the same rating, offers up to 50% off help win first customers, and the smart pick never pushes a newcomer down.
+5. **A suggestion that explains itself.** The smart pick shows its reasons ("Lowest price: AED 22", "Closest to Mezaira'a: under 1 km"), and only customers who booked a job can review it.
+
+### What already exists, and how we're different
+
+| Today's option | What it does well | What it misses |
+|---|---|---|
+| **Festival RV parking and camping**, booked through the festival's official app ([Khaleej Times](https://www.khaleejtimes.com/uae/uaes-liwa-festival-2027-guide-free-entry-6000-drone-shows-camping-fireworks)), including Liwa Sports Club's serviced parking with power, water and drainage ([Liwa Sports Club](https://lsc.ae/mec-category/liwa-activities)), which held 840 caravans in the 2024 season ([Nukta](https://nukta.com/liwa-sports-club-attempts-to-set-new-world-record)) | A serviced place for people **staying in** their caravan or camp during the festival | Only during the festival, and only while you're there. Your vehicle can't wait in Liwa between trips, and nobody prepares or delivers it |
+| **Family or friends near the desert** | Free and trusted | Only for people who have them. No check-ins, no photos, no delivery, and nothing is recorded |
+| **Free volunteer rescue**, such as the **[UAE Rescue Group app (إنقاذ الإمارات)](https://apps.apple.com/ae/app/id1455614366)** and **[BlueRex Offroad Rescue](https://gulfnews.com/uae/people/the-uae-couple-rescuing-stranded-drivers-for-free-and-how-theyve-helped-more-than-6000-vehicles-1.500672635)** | Free help anywhere in the UAE | Depends on a volunteer being free and nearby. We don't replace volunteers: Dhafra Dock adds paid local helpers with a price you see first, and towing to a garage |
+| **Recovery companies**, such as **[Bada Zayed Recovery Service](https://carrecoverybadazayed.odoo.com)** | Paid 24/7 towing and desert recovery in the Western Region, including Liwa | One company at a time: no storage or tyre points, and no way to compare helpers' prices |
+| **Tyre checkpoints at organised drives**, such as the **[KT Desert Drive](https://www.khaleejtimes.com/videos/kt-desert-drive-pay-extra-attention-to-the-tyres-before-cruising-up-the-dunes)** | Safe tyre pressure for that event's drivers | Only during the event |
+| **Buggy rental companies**, mostly around Dubai | Vehicles ready to ride | You ride their vehicles, not your own |
+| **City storage yards**, such as **[Dubai RTA's 335-space yard for caravans, boats and trailers](https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/launching-al-ruwayyah-yard-to-streamline-parking-for-caravans-boats-and-trailers)** | Organised parking in the city | Hours from the desert, with no preparation or delivery |
+| **Train + taxi or rental car** ([Khaleej Times](https://www.khaleejtimes.com/transport/liwa-festival-tickets-train-taxi-fares-food-guide)) | Fast, no driving | You can't bring your own buggy or 4x4 |
+| **Dhafra Dock** | Your own vehicle waits in Liwa all year, prepared and delivered to your camp or the train station; bookable tyre points; nearby helpers; every business's own price side by side; verified reviews; English and Arabic | Starts small: a few hosts in Liwa and Madinat Zayed (see [Limits](#limits)) |
+
+**In one line:** the festival parks caravans for people staying at the festival; Dhafra Dock keeps your own desert vehicle in Liwa between trips, run by Liwa locals, so you can come back any weekend, even by train.
+
+---
+
+## 5. Feasibility and impact: who runs it, what it costs, who benefits
+
+**Who runs it.** Our team runs the pilot, taking turns each week: answer messages, sign up and check new hosts, look at new reviews, and download the activity summary. Everything a new person needs is in [`docs/HANDOVER.md`](docs/HANDOVER.md), and all settings (places, prices, festival dates, tyre points) are at the top of one file, `app/app.js`, so a Liwa partner such as a garage or a youth group can take it over without writing code.
+
+**What it costs: AED 0 a month.** The app is hosted free on GitHub Pages, and shared mode runs on Firebase's free Spark plan, which includes 1 GiB of storage, 50,000 reads and 20,000 writes a day ([Firebase](https://firebase.google.com/docs/firestore/pricing)). That is enough for a pilot. The app never handles payments, so there is no payment fee and no money to manage, and each business gives the AED 10 points discount itself (`voucherPaidBy: 'host'` in the settings), so nothing depends on our money.
+
+**Who benefits, and by how much**
+
+| Who | What they gain | How much |
+|---|---|---|
+| **Liwa and Madinat Zayed families, garages and young locals** | Monthly storage rent and paid jobs (tyres, preparation, delivery, recovery), with a rating that builds their reputation | **An example, not a forecast:** a garage yard storing 10 vehicles at the app's suggested AED 300 a month earns **AED 3,000 a month**. **100% stays with the business:** we take no commission |
+| **New local businesses** | A fair start: an opening offer, a "New" badge and an equal starting rating | Offers up to 50% off, for a day, a week, a month or until turned off |
+| **Visitors** | No towing, safer tyres for the drive home, help nearby, and their own vehicle waiting even if they come by train | Abu Dhabi to Liwa: about **3 hours** by car ([YallaMotor](https://www.yallamotor.com/en/news/the-liwa-international-festival-2025-54905)) or **1 hour 20 minutes** by train ([Khaleej Times](https://www.khaleejtimes.com/uae/transport/etihad-rail-8-daily-train-trips-liwa-festival-abu-dhabi)), with no trailer either way |
+| **Liwa shops, fuel stations and cafés** | Visitors whose vehicles wait in Liwa can come back any weekend, not only in festival season | Measured during the pilot with the activity summary |
+
+**The scale it can grow into:** the last Liwa International Festival welcomed **more than 700,000 visitors** over 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)), and the new train line brings people to Liwa without their vehicles.
+
+**How we measure it:** the app's **Activity summary** counts visitors, businesses, requests, finished jobs, the average rating and **the income earned by local businesses**, and downloads a CSV with no names or phone numbers. We plan to publish it in `proof/` every month of the pilot.
+
+**Pilot goals for the first 3 months** (goals, not results): 3 hosts in Liwa, 20 vehicles stored, 1 tyre point running on weekends, and a monthly activity report.
+
+**The main risk** is that no Liwa business joins: none has yet. Our first step after the hackathon is to sign up three, starting with garages that already have a business licence and a yard, since storing vehicles for money needs one.
+
+**If it grows:**
+
+| When | What we change |
 |---|---|
-| **Visitors** (desert-vehicle owners from Abu Dhabi, Dubai and Al Ain) | No towing on every trip, safer tyres for the drive home, and help when stuck |
-| **Hosts and helpers** (Liwa and Madinat Zayed families, young locals, garages) | Storage rent and paid service jobs, with a star rating that builds their reputation |
-| **Local businesses** (shops, fuel stations, garages, cafés) | More frequent visits all year, not only in festival season |
+| More than a few hundred active users | Each phone loads only its own area's requests instead of everything, so it stays inside the free plan |
+| More businesses join | Check phone numbers by SMS, and show a business's phone number only after a booking |
+| Costs appear | Firebase's pay-as-you-go plan, covered by a small monthly fee for busy businesses or a local sponsor. Visitors always use it free |
+| Storage for money grows | Work with licensed garages first (see [Limits](#limits)) |
+
+---
+
+## 6. Partnerships
+
+**No written partnership yet.** In December we contacted a Liwa desert camp and a recovery company about joining as the first hosts; neither has replied yet. Any letter or email we receive goes in [`partnership/`](partnership/README.md).
 
 ---
 
@@ -36,156 +201,74 @@ Many visitors who come to Liwa for off-roading and camping own dune buggies, qua
 
 | Feature | Where |
 |---|---|
-| Sign up as a visitor, or as a host or helper who chooses their place (one of the named places, or **somewhere else**: they type its name and can share their location so visitors see how far they are), their services and **their own prices** (the form starts with suggested prices), with an optional opening offer. The name is asked in English and Arabic (the app fills in the second one), so it shows in the language on screen | Sign-up screens, Profile |
-| Vehicle storage booking for 2 days, 1 week, 1 month, the Liwa festival season or any number of days (each business can set a cheaper price for 1 month and the festival season), and "Get it ready" requests with delivery to the camp | Visitor home |
-| Tyre air point booking: let air out, pump air in, or both, each with every business's own price | Visitor home |
-| Named places in Liwa and Madinat Zayed, each with a Directions button that opens Google Maps, or **somewhere else**: the visitor types the place (for example Al Ain) and can share their location, so the price list shows how far away each business is. For a tyre job somewhere else, the business comes to them, with directions to the shared location | Storage and tyre forms |
-| Vehicle types with "Other": the person types what the vehicle is | Every request form |
-| "Stuck in the sand?" recovery request that shares the phone's location, with **two options**: pull the vehicle out of the sand (cheaper), or pull it out and tow it to the nearest garage. The visitor picks a helper from the price list or sends it to every available helper. A reminder to call 999 or 998 first if anyone is hurt | Visitor home |
-| My requests: status, photo check-ins, a call button, and a review once the job is done | My requests |
-| **Verified reviews:** after a finished job, the visitor gives 1 to 5 stars and can add a few words. Only the visitor who got that service can review it, and they can edit their review later. Reviews show as "Verified booking" with no reviewer name | My requests, host Profile, `firebase/firestore.rules` |
-| **Price list:** every request form lists the businesses that offer the service, each with its own price for what the visitor picked, any offer, rating, distance and jobs done. It can be sorted by price, distance or reviews. The visitor chooses, the request goes to that business only, and they accept or decline it | Storage, tyre and recovery forms |
-| **Busy switch:** a business turns *Taking new requests* off on its home screen when it already has a queue. It then leaves every price list until it turns it back on, and the jobs it already has stay. Our business tester asked for this. A visitor with a request form open sees the change straight away | Business home, Profile |
-| **WhatsApp to the business:** after booking, one tap sends the request to the business the visitor chose on WhatsApp, with a link to open the app and accept. It reaches them even when the app is closed. The button stays on the request until the business answers | Request sent page, My requests |
-| **Special offers for new businesses:** a business can take up to 50% off all its prices, for 1 day, 1 week, 1 month or until they turn it off. Businesses with fewer than 3 finished jobs show a "New" badge, and offers show as "20% off" in the price list | Sign-up, host Profile → My prices (and My place) |
-| **Smart pick (suggests only):** it weighs each business's price, distance and reviews, and suggests one with up to three reasons, such as "Lowest price: AED 80" or "Closest to Mezaira'a: 3 km". Nothing is chosen for the visitor, so new businesses get the same chance | Storage, tyre and recovery forms |
-| **Points for reviews:** every review earns 20 points, good or bad, and 80 points take AED 10 off one storage or tyre booking. Points are counted from reviews each time, never stored, so nobody can type in extra points. The business gives the AED 10 discount itself and sees it on the booking before accepting (`voucherPaidBy` in the settings) | Visitor home, Profile, booking forms |
-| Host jobs: requests sent to them (first) and to every business, Accept or Decline, "I'm on my way" with a Google Maps link, vehicle check-in, photo check-ins from the phone camera, Mark ready, Mark done, an off-duty switch for recovery calls, and **My prices** to change prices and offers any time | Jobs, Profile |
-| Live alerts: a banner, vibration and a count in the tab title when a request or an update arrives (shared mode, while the app is open) | `app/cloud.js` |
-| The agreed price is saved with each request and shown to both sides (with the offer in it), and a clear note that visitors pay the business directly | Request forms, My requests, Jobs |
-| Activity summary with a CSV download that has no names or phone numbers (it says whether a review has words and the voucher amount, never the review itself) | Profile → Activity summary |
-| English / Arabic with one button | All screens, `app/i18n.js` |
-| Installs on a phone as a web app and opens with a weak signal | `app/manifest.webmanifest`, `app/sw.js` |
-| Two modes: prototype (saved on one phone) and shared (free Firebase, live between phones) | `app/app.js`, `app/cloud.js`, `firebase/firestore.rules` |
+| Sign up as a visitor, or as a business that chooses its place (one of the named places, or **somewhere else** with a shared location), its services, **its own prices** and an optional opening offer. Names are asked in English and Arabic, and the app fills in the second one | Sign-up, Profile |
+| Vehicle storage for 2 days, 1 week, 1 month, the festival season or any number of days, and **Get it ready** with delivery to your camp or **Liwa train station** | Visitor home |
+| Tyre air points: let air out, pump air in, or both, each with every business's own price | Visitor home |
+| **Stuck in the sand?**: shares the phone's location, with two options (pull out, or pull out and tow to the nearest garage), sent to one helper or every available helper. Reminds people to call 999 or 998 first if anyone is hurt | Visitor home |
+| **Price list** with each business's price, any offer, rating, distance and jobs done, sorted by price, distance or reviews. The request goes only to the business the visitor chooses, who accepts or declines | Every request form |
+| **Smart pick** that suggests one business with up to three reasons, and never chooses | Every request form |
+| **Busy switch**: a business turns *Taking new requests* off and leaves every price list until it turns it back on. Asked for by our business tester | Business home, Profile |
+| **WhatsApp to the business**: one tap sends the request to the chosen business, with a link to open the app and accept | Request sent page, My requests |
+| **Verified reviews** (1 to 5 stars and a few words) and **points** (20 per review; 80 points take AED 10 off one booking, given by the business) | My requests, Profile |
+| Business jobs: accept, decline, "I'm on my way" with a Google Maps link, check-in, photo check-ins, Mark ready, Mark done, an off-duty switch for recovery, and **My prices** | Jobs, Profile |
+| Live alerts with a banner and vibration when a request or update arrives (shared mode, while the app is open) | `app/cloud.js` |
+| **Activity summary** with a CSV download that has no names or phone numbers | Profile → Activity summary |
+| English and Arabic with one button, and it opens with a weak signal after the first visit | All screens, `app/i18n.js`, `app/sw.js` |
+| Three ways to run it: the demo link (`?demo`: this browser only, with two sample businesses), prototype (saved on one phone) and shared (free Firebase, live between phones) | `app/app.js`, `app/cloud.js`, `firebase/firestore.rules` |
 
----
+<p>
+<img src="docs/img/get-ready-train.png" width="200" alt="Get it ready, delivered to Liwa train station">
+<img src="docs/img/business-home.png" width="200" alt="A business's home: the stored vehicle to deliver to Liwa train station">
+<img src="docs/img/price-list-arabic.png" width="200" alt="The price list in Arabic">
+<img src="docs/img/activity-summary.png" width="200" alt="Activity summary with income for local businesses">
+</p>
 
-## How it works
-
-1. **Sign up.** A visitor enters their name in English and Arabic (the app fills in the second one for them to check), a UAE mobile number and a password. A host or helper also chooses their area, the services they offer and their own prices, and can add an opening offer.
-2. **Compare and choose.** The visitor books storage, a tyre point or recovery. The form lists every business that offers it, with its own price. The smart pick suggests one and says why, and the visitor chooses (see below).
-3. **Match.** The chosen business sees the request with the agreed price and accepts or declines it. If they decline, the visitor chooses another. A recovery request can also go to every available helper at once. In shared mode, phones show an alert within a second or two.
-4. **Do the job.** The host checks the vehicle in, adds photo check-ins and marks it ready, or heads to a stuck vehicle with a Google Maps link. The visitor sees every step in *My requests*.
-5. **Pay and review.** The visitor pays the host directly, then gives 1 to 5 stars and a few words. Each review earns points toward money off a later booking, and builds the host's reputation for the smart pick.
-6. **Measure.** The activity summary counts visitors, hosts, requests, completed jobs, the average rating and income for local hosts, and downloads a CSV with no names or phone numbers.
-
----
-
-## Demo flow for judges
-
-1. Open the app on two phones (https://robinheera.github.io/dhafra-dock/app/) and choose a language.
-2. **Phone 2:** sign up as *A Liwa host or helper*, offer all three services and change a price or two. Then log out and sign up a second business with different prices and a 20% opening offer.
-3. **Phone 1:** sign up as *Visiting Liwa* and open vehicle storage. Both businesses are listed with their own prices; sort by price or distance, and read the smart pick's reasons. Choose one and book. Then press **Stuck in the sand?**, pick **Pull out of the sand** or **tow to the nearest garage**, and choose a helper.
-4. **Phone 2:** the request appears with an alert and the agreed price. Press **I'm on my way**, check the stored vehicle in and add a photo, or press **Decline** to see the visitor asked to choose another business.
-5. **Phone 1:** follow each step in *My requests*, call the business with one tap, and review the job when it is done: the home screen shows the 20 points earned. After four reviews, tick "Use 80 points" to take AED 10 off a booking.
-6. Open **Profile → Activity summary** to see the numbers and download the CSV.
-7. Press the language button to switch the whole app to **Arabic**.
-
-With only one phone (prototype mode), do the visitor steps, log out, then sign up as a host.
-
----
-
-## Testable claims
-
-- **No app store needed.** The app installs from the browser on any phone.
-- **Prices are clear before booking.** Every form shows the price or says it is still to be confirmed. Visitors pay the host directly, and the app never takes payment.
-- **Requests reach hosts fast.** In shared mode, a request made on a visitor's phone shows on hosts' phones within a second or two, with a banner and vibration.
-- **Every job leaves a record.** Status changes, photo check-ins and reviews are saved with the request.
-- **Only real customers can review.** In shared mode, the security rules accept a review only from the visitor who booked that job, only once the host has finished it, and never from the host.
-- **It costs nothing to run.** GitHub Pages and Firebase's free plan are enough for a pilot.
-- **Safety comes first.** The recovery screen tells people to call 999 or 998 first if anyone is hurt.
-
----
-
-## Proof
-
-| What | Result | File |
-|---|---|---|
-| Sign-up survey (no names or contact details asked) | Done: **26 people**, none from our team. **21 of 26** would visit Liwa more often if their vehicle waited there, **19** would pay AED 200–700 a month for storage, **20** got stuck in the sand in the last 12 months, and **20** would use a tyre air point | `docs/signup_form.md`, `proof/dhafra_dock_survey.csv` |
-| At least 2 real people using the app (a visitor and a host on two phones) | Done: a tyre shop worker and a 4x4 owner from Al Ain tested it, and both are very likely to use it. The video shows the app before the changes we made from their feedback | `proof/testers/`, [test video](https://www.youtube.com/watch?v=UH3eGjff3qE) |
-| The app's own record of the test | Done: the tester customer chose the tester business from the price list and booked tyre inflating for a 4x4 on 14 December, at AED 20 with the business's 20% offer. The business accepted it and marked it done | `proof/dhafra_dock_activity.csv` |
-
----
+*Screens from the app with test accounts we made for these pictures.*
 
 ## Smart pick: how it suggests a business
 
-The smart pick is a scoring rule, not a trained AI model, so anyone can check why a business was suggested. **It only suggests:** the price list never has a business chosen in advance, and the visitor always picks one themselves.
+The smart pick is a scoring rule, not a trained AI model, so anyone can check why a business was suggested. **It only suggests:** no business is chosen in advance, and the visitor always picks one.
 
-**Data:** each business's own price for what the visitor picked (after any offer), the village it signed up with (village-centre coordinates in the settings), the place the visitor chose (or their location for recovery), its verified reviews, and the jobs it finished.
+1. Every business gets a review score. Each starts as if it had 3 reviews of 4 stars, so a new business isn't pushed down and one 5-star review can't put anyone on top: `review score = (4 × 3 + sum of stars) / (3 + number of reviews)`
+2. It gets a price score (the lowest price scores 1, a price twice as high scores 0.5) and a distance score (the nearest scores 1, further ones less).
+3. They are added with weights. Storage and tyres: price 45%, reviews 35%, distance 20%. Recovery, where speed matters most: distance 50%, price 25%, reviews 25%.
+4. Only businesses within 50 km of the nearest one can be suggested. The highest total is suggested, with up to three reasons that are true compared with every other business: lowest price, a special offer, closest (by more than 1 km), best reviews or most jobs done.
 
-**Rule:**
-
-1. Give every business a review score. Every business starts as if it had 3 reviews of 4 stars, so a new business isn't pushed down and one 5-star review can't put anyone on top:
-
-   `review score = (4 × 3 + sum of stars) / (3 + number of reviews)`
-
-2. Give it a price score (the lowest price scores 1, a price twice as high scores 0.5) and a distance score (the nearest scores 1, further ones less).
-3. Add them up with weights. For storage and tyres: price 45%, reviews 35%, distance 20%. For recovery, where speed matters most: distance 50%, price 25%, reviews 25%.
-4. Only businesses within 50 km of the nearest one can be suggested, so a cheap business far away is never suggested over a nearby one. The highest total is suggested, with up to three reasons that are true compared with every other business: lowest price, a special offer, closest (by more than 1 km), best reviews, or most jobs done. If none of these stands out, the reason is "best mix of price, distance and reviews".
-5. The visitor can sort the list by price, distance or reviews, and chooses any business. The request goes to that business only, who accepts or declines it.
-
-**Assumptions:** a village centre stands in for each business's exact location (a business or visitor somewhere else can share their own), and distance is a straight line, not a road route. Without a shared location, a place somewhere else has no distance. The weights and numbers (4 stars, 3 reviews, 1 km, 50 km) are starting values in `SMART_PICK` and `PICK_WEIGHTS` in `app/app.js`, to be tuned with real pilot data.
-
----
-
-## Existing solutions and how ours is different
-
-| Today's option | What it does well | What it misses |
-|---|---|---|
-| **[UAE Rescue Group's app (إنقاذ الإمارات)](https://apps.apple.com/ae/app/id1455614366)** and volunteer teams such as **[BlueRex Offroad Rescue](https://gulfnews.com/uae/people/the-uae-couple-rescuing-stranded-drivers-for-free-and-how-theyve-helped-more-than-6000-vehicles-1.500672635)** | Free volunteer rescue anywhere in the UAE: the app shares your location and the nearest volunteer contacts you | Emergency rescue only: no storage or tyre points, and no income for Liwa locals |
-| **Recovery companies** such as **[Bada Zayed Recovery Service](https://carrecoverybadazayed.odoo.com)** | Paid 24/7 towing and desert recovery in the Western Region, including Liwa | No storage or tyre points |
-| **Tyre checkpoints at organised drives**, such as the **[KT Desert Drive](https://www.khaleejtimes.com/videos/kt-desert-drive-pay-extra-attention-to-the-tyres-before-cruising-up-the-dunes)** | Safe tyre pressure for that event's drivers | Only during the event |
-| **Buggy rental companies**, mostly around Dubai | Vehicles ready to ride | You ride their vehicles, not your own |
-| **City storage yards**, such as **[Dubai RTA's yard for caravans, boats and trailers](https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/launching-al-ruwayyah-yard-to-streamline-parking-for-caravans-boats-and-trailers)** | Organised parking in the city | Far from the desert, with no preparation or camp delivery |
-| **Dhafra Dock** | **Run by Liwa locals:** storage at the desert, vehicles prepared and delivered to the camp, bookable tyre points, nearby recovery helpers, each business's own prices side by side, verified reviews and a smart pick that suggests and explains, English and Arabic | Starts small: a few hosts in Liwa and Madinat Zayed (see Limits) |
-
-We found no service in Liwa that stores and prepares visitors' desert vehicles or runs bookable tyre points.
-
----
+**Assumptions:** a village centre stands in for each business's exact location (a business or visitor somewhere else can share their own), and distance is a straight line. The numbers are starting values in `SMART_PICK` and `PICK_WEIGHTS` in `app/app.js`, to be tuned with pilot data.
 
 ## Limits
 
-- Requests pop up live while the app is open. When it is closed, the business gets them by WhatsApp.
+- Requests pop up live while the app is open. When it's closed, the business gets them by WhatsApp.
 - The starting prices (for example AED 100 to pull a vehicle out of the sand) and the three tyre points are samples until real businesses set their own.
-- Some checks run in the app, not on a server: the agreed price and a visitor's points. Phone numbers are not checked by SMS. Businesses see every booking, price and voucher before they accept.
+- The demo link's two businesses are samples, its accounts stay in that browser only, and it hides the call and WhatsApp buttons, since the sample numbers aren't real.
+- Some checks run in the app, not on a server: the agreed price and a visitor's points. Businesses see every booking, price and discount before they accept.
+- Phone numbers aren't checked by SMS yet.
 - Storing vehicles for money needs a business licence, so the service starts with hosts that already have one, such as garages with yards.
 - Recovery is not an emergency service. If anyone is hurt, call 999 or 998 first.
 
 ## Privacy
 
 - Sign-up asks only for a name (in English and Arabic), a UAE mobile number and a password.
-- Passwords are never stored as plain text: salted SHA-256 hashes in prototype mode, and Firebase Authentication in shared mode.
-- In shared mode, signed-in users can see each other's names and phone numbers, so visitors and hosts can call each other. Only signed-in users can read anything, and the security rules stop people from changing other people's requests.
-- A visitor's location is shared only when they ask for recovery, or when they tap *Share my location* for a place somewhere else.
-- The activity CSV has no names or phone numbers, and the survey asks for no names or contact details.
-- Reviews show no reviewer name, only the stars, the words, the service and the month.
+- Passwords are never stored as plain text: salted SHA-256 hashes in prototype mode and the demo, and Firebase Authentication in shared mode.
+- In shared mode, signed-in users can see each other's names and phone numbers so visitors and businesses can call each other. Only signed-in users can read anything, and the security rules stop people from changing other people's requests.
+- A visitor's location is shared only when they ask for recovery, or tap *Share my location* for a place somewhere else.
+- The activity CSV has no names or contact details. Reviews show no reviewer name.
 
-## Scalability and next steps
+## AI tools used
 
-- **More areas and tyre points:** add them in the settings at the top of `app/app.js`. No other code changes are needed.
-- **Real prices** from the survey and the first hosts.
-- **Licensed partners first:** start with garages that already have yards and a licence, then more Liwa families as the service grows.
-
----
-
-## Tech stack
-
-- **App:** HTML, CSS and JavaScript, an installable web app with a service worker, hosted on GitHub Pages
-- **Shared mode:** Firebase Authentication and Cloud Firestore (free Spark plan)
-- **Maps and calls:** Google Maps links for helpers, phone call and WhatsApp links
-- **Photos:** taken with the phone camera and compressed in the app
-
----
+- **Claude (Anthropic)** helped us write and review the app's code, the English and Arabic text, this README and the other documents, the pitch deck, the automated test in `tests/`, and the demo video (an automated screen recording of the app with test accounts, with captions added). It also checked the activity numbers against the files in `proof/`.
+- The **smart pick** and the **English ↔ Arabic name filling** (`app/names.js`) are fixed rules written in code, not AI models.
+- Our team made every decision and tested the app with real people.
 
 ## How to run it
 
 ### 1. The app
 
 1. Turn on GitHub Pages for this repo (**Settings → Pages →** deploy from the `main` branch, root folder). The app appears at `https://robinheera.github.io/dhafra-dock/app/`.
-2. Fill in the settings at the top of `app/app.js`: the team WhatsApp number, the suggested starting prices in AED that a new business's price form starts with (`0` = free; storage has a price per day with cheaper 1-month and festival plans, the tyre service has one price per option, and recovery has `RESCUE_PRICES` for pulling out and for towing to a garage), the special-offer limit (`OFFERS`), the festival dates, vehicle types, the areas and the tyre points (each with map coordinates).
+2. Fill in the settings at the top of `app/app.js`: the team WhatsApp number, the suggested starting prices in AED (`0` = free), the special-offer limit (`OFFERS`), the festival dates, vehicle types, the areas and the tyre points (each with map coordinates).
 3. All English and Arabic text is in `app/i18n.js`.
 
-To try it on a computer, run `python -m http.server` inside `app/` and open http://localhost:8000.
+To try it on a computer, run `python -m http.server` inside `app/` and open http://localhost:8000 (add `?demo` for the demo with two sample businesses).
 
 ### 2. Shared mode (free Firebase plan, about 15 minutes)
 
@@ -194,42 +277,30 @@ To try it on a computer, run `python -m http.server` inside `app/` and open http
 3. **Build → Firestore Database → Create database**, pick a location close to the UAE, and start in **production mode**.
 4. In Firestore, open **Rules**, replace everything with the contents of `firebase/firestore.rules`, and press **Publish**. Do this again whenever that file changes: the rules are what stop fake reviews.
 5. **Project settings (gear) → Your apps → Web (`</>`) → Register app.** Copy the `firebaseConfig` object it shows.
-6. In `app/app.js`, replace `FIREBASE: null` with that object, for example `FIREBASE: { apiKey: '...', authDomain: '...', projectId: '...', storageBucket: '...', messagingSenderId: '...', appId: '...' },`. These values are meant to be public; the security rules protect the data.
+6. In `app/app.js`, replace the `FIREBASE` settings with that object. These values are meant to be public; the security rules protect the data.
 7. **Authentication → Settings → Authorized domains → Add domain:** `robinheera.github.io`.
-8. Commit, push, and open the app on two phones: sign up as a visitor on one and as a host on the other.
+8. Commit, push, and open the app on two phones: sign up as a visitor on one and as a business on the other.
 
-The free plan's daily limits are far above what a pilot needs. Photos are stored as small compressed images inside the database, so no paid storage is needed.
+Photos are stored as small compressed images inside the database, so no paid storage is needed.
 
-### 3. Sign-up survey
+### 3. The automated test
 
-The questions are in `docs/signup_form.md`, and the 26 answers are in `proof/dhafra_dock_survey.csv`.
-
----
+See [`tests/README.md`](tests/README.md). It runs the main flows in a browser and writes the result to `tests/last_run.txt`.
 
 ## Repository structure
 
 ```
-app/
-  index.html                       the app
-  app.js                           screens, requests and jobs (settings at the top)
-  cloud.js                         shared mode: Firebase sign-in and live sync between phones
-  i18n.js                          all English and Arabic text
-  names.js                         writes a name in Arabic letters from English letters, and back
-  app.css                          design
-  sw.js, manifest.webmanifest      installable app that opens with a weak signal
-  icons/                           app icons
-
-firebase/
-  firestore.rules                  who can read and change what in shared mode
-
+app/                     the app (settings at the top of app.js; all text in i18n.js)
+firebase/firestore.rules who can read and change what in shared mode
 docs/
-  signup_form.md                   sign-up survey questions
-
-proof/                             the testers' feedback, the app's record of their booking and the survey answers (no names)
-partnership/                       where letters or emails from partners go
+  HANDOVER.md            how to run the pilot week by week, and how to hand it over
+  Dhafra-Dock-pitch.pdf  the pitch deck (8 slides)
+  Dhafra-Dock-demo.mp4   the demo video
+  img/                   screens of the app
+tests/                   the automated test of the main flows and the demo link, and its last result
+proof/                   testers' answers and the app's record of their booking (no names)
+partnership/             letters or emails from partners, when we have them
 ```
-
----
 
 ## Credits
 
@@ -238,7 +309,6 @@ partnership/                       where letters or emails from partners go
 
 ## Team
 
-Consists of three members:
 1. Robin Heera
 2. Mohammed Nahyan Ashraf
 3. Jeriah Daniel Stephenson

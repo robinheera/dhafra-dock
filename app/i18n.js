@@ -7,7 +7,7 @@ window.I18N = {
     'lang.switch': 'العربية',
 
     'welcome.s1.t': 'Store it in Liwa',
-    'welcome.s1.d': 'Leave your 4x4 or any other vehicle with a trusted local host. No more towing.',
+    'welcome.s1.d': 'Leave your 4x4 or any other vehicle with a trusted local host. No more towing, and it can meet you at Liwa train station.',
     'welcome.s2.t': 'Tyre air points',
     'welcome.s2.d': 'Let your tyres down before the dunes and pump them up before the highway.',
     'welcome.s3.t': 'Stuck? Get help',
@@ -125,8 +125,11 @@ window.I18N = {
     'rd.title': 'Get it ready',
     'rd.lead': 'Your host checks, cleans and charges your vehicle before you arrive.',
     'rd.when': 'When are you arriving?',
-    'rd.deliver': 'Deliver it to my camp',
-    'rd.camp': 'Camp location or landmark',
+    'rd.deliver': 'Deliver it to me',
+    'rd.camp': 'Your camp, a landmark or Liwa train station',
+    'rd.station.btn': 'By train? Meet me at Liwa station',
+    'rd.station.place': 'Liwa train station',
+    'rd.station.hint': 'Trains now run from Abu Dhabi to Liwa. Leave the car at home: your host brings your own vehicle to the station, ready to ride.',
     'rd.submit': 'Send request',
 
     'ty.title': 'Book a tyre air point',
@@ -228,6 +231,8 @@ window.I18N = {
     'hv.title': 'Vehicles in your care',
     'hv.none': 'No vehicles yet. Accept a storage request to start.',
     'demo.host': 'Prototype: requests made on this phone appear here. In the live version they come from visitors\' phones.',
+    'demo.banner': 'Demo: everything stays in this browser, and two sample businesses are ready. To see the business side, log in as the garage (\u2066050\u00a0000\u00a00001\u2069) or the tyre service (\u2066050\u00a0000\u00a00002\u2069) with the password demo123.',
+    'demo.reset': 'Start the demo again',
 
     'act.accept': 'Accept',
     'act.checkin': 'Check in vehicle',
@@ -461,7 +466,7 @@ window.I18N = {
     'lang.switch': 'English',
 
     'welcome.s1.t': 'اتركها في ليوا',
-    'welcome.s1.d': 'اترك سيارة الدفع الرباعي أو أي مركبة أخرى عند مضيف محلي موثوق، وارتح من القطر.',
+    'welcome.s1.d': 'اترك سيارة الدفع الرباعي أو أي مركبة أخرى عند مضيف محلي موثوق، وارتح من القطر، ويمكن أن تنتظرك في محطة قطار ليوا.',
     'welcome.s2.t': 'نقاط هواء الإطارات',
     'welcome.s2.d': 'خفّف هواء إطاراتك قبل الطعوس، وعبّئها قبل الطريق السريع.',
     'welcome.s3.t': 'علقت؟ اطلب المساعدة',
@@ -579,8 +584,11 @@ window.I18N = {
     'rd.title': 'جهّزها لي',
     'rd.lead': 'يفحص المضيف مركبتك وينظّفها ويشحنها قبل وصولك.',
     'rd.when': 'متى ستصل؟',
-    'rd.deliver': 'أوصلها إلى مخيمي',
-    'rd.camp': 'موقع المخيم أو أقرب معلم',
+    'rd.deliver': 'أوصلها إليّ',
+    'rd.camp': 'مخيمك أو أقرب معلم أو محطة قطار ليوا',
+    'rd.station.btn': 'بالقطار؟ قابلني في محطة ليوا',
+    'rd.station.place': 'محطة قطار ليوا',
+    'rd.station.hint': 'يمكنك الآن الوصول إلى ليوا بالقطار من أبوظبي. اترك سيارتك في البيت، وسيُحضر المضيف مركبتك إلى المحطة جاهزة للانطلاق.',
     'rd.submit': 'أرسل الطلب',
 
     'ty.title': 'احجز نقطة هواء الإطارات',
@@ -682,6 +690,8 @@ window.I18N = {
     'hv.title': 'المركبات لديك',
     'hv.none': 'لا توجد مركبات بعد. اقبل طلب تخزين للبدء.',
     'demo.host': 'نسخة تجريبية: الطلبات المُرسلة من هذا الهاتف تظهر هنا. في النسخة الكاملة تصل من هواتف الزوار.',
+    'demo.banner': 'تجربة: يبقى كل شيء في هذا المتصفح، ويوجد نشاطان تجاريان تجريبيان جاهزان. لرؤية جهة النشاط التجاري، سجّل الدخول باسم الكراج (\u2066050\u00a0000\u00a00001\u2069) أو خدمة الإطارات (\u2066050\u00a0000\u00a00002\u2069) وكلمة المرور \u2066demo123\u2069.',
+    'demo.reset': 'ابدأ التجربة من جديد',
 
     'act.accept': 'قبول',
     'act.checkin': 'استلام المركبة',

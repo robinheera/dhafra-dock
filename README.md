@@ -14,7 +14,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 | 📊 **Pitch deck (8 slides)** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
 | 🧪 **Tester video** | https://www.youtube.com/watch?v=UH3eGjff3qE (two outside testers on their own phones, before the changes we made from their feedback) |
 
-**In short:** people who drive Liwa's dunes tow their buggies, quad bikes and caravans about 3 hours each way, because there is nowhere in Liwa to leave them between trips. Dhafra Dock lets Liwa businesses store those vehicles, run tyre air points and pull out stuck vehicles, each at their own prices, in English and Arabic. Two outside testers did a full booking on their own phones without help, and the app passes 28 of 28 automated checks.
+**In short:** people who drive Liwa's dunes tow their buggies, quad bikes and caravans about 3 hours each way, because there is nowhere in Liwa to leave them between trips. Dhafra Dock lets Liwa businesses store those vehicles, run tyre air points and pull out stuck vehicles, each at their own prices, in English and Arabic. Two outside testers did a full booking on their own phones without help.
 
 ### For the committee: where each criterion is answered
 

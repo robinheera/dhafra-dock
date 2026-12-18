@@ -6,6 +6,8 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 
 ![Dhafra Dock: welcome screen, price list with smart pick, "Get it ready" with delivery to Liwa train station, and the price list in Arabic](docs/img/hero.png)
 
+*Mariam, Hameem and Saeed in these screens are sample businesses we made for the pictures, not real businesses, and their prices are only examples.*
+
 | | |
 |---|---|
 | ▶️ **Try it in 2 minutes** | **https://robinheera.github.io/dhafra-dock/app/?demo**: a demo in your browser with two sample businesses. No account in our shared database and no real phone number needed ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
@@ -216,12 +218,9 @@ The app's own record of their booking is in [`proof/dhafra_dock_activity.csv`](p
 | English and Arabic with one button, and it opens with a weak signal after the first visit | All screens, `app/i18n.js`, `app/sw.js` |
 | Three ways to run it: the demo link (`?demo`: this browser only, with two sample businesses), prototype (saved on one phone) and shared (free Firebase, live between phones) | `app/app.js`, `app/cloud.js`, `firebase/firestore.rules` |
 
-<p>
-<img src="docs/img/get-ready-train.png" width="200" alt="Get it ready, delivered to Liwa train station">
-<img src="docs/img/business-home.png" width="200" alt="A business's home: the stored vehicle to deliver to Liwa train station">
-<img src="docs/img/price-list-arabic.png" width="200" alt="The price list in Arabic">
-<img src="docs/img/activity-summary.png" width="200" alt="Activity summary with income for local businesses">
-</p>
+| Get it ready: delivery to Liwa train station | A business's home: jobs and income | Booking in Arabic, with smart pick | Activity summary, with no names |
+|---|---|---|---|
+| ![Get it ready: the visitor asks the host to bring the stored buggy to Liwa train station](docs/img/get-ready-train.png) | ![A business's home: vehicles stored, jobs done, expected income and the switch for taking new requests](docs/img/business-home.png) | ![Booking a tyre air point in Arabic, with the smart pick suggestion and each business's price](docs/img/price-list-arabic.png) | ![Activity summary: visitors, hosts, requests, rating and income for local businesses, with no names or phone numbers](docs/img/activity-summary.png) |
 
 *Screens from the app with test accounts we made for these pictures.*
 

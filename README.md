@@ -1,6 +1,6 @@
 # Dhafra Dock · مرسى الظفرة
 
-**A home base in Liwa for visitors' own desert vehicles, run by Liwa locals: vehicle storage, tyre air points and help when you're stuck in the sand.**
+**A home base in Liwa for visitors own desert vehicles, run by Liwa locals: vehicle storage, tyre air points and help when you're stuck in the sand.**
 
 Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 

@@ -10,7 +10,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 |---|---|
 | ▶️ **Try it in 2 minutes** | **https://robinheera.github.io/dhafra-dock/app/?demo**: a demo in your browser with two sample businesses. No account in our shared database and no real phone number needed ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
 | 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
-| 🎬 **Demo video (1 min 46 s)** | [Watch it in your browser](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4): the whole app, step by step, with captions ([file](docs/Dhafra-Dock-demo.mp4)) |
+| 🎬 **Demo video (1 min 45 s)** | [Watch it in your browser](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4): the whole app, step by step, with captions ([file](docs/Dhafra-Dock-demo.mp4)) |
 | 📊 **Pitch deck (8 slides)** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
 | 🧪 **Tester video** | https://www.youtube.com/watch?v=UH3eGjff3qE (two outside testers on their own phones, before the changes we made from their feedback) |
 

@@ -21,7 +21,6 @@ Our first partner is **BAGOMA Auto Repair Workshop**, in the Industrial Area of 
 
 **Next:** set up the workshop business account in the live app with its prices, then find hosts in Liwa town itself.
 
-![The signed partnership letter from BAGOMA Auto Repair Workshop, dated 18 December 2026](BAGOMA-partnership-letter.png)
 
 ## Other contacts
 
@@ -30,3 +29,8 @@ In December we also contacted a Liwa desert camp and a recovery company about jo
 **Who we want next:** Liwa garages that already have a yard and a licence (storage), Liwa families and young locals (tyre points and recovery), and Liwa camps (delivery to the camp).
 
 The only phone number in this folder is the workshop business number, printed on the letter for checking it. Letters, emails or photos from other Al Dhafra organisations will go here too, with personal phone numbers removed.
+
+
+## Appendix 
+![The signed partnership letter from BAGOMA Auto Repair Workshop, dated 18 December 2026](BAGOMA-partnership-letter.png)
+*BAGOMA-confirmation-19-December(2):* a WhatsApp message from the owner on 19 December 2026, [shown below](#the-owners-confirmation-19-december) as received.

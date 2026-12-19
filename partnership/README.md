@@ -9,7 +9,7 @@ Our first partner is **BAGOMA Auto Repair Workshop**, in the Industrial Area of 
 | **The letter** | [`BAGOMA-partnership-letter.pdf`](BAGOMA-partnership-letter.pdf), dated 18 December 2026 |
 | **Signed by** | Azizul Islam, Owner, with the workshop stamp |
 | **To check it** | Call the workshop on +971 50 135 3182, the number printed on the letter |
-| *Written confirmation* | A WhatsApp message from the owner on [19th December], [shown below](#the-owners-confirmation) as received |
+| **Written Confirmation** | A WhatsApp message from the owner on [19th December], [shown below](#the-owners-confirmation) as received |
 
 **What the workshop agreed to**
 

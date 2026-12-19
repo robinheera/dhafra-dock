@@ -269,7 +269,7 @@ The smart pick is a scoring rule, not a trained AI model, so anyone can check wh
 
 ## AI tools used
 
-- **Claude (Anthropic)** helped us write and review the app's code, the English and Arabic text, this README and the other documents, the pitch deck, the automated test in `tests/`, and the demo video (an automated screen recording of the app with test accounts, with captions added; the voice-over is our own). It also checked the activity numbers against the files in `proof/`.
+- **Claude (Anthropic)** planning, research, code drafting, and drafting the pitch deck and the handover guide. Every commit was made by a team member.
 - The **smart pick** and the **English ↔ Arabic name filling** (`app/names.js`) are fixed rules written in code, not AI models.
 - Our team made every decision and tested the app with real people.
 

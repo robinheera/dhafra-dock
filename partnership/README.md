@@ -17,7 +17,7 @@ Our first partner is **BAGOMA Auto Repair Workshop**, in the Industrial Area of 
 - Answering customer requests in the app, telling its customers about Dhafra Dock and sharing the app with them, and working with our team to improve the service.
 - Dhafra Dock is free for the workshop to use and takes no commission. Customers pay the workshop directly.
 
-**How we got it:** we called the workshop, explained Dhafra Dock, and sent the owner the letter to check. He signed it and asked us to add the workshop stamp, which the workshop sent us.
+**How we got it:** we called the workshop, explained Dhafra Dock, and messaged thee owner about it. He then wrote a leetter, signed and stamped it and sent it to us.
 
 **Next:** set up the workshop business account in the live app with its prices, then find hosts in Liwa town itself.
 

@@ -34,6 +34,7 @@ The only phone number in this folder is the workshop business number, printed on
 
 ### The owner's confirmation
 
-We asked the owner on WhatsApp to confirm, in his own words, that BAGOMA is working with us on Dhafra Dock 6:01 PM. His reply came at 7:34 PM on 19th December. The screenshot is unedited, and it shows no personal phone numbers.
+We asked the owner on WhatsApp to confirm, in his own words, that BAGOMA is working with us on Dhafra Dock (6:01 PM). His reply came at 7:34 PM on 19 December. The screenshot is unedited, and it shows no personal phone numbers.
 
+<p align="center"><img src="BAGOMA-confirmation.jpg" width="760" alt="WhatsApp chat with BAGOMA Auto Repair Workshop. The owner, Azizul, confirms that BAGOMA is working with us on Dhafra Dock: it is actively working with the team, has been promoting the app to its customers, and has introduced it to around 7 of them, 3 of whom took the app link."></p>
 

@@ -33,4 +33,5 @@ The only phone number in this folder is the workshop business number, printed on
 
 ## Appendix 
 ![The signed partnership letter from BAGOMA Auto Repair Workshop, dated 18 December 2026](BAGOMA-partnership-letter.png)
-*BAGOMA-confirmation-19-December(2):* a WhatsApp message from the owner on 19 December 2026, [shown below](#the-owners-confirmation-19-december) as received.
+
+*BAGOMA-confirmation-19-December(2)* a WhatsApp message from the owner on 19 December 2026, [shown below](#the-owners-confirmation-19-december) as received.

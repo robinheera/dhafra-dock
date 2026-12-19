@@ -308,7 +308,6 @@ firebase/firestore.rules who can read and change what in shared mode
 docs/
   HANDOVER.md            how to run the pilot week by week, and how to hand it over
   Dhafra-Dock-pitch.pdf  the pitch deck (8 slides)
-  Dhafra-Dock-demo.mp4   a silent copy of the demo video (the full one is on YouTube)
   img/                   screens of the app
 tests/                   the automated test of the main flows and the demo link, and its last result
 proof/                   testers' answers and the app's record of their booking (no names)

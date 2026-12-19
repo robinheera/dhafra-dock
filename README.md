@@ -12,11 +12,12 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 |---|---|
 | ▶️ **Try it in 2 minutes** | **https://robinheera.github.io/dhafra-dock/app/?demo**: a demo in your browser with two sample businesses. No account in our shared database and no real phone number needed ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
 | 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
-| 🎬 **Demo video (1 min 45 s)** | [Watch it in your browser](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4): the whole app, step by step, with captions ([file](docs/Dhafra-Dock-demo.mp4)) |
+| 🎬 **Demo video (2 min 51 s)** | [Watch it on YouTube](https://youtu.be/Xc5QMBtuNgc): the whole app, step by step, with a voice-over and captions ([silent copy in the repo](docs/Dhafra-Dock-demo.mp4)) |
+| 🤝 **Local partner** | **BAGOMA Auto Repair Workshop**, Madinat Zayed, signed up to offer vehicle storage and recovery through the app ([signed letter](partnership/BAGOMA-partnership-letter.pdf)) |
 | 📊 **Pitch deck (8 slides)** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
 | 🧪 **Tester video** | https://www.youtube.com/watch?v=UH3eGjff3qE (two outside testers on their own phones, before the changes we made from their feedback) |
 
-**In short:** people who drive Liwa's dunes tow their buggies, quad bikes and caravans about 3 hours each way, because there is nowhere in Liwa to leave them between trips. Dhafra Dock lets Liwa businesses store those vehicles, run tyre air points and pull out stuck vehicles, each at their own prices, in English and Arabic. Two outside testers did a full booking on their own phones without help.
+**In short:** people who drive Liwa's dunes tow their buggies, quad bikes and caravans about 3 hours each way, because there is nowhere in Liwa to leave them between trips. Dhafra Dock lets Liwa businesses store those vehicles, run tyre air points and pull out stuck vehicles, each at their own prices, in English and Arabic. Two outside testers did a full booking on their own phones without help, and our first local partner, BAGOMA Auto Repair Workshop in Madinat Zayed, has signed up to offer storage and recovery through the app.
 
 ### For the committee: where each criterion is answered
 
@@ -27,7 +28,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 | **Evidence from real users** | [3. Evidence from real users](#3-evidence-from-real-users) and [Changes since Milestone 3](#changes-since-milestone-3) |
 | **Novelty** | [4. Novelty: what's new, and what already exists](#4-novelty-whats-new-and-what-already-exists) |
 | **Feasibility and impact** | [5. Feasibility and impact: who runs it, what it costs, who benefits](#5-feasibility-and-impact-who-runs-it-what-it-costs-who-benefits) |
-| **Partnership** | [6. Partnerships](#6-partnerships) |
+| **Partnership** | [6. Partnerships](#6-partnerships): a signed letter from BAGOMA Auto Repair Workshop, Madinat Zayed |
 | **AI tools used** | [AI tools used](#ai-tools-used) |
 
 ---
@@ -41,10 +42,12 @@ At Milestone 3 on 15 December, two outside testers had tried a full tyre booking
 | 16 Dec | **Requests reach the business on WhatsApp.** After booking, one tap sends the request to the chosen business on WhatsApp, so they see it even when the app is closed | [Live app](https://robinheera.github.io/dhafra-dock/app/) |
 | 16 Dec | **The busy switch works live.** Price lists update while a visitor fills in a form, and the visitor is told straight away if the business they chose has just switched to busy | [Live app](https://robinheera.github.io/dhafra-dock/app/) |
 | 16 Dec | **The app's own record as proof:** the testers' booking, downloaded from the app's activity summary | [`proof/dhafra_dock_activity.csv`](proof/dhafra_dock_activity.csv) |
+| 18 Dec | **A local partner.** BAGOMA Auto Repair Workshop in Madinat Zayed signed a letter to offer vehicle storage and recovery to visitors through the app, at its own prices, and to tell its customers about Dhafra Dock | [Signed letter](partnership/BAGOMA-partnership-letter.pdf) |
 | Final | **Meet me at Liwa station.** In *Get it ready*, one tap asks the host to bring the vehicle to Liwa train station, for visitors arriving on the new Etihad Rail line | [Screenshot](docs/img/get-ready-train.png) |
 | Final | **A demo link for judges.** `app/?demo` runs in your browser with two sample businesses, so every step can be tried on one phone | [Try it](https://robinheera.github.io/dhafra-dock/app/?demo) |
+| Final | **A new demo video with a voice-over**, slower and in full HD so every screen can be read | [YouTube](https://youtu.be/Xc5QMBtuNgc) |
 | Final | **Tested and fixed.** An automated test runs every main flow and the demo link (28 of 28 checks passed with 0 errors on 18 December), and a booking made between 11 pm and midnight no longer suggests a time that has already passed | [`tests/last_run.txt`](tests/last_run.txt) |
-| Final | **README rebuilt around the judging criteria**, with what already exists, each claim with its proof and status, sourced numbers, and who runs it and what it costs. Also new: screenshots, a demo video, an 8-slide pitch deck and a handover guide | [Demo video](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4), [deck](docs/Dhafra-Dock-pitch.pdf), [handover guide](docs/HANDOVER.md) |
+| Final | **README rebuilt around the judging criteria**, with what already exists, each claim with its proof and status, sourced numbers, and who runs it and what it costs. Also new: screenshots, a demo video, an 8-slide pitch deck and a handover guide | [Demo video](https://youtu.be/Xc5QMBtuNgc), [deck](docs/Dhafra-Dock-pitch.pdf), [handover guide](docs/HANDOVER.md) |
 
 ---
 
@@ -66,13 +69,14 @@ Everything below works today on one phone or computer, with no account in our sh
 
 | Claim | Evidence | Status |
 |---|---|---|
-| The app works end to end: storage, Get it ready (including delivery to the station), tyre points, recovery, accept and decline, the busy switch, reviews, points, English and Arabic | The demo link above; our [automated test](tests/last_run.txt) of every main flow and of the demo link (28 of 28 checks passed, 0 errors, 18 December); the [demo video](https://robinheera.github.io/dhafra-dock/docs/Dhafra-Dock-demo.mp4) | ✅ Proven |
+| The app works end to end: storage, Get it ready (including delivery to the station), tyre points, recovery, accept and decline, the busy switch, reviews, points, English and Arabic | The demo link above; our [automated test](tests/last_run.txt) of every main flow and of the demo link (28 of 28 checks passed, 0 errors, 18 December); the [demo video](https://youtu.be/Xc5QMBtuNgc) | ✅ Proven |
 | Real people can use it without help | Two people outside our team, a tyre shop worker and a 4x4 owner from Al Ain, booked and did a tyre job on their own phones, both without help ([their answers](proof/testers/README.md), [video](https://www.youtube.com/watch?v=UH3eGjff3qE)) | ✅ Proven, small test |
 | Prices are clear before booking | Both testers said yes; every form shows each business's price before booking | ✅ Proven |
 | We change it for its users | Both testers' requests were built within a day: the *Taking new requests* switch, and a shared GPS location for off-road places ([what we changed](proof/testers/README.md#what-we-learned)) | ✅ Proven |
 | The app keeps its own record | [`proof/dhafra_dock_activity.csv`](proof/dhafra_dock_activity.csv), downloaded from the app: the testers' booking on 14 December, AED 20 after the business's 20% offer, accepted and marked done | ✅ Proven, one job |
 | Only the customer who booked can review | [`firebase/firestore.rules`](firebase/firestore.rules) accept a review only from the visitor on that job, only after it's finished, never from the business. Limit: phone numbers aren't checked by SMS yet, so one person could open two accounts | ✅ With a stated limit |
-| Liwa businesses will join | No business in Liwa has signed up yet. The prices and the three tyre points in the app are samples | ❌ Not yet: our first step after the hackathon |
+| Local businesses will offer their services through it | BAGOMA Auto Repair Workshop in Madinat Zayed signed a letter on 18 December to offer vehicle storage and recovery through the app ([letter](partnership/BAGOMA-partnership-letter.pdf)) | ✅ Signed. Its first jobs are still to come |
+| Businesses in Liwa town will join | None yet. The prices and the three tyre points in the app are samples | ❌ Not yet: our first step after the hackathon |
 | Train visitors will use it | The station delivery is built and tested, but no train visitor has used it yet | ⚠️ Built, not yet tried by a visitor |
 
 ---
@@ -180,7 +184,7 @@ The app's own record of their booking is in [`proof/dhafra_dock_activity.csv`](p
 
 **Pilot goals for the first 3 months** (goals, not results): 3 hosts in Liwa, 20 vehicles stored, 1 tyre point running on weekends, and a monthly activity report.
 
-**The main risk** is that no Liwa business joins: none has yet. Our first step after the hackathon is to sign up three, starting with garages that already have a business licence and a yard, since storing vehicles for money needs one.
+**The main risk** is that too few businesses join. The first has: BAGOMA Auto Repair Workshop in Madinat Zayed signed up to offer storage and recovery ([letter](partnership/BAGOMA-partnership-letter.pdf)), but no business in Liwa town has joined yet. Our first step after the hackathon is to sign up three there, starting with garages that already have a business licence and a yard, since storing vehicles for money needs one.
 
 **If it grows:**
 
@@ -195,7 +199,17 @@ The app's own record of their booking is in [`proof/dhafra_dock_activity.csv`](p
 
 ## 6. Partnerships
 
-**No written partnership yet.** In December we contacted a Liwa desert camp and a recovery company about joining as the first hosts; neither has replied yet. Any letter or email we receive goes in [`partnership/`](partnership/README.md).
+**BAGOMA Auto Repair Workshop** (Industrial Area, Madinat Zayed, Al Dhafra Region) is our first partner. Its owner, Azizul Islam, signed a partnership letter dated 18 December 2026, with the workshop stamp: [**the signed letter**](partnership/BAGOMA-partnership-letter.pdf).
+
+| The workshop agreed to | Details |
+|---|---|
+| **Offer two services through the app** | **Vehicle storage** between desert trips, and **vehicle recovery**: pulling stuck vehicles out of the sand and towing them to the workshop for repair |
+| **Set its own prices** | Dhafra Dock is free for the workshop and takes no commission. Customers pay the workshop directly |
+| **Bring in customers** | Answer requests in the app, tell its customers about Dhafra Dock and share the app with them |
+| **Help improve it** | Work with our team to improve the service |
+| **Be checked** | It agreed to the letter being published here. To check it, call the workshop on +971 50 135 3182, the number on the letter |
+
+**Next:** set up the workshop business account in the live app with its prices, then find hosts in Liwa town. In December we also contacted a Liwa desert camp and a recovery company; neither has replied yet. How we got the letter, and a picture of it: [`partnership/`](partnership/README.md).
 
 ---
 
@@ -255,7 +269,7 @@ The smart pick is a scoring rule, not a trained AI model, so anyone can check wh
 
 ## AI tools used
 
-- **Claude (Anthropic)** helped us write and review the app's code, the English and Arabic text, this README and the other documents, the pitch deck, the automated test in `tests/`, and the demo video (an automated screen recording of the app with test accounts, with captions added). It also checked the activity numbers against the files in `proof/`.
+- **Claude (Anthropic)** helped us write and review the app's code, the English and Arabic text, this README and the other documents, the pitch deck, the automated test in `tests/`, and the demo video (an automated screen recording of the app with test accounts, with captions added; the voice-over is our own). It also checked the activity numbers against the files in `proof/`.
 - The **smart pick** and the **English ↔ Arabic name filling** (`app/names.js`) are fixed rules written in code, not AI models.
 - Our team made every decision and tested the app with real people.
 
@@ -294,11 +308,11 @@ firebase/firestore.rules who can read and change what in shared mode
 docs/
   HANDOVER.md            how to run the pilot week by week, and how to hand it over
   Dhafra-Dock-pitch.pdf  the pitch deck (8 slides)
-  Dhafra-Dock-demo.mp4   the demo video
+  Dhafra-Dock-demo.mp4   a silent copy of the demo video (the full one is on YouTube)
   img/                   screens of the app
 tests/                   the automated test of the main flows and the demo link, and its last result
 proof/                   testers' answers and the app's record of their booking (no names)
-partnership/             letters or emails from partners, when we have them
+partnership/             the signed letter from BAGOMA Auto Repair Workshop, our first partner
 ```
 
 ## Credits

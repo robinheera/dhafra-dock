@@ -9,6 +9,7 @@ Our first partner is **BAGOMA Auto Repair Workshop**, in the Industrial Area of 
 | **The letter** | [`BAGOMA-partnership-letter.pdf`](BAGOMA-partnership-letter.pdf), dated 18 December 2026 |
 | **Signed by** | Azizul Islam, Owner, with the workshop stamp |
 | **To check it** | Call the workshop on +971 50 135 3182, the number printed on the letter |
+| *Written confirmation* | A WhatsApp message from the owner on [19th December], [shown below](#the-owners-confirmation) as received |
 
 **What the workshop agreed to**
 
@@ -20,7 +21,7 @@ Our first partner is **BAGOMA Auto Repair Workshop**, in the Industrial Area of 
 **How we got it:** we called the workshop and explained Dhafra Dock. We then sent the owner the letter to check. He agreed, signed it, and sent us the workshop stamp to add to it.
 
 **Next:** set up the workshop business account in the live app with its prices, then find hosts in Liwa town itself.
-
+![The signed partnership letter from BAGOMA Auto Repair Workshop, dated 18 December 2026](BAGOMA-partnership-letter.png)
 
 ## Other contacts
 
@@ -31,7 +32,9 @@ In December we also contacted a Liwa desert camp and a recovery company about jo
 The only phone number in this folder is the workshop business number, printed on the letter for checking it. Letters, emails or photos from other Al Dhafra organisations will go here too, with personal phone numbers removed.
 
 
-## Appendix 
-![The signed partnership letter from BAGOMA Auto Repair Workshop, dated 18 December 2026](BAGOMA-partnership-letter.png)
+### The owner's confirmation
 
-*BAGOMA-confirmation-19-December(2)* a WhatsApp message from the owner on 19 December 2026, [shown below](#the-owners-confirmation-19-december) as received.
+We asked the owner on WhatsApp to confirm, in his own words, that BAGOMA is working with us on Dhafra Dock ([TIME YOU ASKED]). His reply came at [TIME HE REPLIED] on [DATE]. The screenshot is unedited, and it shows no personal phone numbers.
+
+<p align="center"><img src="BAGOMA-confirmation.jpg" width="760" alt="WhatsApp chat with BAGOMA Auto Repair Workshop. The owner, Azizul Islam, confirms that BAGOMA is working with us on Dhafra Dock: [WHAT HE WROTE, IN SHORT]."></p>
+

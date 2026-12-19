@@ -10,6 +10,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 
 | | |
 |---|---|
+| ⚖️ **For judges** | [JUDGES.md](JUDGES.md): how it works, how to run it, what is new and what is real, on one page |
 | ▶️ **Try it in 2 minutes** | **https://robinheera.github.io/dhafra-dock/app/?demo**: a demo in your browser with two sample businesses. No account in our shared database and no real phone number needed ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
 | 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
 | 🎬 **Demo video** | [Watch it on YouTube](https://youtu.be/Xc5QMBtuNgc): the whole app, step by step, with a voice-over and captions |
@@ -269,7 +270,7 @@ The smart pick is a scoring rule, not a trained AI model, so anyone can check wh
 
 ## AI tools used
 
-- **Claude (Anthropic)** planning, research, code drafting, and drafting the pitch deck and the handover guide. Every commit was made by a team member.
+- **Claude (Anthropic)** planning, research, code drafting (including the automated test), and drafting the README, the pitch deck, the handover guide, the partnership letter that BAGOMA's owner signed, the demo video (edited from our screen recording) and its voice-over script, and the judges' guide. Every commit was made by a team member.
 - The **smart pick** and the **English ↔ Arabic name filling** (`app/names.js`) are fixed rules written in code, not AI models.
 - Our team made every decision and tested the app with real people.
 
@@ -303,6 +304,7 @@ See [`tests/README.md`](tests/README.md). It runs the main flows in a browser an
 ## Repository structure
 
 ```
+JUDGES.md                one page for judges: how it works, how to run it, what is new and what is real
 app/                     the app (settings at the top of app.js; all text in i18n.js)
 firebase/firestore.rules who can read and change what in shared mode
 docs/

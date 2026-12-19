@@ -116,4 +116,4 @@ In shared mode these are Firestore collections ([`app/cloud.js`](app/cloud.js)).
 | How we would run it, week by week | [`docs/HANDOVER.md`](docs/HANDOVER.md) |
 | Everything in the proof folder | [`proof/README.md`](proof/README.md) |
 
-**AI tools used:** Claude (Anthropic) for planning, research, code drafting (including the automated test), and drafting the README, the pitch deck, the handover guide, the partnership letter that BAGOMA's owner signed, the demo video (edited from our screen recording) and its voice-over script, and this page. The smart pick and the name filling are fixed rules in code, not AI models. Every commit was made by a team member.
+**AI tools used:** Claude (Anthropic) planning, research, code drafting, and drafting the README, the pitch deck, the handover guide and the judges' guide. Every commit was made by a team member.

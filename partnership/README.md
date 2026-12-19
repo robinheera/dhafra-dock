@@ -34,6 +34,6 @@ The only phone number in this folder is the workshop business number, printed on
 
 ### The owner's confirmation
 
-We asked the owner on WhatsApp to confirm, in his own words, that BAGOMA is working with us on Dhafra Dock 6:01 PM. His reply came at 7:34 PM on 19th Deceember. The screenshot is unedited, and it shows no personal phone numbers.
+We asked the owner on WhatsApp to confirm, in his own words, that BAGOMA is working with us on Dhafra Dock 6:01 PM. His reply came at 7:34 PM on 19th December. The screenshot is unedited, and it shows no personal phone numbers.
 
 

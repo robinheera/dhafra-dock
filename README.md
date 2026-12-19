@@ -14,7 +14,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 | 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
 | 🎬 **Demo video ** | [Watch it on YouTube](https://youtu.be/Xc5QMBtuNgc): the whole app, step by step, with a voice-over and captions |
 | 🤝 **Local partner** | **BAGOMA Auto Repair Workshop**, Madinat Zayed, signed up to offer vehicle storage and recovery through the app ([signed letter](partnership/BAGOMA-partnership-letter.pdf)) |
-| 📊 **Pitch deck (8 slides)** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
+| 📊 **Pitch deck** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
 | 🧪 **Tester video** | https://www.youtube.com/watch?v=UH3eGjff3qE (two outside testers on their own phones, before the changes we made from their feedback) |
 
 **In short:** people who drive Liwa's dunes tow their buggies, quad bikes and caravans about 3 hours each way, because there is nowhere in Liwa to leave them between trips. Dhafra Dock lets Liwa businesses store those vehicles, run tyre air points and pull out stuck vehicles, each at their own prices, in English and Arabic. Two outside testers did a full booking on their own phones without help, and our first local partner, BAGOMA Auto Repair Workshop in Madinat Zayed, has signed up to offer storage and recovery through the app.

@@ -270,7 +270,7 @@ The smart pick is a scoring rule, not a trained AI model, so anyone can check wh
 
 ## AI tools used
 
-- **Claude (Anthropic)** planning, research, code drafting (including the automated test), and drafting the README, the pitch deck, the handover guide, the partnership letter that BAGOMA's owner signed, the demo video (edited from our screen recording) and its voice-over script, and the judges' guide. Every commit was made by a team member.
+- **Claude (Anthropic)** planning, research, code drafting, and drafting the README, the pitch deck, the handover guide and the judges guide. Every commit was made by a team member.
 - The **smart pick** and the **English ↔ Arabic name filling** (`app/names.js`) are fixed rules written in code, not AI models.
 - Our team made every decision and tested the app with real people.
 

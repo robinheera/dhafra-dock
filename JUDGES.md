@@ -97,7 +97,7 @@ In shared mode these are Firestore collections ([`app/cloud.js`](app/cloud.js)).
 | Businesses in the screenshots (Mariam, Hameem, Saeed) | ⚠️ **Samples** we made for the pictures |
 | Starting prices and the three tyre points | ⚠️ **Samples**, until real businesses set their own |
 | Testers | ✅ **Real people** outside our team: a tyre shop worker and a 4x4 owner from Al Ain. Both agreed to take part. Names, phone numbers and faces are left out. See [`proof/testers/`](proof/testers/README.md) |
-| Partner | ✅ **Real signed letter** from BAGOMA Auto Repair Workshop, Madinat Zayed, dated 18 December, to offer vehicle storage and recovery through the app. See [`partnership/`](partnership/README.md). |
+| Partner | ✅ **Real signed letter** from BAGOMA Auto Repair Workshop, Madinat Zayed, dated 18 December, to offer vehicle storage and recovery through the app, and **a written confirmation from its owner** on 19 December: BAGOMA is actively working with us, has been promoting the app to its customers, and has introduced it to around 7 of them, 3 of whom took the app link. See [`partnership/`](partnership/README.md#the-owners-confirmation). |
 | Businesses in Liwa town | ❌ **None yet.** Our first step after the hackathon |
 | Train visitors | ⚠️ Delivery to the station is **built and tested**, but no train visitor has used it yet |
 
@@ -112,7 +112,7 @@ In shared mode these are Firestore collections ([`app/cloud.js`](app/cloud.js)).
 | Testers' answers, what they asked for and what we built | [`proof/testers/README.md`](proof/testers/README.md) |
 | The app's record of the testers' booking | [`proof/dhafra_dock_activity.csv`](proof/dhafra_dock_activity.csv) |
 | Automated test result | [`tests/last_run.txt`](tests/last_run.txt) |
-| Partner letter | [`partnership/BAGOMA-partnership-letter.pdf`](partnership/BAGOMA-partnership-letter.pdf) |
+| Partner letter and the owner's written confirmation | [`partnership/BAGOMA-partnership-letter.pdf`](partnership/BAGOMA-partnership-letter.pdf), [his message](partnership/README.md#the-owners-confirmation) |
 | How we would run it, week by week | [`docs/HANDOVER.md`](docs/HANDOVER.md) |
 | Everything in the proof folder | [`proof/README.md`](proof/README.md) |
 

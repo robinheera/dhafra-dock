@@ -97,7 +97,7 @@ In shared mode these are Firestore collections ([`app/cloud.js`](app/cloud.js)).
 | Businesses in the screenshots (Mariam, Hameem, Saeed) | ⚠️ **Samples** we made for the pictures |
 | Starting prices and the three tyre points | ⚠️ **Samples**, until real businesses set their own |
 | Testers | ✅ **Real people** outside our team: a tyre shop worker and a 4x4 owner from Al Ain. Both agreed to take part. Names, phone numbers and faces are left out. See [`proof/testers/`](proof/testers/README.md) |
-| Partner | ✅ **Real signed letter** from BAGOMA Auto Repair Workshop, Madinat Zayed, dated 18 December, to offer vehicle storage and recovery through the app. See [`partnership/`](partnership/README.md). ❌ Its business account is not in the live app yet, and it has had no jobs yet |
+| Partner | ✅ **Real signed letter** from BAGOMA Auto Repair Workshop, Madinat Zayed, dated 18 December, to offer vehicle storage and recovery through the app. See [`partnership/`](partnership/README.md). |
 | Businesses in Liwa town | ❌ **None yet.** Our first step after the hackathon |
 | Train visitors | ⚠️ Delivery to the station is **built and tested**, but no train visitor has used it yet |
 

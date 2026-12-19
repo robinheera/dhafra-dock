@@ -12,7 +12,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 |---|---|
 | ▶️ **Try it in 2 minutes** | **https://robinheera.github.io/dhafra-dock/app/?demo**: a demo in your browser with two sample businesses. No account in our shared database and no real phone number needed ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
 | 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
-| 🎬 **Demo video (2 min 51 s)** | [Watch it on YouTube](https://youtu.be/Xc5QMBtuNgc): the whole app, step by step, with a voice-over and captions ([silent copy in the repo](docs/Dhafra-Dock-demo.mp4)) |
+| 🎬 **Demo video ** | [Watch it on YouTube](https://youtu.be/Xc5QMBtuNgc): the whole app, step by step, with a voice-over and captions ([silent copy in the repo](docs/Dhafra-Dock-demo.mp4)) |
 | 🤝 **Local partner** | **BAGOMA Auto Repair Workshop**, Madinat Zayed, signed up to offer vehicle storage and recovery through the app ([signed letter](partnership/BAGOMA-partnership-letter.pdf)) |
 | 📊 **Pitch deck (8 slides)** | [`docs/Dhafra-Dock-pitch.pdf`](docs/Dhafra-Dock-pitch.pdf) |
 | 🧪 **Tester video** | https://www.youtube.com/watch?v=UH3eGjff3qE (two outside testers on their own phones, before the changes we made from their feedback) |

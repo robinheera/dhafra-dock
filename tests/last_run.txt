@@ -1,5 +1,5 @@
-Dhafra Dock automated test: 28 of 28 checks passed, 0 page errors
-Run: 18 December 2026, 21:13 +04
+Dhafra Dock automated test: 84 of 84 checks passed, 0 page errors
+Run: 23 December 2026, 14:58 +04
 
 PASS  sign up business 1 (Mezaira'a: storage, tyres, recovery)
 PASS  sign up business 2 (Hameem: tyres, recovery, 20% offer)
@@ -7,25 +7,81 @@ PASS  sign up visitor
 PASS  Arabic name filled in from the English one  (أحمد علي)
 PASS  price list shows both businesses and the 20% offer
 PASS  smart pick suggests one business with a reason
+PASS  choosing a business asks first, with its price, distance and reviews, and nothing is sent yet
+PASS  "Go back" returns to the list with nothing chosen, and "Cancel" leaves without sending anything
 PASS  booking saves the agreed price after the offer  (AED 24 from 30)
 PASS  WhatsApp button goes to the chosen business
 PASS  business accepts and marks the job done
 PASS  visitor leaves a 5-star review
 PASS  review earns 20 points
+PASS  sorted by price the list shows prices, by distance it shows km, and by reviews it shows the stars  (AED 30 AED 24 | AED 25 | under 1 km away | 55 km away | ★ 5.0 1 review | – No reviews yet)
 PASS  storage booking for 1 month at the business price  (AED 300)
-PASS  business checks the vehicle in
-PASS  Get it ready with delivery to Liwa train station
-PASS  business sees where to deliver
-PASS  business marks the vehicle ready
+PASS  business says yes before the vehicle arrives
+PASS  a vehicle is not checked in until its condition is written
+PASS  business checks the vehicle in with its condition
+PASS  owner sees the condition record
+PASS  owner agrees with the record
+PASS  the price for bringing the vehicle and collecting it is shown before the request is sent
+PASS  a buggy is not allowed on the road, so it comes on a trailer and the visitor is asked how they get to the dunes
+PASS  the taxi from Liwa station: how long to allow and about what it costs
+PASS  by taxi, the place in the desert and the time are needed
+PASS  with the business from the station, the train time is needed
+PASS  Liwa station is offered first for a vehicle in Liwa, and Madinat Zayed is there too
+PASS  by train and taxi: they meet at Tal Moreeb, at the time the visitor chose
+PASS  the visitor has a button to call a taxi
+PASS  business sees where in the desert, the time, how the visitor comes and the agreed price, with directions
+PASS  business reads it in Arabic, with the station and Tal Moreeb
+PASS  the visitor changes the plan: with the business from Madinat Zayed station, and the business sees it
+PASS  the price agreed for a trip stays, even if the business changes its prices later
+PASS  business marks the vehicle ready, and the job stays on its home screen until it is handed over
+PASS  "Mark done": the business finishes the job itself, without waiting for the owner
+PASS  the owner sees who handed it over, and is asked if everything is fine
+PASS  owner reports a problem when the vehicle comes back
+PASS  business sees the problem next to the record both sides agreed
+PASS  back from the trip: checked in again, and the last record is kept
+PASS  "Same as last time" fills in the station, the time and the next same weekday
+PASS  the business sees what to bring with it
+PASS  into the dunes: the owner tells the business where, and when they will be back
+PASS  the business sees who is out and until when
+PASS  late: the business's phone turns red, and says to call the owner, keep trying, then call 999 and what to tell them
+PASS  the owner is asked too, and "I'm back" ends it
+PASS  and the red card is gone
 PASS  a busy business leaves the price list
 PASS  business declines a request
 PASS  recovery request with location sent to every available helper
 PASS  helper goes and finishes the recovery
+PASS  no internet in the dunes: the same request, with its location, goes to the chosen helper by SMS
+PASS  no answer after five minutes: who else to call, and 999
+PASS  "Ask every helper" closes the first request and sends the same one to all
+PASS  a business makes its own A4 poster, with a QR code to its page
+PASS  the page behind the code shows its prices without an account, and never its phone number
+PASS  from the poster to a booking: sign up, and that garage is already picked
+PASS  the activity summary counts bookings that came from a poster
+PASS  what can my yard earn: 6 vehicles at AED 250 is AED 1,500 a month, and the price goes on to the sign-up
 PASS  whole app switches to Arabic, right to left
 PASS  activity summary counts income for local businesses
-PASS  demo link opens with two sample businesses and its log-ins shown
-PASS  demo visitor sees both sample businesses and the 20% offer
+PASS  demo link opens with three sample businesses and its log-ins shown
+PASS  demo visitor sees the three sample businesses and the 20% offer
 PASS  demo never offers to call or message the sample numbers
+PASS  stuck in the sand: the list shows helpers by name, not "Tyres" or "Garage"
+PASS  no location: choose the nearest place, and the distances appear  (Location is switched off for this page. Choose the nearest place below instead. 17 km, 53 km, 76 km)
+PASS  and the helper is told where: near Tal Moreeb
 PASS  demo business logs in with demo123, accepts and finishes the job
 PASS  "Start the demo again" clears the demo and brings back the sample businesses
+PASS  the sample garage's poster page works in the demo
 PASS  the demo never contacts the shared database
+PASS  two phones: a visitor and a garage, both in English and already logged in
+PASS  two phones: three garages with their own prices, for one month and for bringing it to you
+PASS  two phones: one tap on Saeed, then Confirm, and his phone has the request at once  (A visitor chose you for a new request.)
+PASS  two phones: the garage taps the condition, and the visitor reads it
+PASS  two phones: the garage sees where they meet in the desert, and one tap shows it all in Arabic
+PASS  two phones: the garage marks the handover done, and the visitor is asked if all is fine
+PASS  two phones: before the dunes, the visitor says when he'll be back, and the garage reads it in Arabic
+PASS  two phones: one tap moves the clock past that time, and the garage's phone turns red
+PASS  two phones: he is back, the red card and the red message are gone and every step is done  (تمت عودة أحمد بالسلامة.)
+PASS  "Skip to the train" opens with the buggy already in storage, and the garage hears about the trip  (Ahmed is coming: Tal Moreeb, 30 Dec 2026, 16:15.)
+PASS  "Skip to the desert" opens where they meet, on the day of the trip; two taps later comes the question before the dunes, back by 17:30
+PASS  "Start again" clears both phones and the clock
+PASS  two phones never contact the shared database
+PASS  no internet: the app shows 999 and 998 and the helpers saved on the phone
+PASS  no internet: the SMS to a helper carries the location

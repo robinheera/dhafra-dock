@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhafra Dock: two phones, one screen</title>
+<meta name="description" content="Try both sides of Dhafra Dock at once: a visitor's phone and a garage's phone, with sample people. Nothing leaves your browser.">
+<meta name="theme-color" content="#1b1740">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<style>
+/* Two copies of the demo (index.html?demo&phone=…) side by side, in front of the dunes at the hour of the story: the sun
+   goes down as the clock moves, and the sky turns red when Ahmed isn't back. ?stage, for a projector: bigger phones, no hints. */
+@font-face { font-family: "Changa"; src: url("fonts/changa-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Changa"; src: url("fonts/changa-arabic.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Rubik"; src: url("fonts/rubik-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2713; }
+@font-face { font-family: "Rubik"; src: url("fonts/rubik-arabic.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFC; }
+:root { --ink: #1b1740; --ink-2: #332d68; --sun: #ffc629; --quiet: #d5d3ea; --font: "Rubik", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; --display: "Changa", "Rubik", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ink); color: #fff; font-family: var(--font); line-height: 1.4; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: hidden; }
+button, a { font: inherit; }
+.sky { position: fixed; inset: 0; z-index: -1; }
+.sky svg { display: block; width: 100%; height: 100%; }
+.bar { display: flex; align-items: center; gap: 14px; padding: 10px 20px 8px; flex: none; background: rgb(27 23 64 / .82); }
+.bar img { width: 38px; height: 38px; border-radius: 10px; }
+.bar h1 { font-family: var(--display); font-size: 21px; margin: 0; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+.bar h1 span { color: var(--sun); margin-inline-start: 8px; }
+.steps { list-style: none; display: flex; gap: 6px; margin: 0 auto; padding: 0; font-size: 14px; min-width: 0; overflow: hidden; }
+.steps li { display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border-radius: 10px; color: var(--quiet); white-space: nowrap; }
+.steps i { font-style: normal; font-weight: 700; font-size: 13px; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: var(--ink-2); }
+.steps .done { color: #fff; }
+.steps .done i { background: #35c07c; color: #06301c; }
+.steps .now { background: var(--ink-2); color: #fff; font-weight: 600; }
+.steps .now i { background: var(--sun); color: var(--ink); }
+.tools { display: flex; gap: 8px; flex: none; }
+.tools button { min-height: 38px; padding: 0 15px 2px; border-radius: 11px; border: 0; background: var(--ink-2); color: #fff; font-family: var(--display); font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tools button:hover { background: #443d83; }
+#skip { background: var(--sun); color: var(--ink); }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hint { margin: 0; text-align: center; font-size: 15.5px; color: #fff; padding: 2px 20px 9px; min-height: 33px; flex: none; background: rgb(27 23 64 / .82); }
+.hint b { color: var(--sun); font-weight: 600; }
+.tabs { display: none; }
+.stage { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: stretch; padding-top: 10px; }
+.side { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+/* whose phone: the visitor in the orange of the dunes, the garage under its own sign */
+.who { margin: 0 0 8px; padding: 3px 14px 5px; border-radius: 9px; text-align: center; font-size: 14.5px; font-weight: 500; line-height: 1.3; flex: none; background: #bf4316; }
+.who b { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.2; margin-inline-end: 8px; }
+#side-garage .who { background: #0b57a4; box-shadow: inset 0 -3px 0 var(--sun); }
+.phone { position: relative; border-radius: 34px; background: #12102b; padding: 8px; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .25), 0 24px 60px rgb(18 16 43 / .5); transition: box-shadow .25s; }
+.phone.ping { box-shadow: 0 0 0 5px var(--sun), 0 0 44px 8px rgb(255 198 41 / .6); }
+.glass { overflow: hidden; border-radius: 27px; background: #fff; }
+iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+/* between the phones: the time in the story, and the line a request travels along from one phone to the other */
+.between { width: 150px; align-self: center; flex: none; text-align: center; }
+.clock { display: inline-block; padding: 7px 16px 9px; border-radius: 15px; background: rgb(27 23 64 / .82); }
+.clock b { display: block; font-family: var(--display); font-size: 36px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.clock span { font-size: 14px; color: var(--quiet); }
+.clock.jump b { animation: jump .9s ease-out; }
+@keyframes jump { 0% { transform: scale(.6); color: var(--sun); opacity: 0; } 45% { transform: scale(1.25); color: var(--sun); opacity: 1; } 100% { transform: scale(1); } }
+.wire { position: relative; height: 70px; }
+.wire::before { content: ""; position: absolute; top: 50%; inset-inline: 12px; border-top: 4px dotted #fff; opacity: .8; }
+.wire i { position: absolute; top: 50%; left: 14px; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 18px 4px rgb(255 198 41 / .7); opacity: 0; }
+.wire.right i { animation: go-right .8s ease-in-out; }
+.wire.left i { animation: go-left .8s ease-in-out; }
+@keyframes go-right { 0% { left: 14px; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 34px); opacity: 0; } }
+.late-wire .wire::before { border-top-color: #ff8a7e; opacity: 1; }
+@keyframes go-left { 0% { left: calc(100% - 34px); opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: 14px; opacity: 0; } }
+.foot { flex: none; margin: 8px auto; padding: 4px 16px 5px; border-radius: 9px; text-align: center; font-size: 13px; color: #fff; background: rgb(27 23 64 / .82); }
+.foot a { color: var(--sun); }
+.is-stage .hint { display: none; }
+.is-stage .steps { font-size: 17px; gap: 8px; }
+.is-stage .steps i { width: 28px; height: 28px; font-size: 15px; }
+.is-stage .who { font-size: 16px; }
+.is-stage .who b { font-size: 23px; }
+.is-stage .foot { margin: 5px auto; font-size: 12.5px; }
+/* less room: only the current step keeps its name, so the buttons always fit */
+@media (max-width: 1480px) { .steps li span { display: none; } .steps li { padding: 5px 6px; } .steps .now span { display: inline; } .steps .now { padding-inline-end: 12px; } }
+@media (max-width: 1640px) { .is-stage .steps li span { display: none; } .is-stage .steps li { padding: 5px 6px; } .is-stage .steps .now span { display: inline; } .is-stage .steps .now { padding-inline-end: 12px; } }
+/* a phone or a narrow window: one phone at a time, with a tab for each */
+@media (max-width: 860px) {
+  .sky { display: none; }
+  .bar { padding: 6px 10px 5px; gap: 8px; background: none; }
+  .bar img { width: 30px; height: 30px; border-radius: 9px; }
+  .bar h1 { font-size: 17px; flex: 1; }
+  .bar h1 span, .steps, .foot, .between, .who, .wide { display: none; }
+  .tools { gap: 6px; }
+  .tools button { min-height: 36px; padding: 0 10px 2px; font-size: 13.5px; }
+  .hint { text-align: start; padding: 0 12px 6px; font-size: 14px; line-height: 1.35; background: none; }
+  .is-stage .hint { display: block; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 6px; flex: none; }
+  .tabs button { position: relative; min-height: 44px; border: 0; border-radius: 13px; background: var(--ink-2); color: #fff; font-family: var(--display); font-weight: 600; font-size: 16px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #bf4316; }
+  #tab-garage[aria-selected="true"] { background: #0b57a4; box-shadow: inset 0 -4px 0 var(--sun); }
+  .tabs button.new::after { content: ""; position: absolute; top: 9px; right: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--sun); }
+  .stage { display: block; padding: 0; }
+  .side { display: none; height: 100%; }
+  .side.on { display: block; }
+  .phone { padding: 0; border-radius: 0; box-shadow: none; height: 100%; }
+  .phone.ping { box-shadow: none; }
+  .glass { border-radius: 16px 16px 0 0; height: 100%; }
+  iframe { width: 100% !important; height: 100% !important; transform: none !important; }
+}
+@media (max-width: 380px) { .bar h1 { font-size: 15px; } .tools button { padding: 0 8px 2px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .wire i, .clock b { animation: none !important; } .phone { transition: none; } }
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="bar">
+  <img src="icons/icon-192.png" alt="">
+  <h1>Dhafra Dock<span lang="ar">مرسى الظفرة</span></h1>
+  <ol class="steps" id="steps" aria-label="The story so far"></ol>
+  <div class="tools">
+    <button type="button" id="skip">Skip to the train</button>
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="full" class="wide">Full screen</button>
+  </div>
+</header>
+<p class="hint" id="hint" role="status"></p>
+<div class="tabs" role="tablist" aria-label="Whose phone">
+  <button type="button" role="tab" id="tab-visitor" aria-selected="true" aria-controls="side-visitor">Ahmed, visitor</button>
+  <button type="button" role="tab" id="tab-garage" aria-selected="false" aria-controls="side-garage">Saeed, garage</button>
+</div>
+<main class="stage" id="stage">
+  <section class="side on" id="side-visitor">
+    <p class="who"><b>Ahmed</b><span id="where">visitor, at home in Abu Dhabi</span></p>
+    <div class="phone" id="phone-visitor"><div class="glass"><iframe title="Ahmed's phone, the visitor" src="index.html?demo&amp;phone=visitor"></iframe></div></div>
+  </section>
+  <div class="between" id="between"><p class="clock" id="clock" style="margin:0 auto"></p><div class="wire" id="wire" aria-hidden="true"><i></i></div></div>
+  <section class="side" id="side-garage">
+    <p class="who"><b>Saeed</b>garage in Liwa</p>
+    <div class="phone" id="phone-garage"><div class="glass"><iframe title="Saeed's phone, the garage" src="index.html?demo&amp;phone=garage"></iframe></div></div>
+  </section>
+</main>
+<p class="foot">This is the real app, twice. Ahmed, Saeed and the other garages are samples, and nothing leaves this browser. <a href="index.html?demo">Use the demo on your own</a></p>
+<script src="scene.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'dhafraDock.two', W = 390, H = 680;   // the size of each phone's screen, before it is scaled to fit
+  var $ = function (id) { return document.getElementById(id); };
+  var frames = { visitor: document.querySelector('#phone-visitor iframe'), garage: document.querySelector('#phone-garage iframe') };
+  if (/[?&]stage/.test(location.search)) { document.body.classList.add('is-stage'); H = 650; }
+
+  // ---------- fit both phones to the window ----------
+  function fit() {
+    if (window.innerWidth <= 860) return;
+    var box = $('stage').getBoundingClientRect(), who = document.querySelector('.who').offsetHeight + 8;
+    var k = Math.min((box.height - 10 - who - 16 - 6) / H, (window.innerWidth - 150 - 80 - 32) / 2 / W);
+    k = Math.max(0.5, k);
+    Object.keys(frames).forEach(function (s) {
+      var f = frames[s], g = f.parentNode;
+      f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = 'scale(' + k + ')';
+      g.style.width = Math.round(W * k) + 'px'; g.style.height = Math.round(H * k) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+
+  // ---------- the story: which step the sample booking is at ----------
+  var STEPS = [
+    ['Ask', '<b>On Ahmed\'s phone:</b> tap Store a vehicle, tap Saeed in the price list, then Confirm.'],
+    ['Check in', '<b>On Saeed\'s phone:</b> tap Check in vehicle, choose one answer on each line, then Check in.'],
+    ['Agree', '<b>On Ahmed\'s phone:</b> tap the alert, read the condition, then Yes, I agree.'],
+    ['Train', '<b>On Ahmed\'s phone:</b> tap Get it ready, then I\'m coming by train, then Send request.'],
+    ['Ready', '<b>On Saeed\'s phone:</b> the place in the desert and the time are there. Tap Mark ready.'],
+    ['Hand over', '<b>On Ahmed\'s phone:</b> tap Yes, all fine.'],
+    ['Dunes', '<b>On Ahmed\'s phone:</b> he is driving into the dunes. Check the place and the time, then Tell Saeed.'],
+    ['Back by', '<b>Out there, Ahmed has no signal.</b> Tap the Skip button to jump past that time, and watch Saeed\'s phone.']
+  ];
+  var HAND = '<b>At Tal Moreeb, Saeed hands Ahmed his buggy.</b> On Saeed\'s phone, tap Mark done.';
+  var LATE = '<b>Saeed\'s phone says Ahmed isn\'t back, and what to do.</b> On Ahmed\'s phone, tap I\'m back.';
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function data() { try { return JSON.parse(read(KEY)); } catch (e) { return null; } }
+  function booking() {
+    var d = data(), from = read(KEY + '.from');
+    if (d && d.storage) return d.storage.filter(function (b) { return ['cancelled', 'declined'].indexOf(b.status) < 0; }).pop() || null;
+    if (from === 'train') return { status: 'stored', conditionAt: 1, conditionOkAt: 1 };
+    return from === 'desert' ? { status: 'ready' } : null;
+  }
+  // the newest "Back by" plan for that booking
+  function outing(b) {
+    var d = data();
+    return b && d && d.outings ? d.outings.filter(function (o) { return o.bookingId === b.id; }).pop() || null : null;
+  }
+  // the clock both phones follow: the real time, moved ahead by the Skip button
+  function nowMs() { return Date.now() + (Number(read(KEY + '.skip')) || 0); }
+  function handing(b) { return !!b && b.status === 'ready' && !b.handedAt && !b.backAt; }   // ready, and not handed over yet
+  function stepNow() {
+    var b = booking();
+    if (!b) return 0;
+    if (b.status === 'requested' || b.status === 'accepted') return 1;
+    if (b.status === 'stored') return b.conditionOkAt ? 3 : 2;
+    if (b.status === 'preparing') return 4;
+    if (!b.backAt) return 5;
+    var o = outing(b);
+    return !o ? 6 : o.back ? 8 : 7;
+  }
+  function put(id, html) { if ($(id).getAttribute('data-now') !== html) { $(id).innerHTML = html; $(id).setAttribute('data-now', html); } }   // a screen reader hears it once
+  function hm(d) { return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+  function late() { var o = outing(booking()); return !!o && !o.back && nowMs() >= Date.parse(o.by); }
+  // one Skip button: to the train, to the desert on the day of the trip, and past the time Ahmed said
+  function skipTo() {
+    var n = stepNow(), o = outing(booking());
+    if (n < 3) return { text: 'Skip to the train', go: function () { start('train'); } };
+    if (n < 6 && read(KEY + '.from') !== 'desert') return { text: 'Skip to the desert', go: function () { start('desert'); } };
+    if (n === 7 && !late()) return { text: 'Skip to ' + hm(new Date(Date.parse(o.by) + 60e3)), go: function () { ahead(Date.parse(o.by) + 60e3); } };
+    return null;
+  }
+  function tick() {
+    var d = new Date(nowMs()), text = '<b>' + hm(d) + '</b><span>' + d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }) + '</span>';
+    put('clock', text);
+    $('between').classList.toggle('late-wire', late());
+    // the sky behind the phones, at the hour of the story
+    var sk = DDScene.sky(nowMs(), late()).c.join();
+    if (sk !== tick.sky && window.innerWidth > 860) { tick.sky = sk; $('sky').innerHTML = DDScene.world({ ms: nowMs(), late: late(), bare: true }); }
+  }
+  // move both phones ahead to this moment, without touching anything they have saved
+  function ahead(ms) {
+    try { localStorage.setItem(KEY + '.skip', String(Math.round(ms - Date.now()))); } catch (e) {}
+    Object.keys(frames).forEach(function (s) { frames[s].contentWindow.postMessage({ dhafraDock: 'time' }, location.origin); });
+    tick(); flash($('clock'), 'jump', 1000); story();
+  }
+  function story() {
+    var n = stepNow(), sk = skipTo();
+    put('where', n === 5 || n === 6 ? 'visitor, at Tal Moreeb with his buggy' : n === 7 ? 'out in the dunes, no signal' : n === 8 ? 'visitor, back from the dunes' : 'visitor, at home in Abu Dhabi');
+    $('skip').textContent = sk ? sk.text : 'Skip';
+    $('skip').style.visibility = sk ? '' : 'hidden';
+    put('steps', STEPS.map(function (s, i) {
+      return '<li class="' + (i < n ? 'done' : i === n ? 'now' : '') + '"' + (i === n ? ' aria-current="step"' : '') + '><i>' + (i < n ? '✓' : i + 1) + '</i><span>' + s[0] + '</span></li>';
+    }).join(''));
+    put('hint', handing(booking()) ? HAND : n === 7 && late() ? LATE : n < STEPS.length ? STEPS[n][1] : '<b>That is the whole trip.</b> Try the tyre points, Stuck in the sand, or Saeed\'s poster in his Profile. Every screen is in Arabic too: tap <span lang="ar">العربية</span>.');
+  }
+
+  // ---------- pass news between the two phones ----------
+  function show(side) {
+    ['visitor', 'garage'].forEach(function (s) {
+      $('side-' + s).classList.toggle('on', s === side);
+      $('tab-' + s).setAttribute('aria-selected', String(s === side));
+    });
+    $('tab-' + side).classList.remove('new');
+    frames[side].contentWindow.postMessage({ dhafraDock: 'shown' }, location.origin);   // a question that is waiting scrolls into view
+  }
+  function flash(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, ms); }
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (e.origin !== location.origin || !m || !m.dhafraDock || !frames[m.phone]) return;
+    var other = m.phone === 'visitor' ? 'garage' : 'visitor';
+    if (m.dhafraDock === 'saved') {
+      flash($('wire'), m.phone === 'visitor' ? 'right' : 'left', 900);
+      frames[other].contentWindow.postMessage({ dhafraDock: 'look' }, location.origin);
+      story();
+    } else if (m.dhafraDock === 'alert') {
+      flash($('phone-' + m.phone), 'ping', 1800);
+      if ($('tab-' + m.phone).getAttribute('aria-selected') !== 'true') $('tab-' + m.phone).classList.add('new');
+    }
+  });
+
+  function start(from) {
+    try {
+      [KEY, KEY + '.visitor', KEY + '.garage', KEY + '.from', KEY + '.skip'].forEach(function (k) { localStorage.removeItem(k); });
+      if (from) localStorage.setItem(KEY + '.from', from);
+      if (from === 'desert') {   // the day of the trip: next week at 16:15, when Saeed meets him at Tal Moreeb
+        var day = new Date(); day.setDate(day.getDate() + 7); day.setHours(16, 15, 0, 0);
+        localStorage.setItem(KEY + '.skip', String(day.getTime() - Date.now()));
+      }
+    } catch (e) {}
+    try { ['visitor', 'garage'].forEach(function (s) { sessionStorage.removeItem(KEY + '.pick.' + s); }); } catch (e) {}
+    tick(); if (from === 'desert') flash($('clock'), 'jump', 1000);
+    Object.keys(frames).forEach(function (s) { frames[s].contentWindow.location.replace('index.html?demo&phone=' + s); });
+    show('visitor'); $('tab-garage').classList.remove('new');
+    story();
+  }
+  $('again').addEventListener('click', function () { start(''); });
+  $('skip').addEventListener('click', function () { var s = skipTo(); if (s) s.go(); });
+  $('full').addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  });
+  $('tab-visitor').addEventListener('click', function () { show('visitor'); });
+  $('tab-garage').addEventListener('click', function () { show('garage'); });
+
+  story(); tick(); fit();
+  setInterval(function () { tick(); if (stepNow() === 7) story(); }, 1000);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>

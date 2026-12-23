@@ -22,13 +22,36 @@ service cloud.firestore {
     function reviewFields() { return ['rating', 'ratedAt', 'review', 'reviewedAt']; }
     // set once when a visitor books: the points voucher, the business they chose (toHostId),
     // the recovery option (kind), where it is (a named place, or one the visitor typed with its
-    // map position), and on older requests the host they asked first
+    // map position), whether they came from a garage's poster (via), and on older requests the host they asked first
     function bookingFields() {
-      return ['pointsUsed', 'voucherAed', 'askHostId', 'askUntil', 'toHostId', 'kind',
+      return ['pointsUsed', 'voucherAed', 'askHostId', 'askUntil', 'toHostId', 'kind', 'via',
         'location', 'point', 'placeName', 'placeLat', 'placeLon'];
     }
     // the agreed price: set when the visitor books, or by the host who takes a request sent to everyone
     function priceFields() { return ['priceAed', 'listAed', 'offerPct']; }
+
+    // Stored vehicles. What the business writes when a vehicle arrives (past: the record of earlier trips),
+    // what the owner answers, and where and when the owner wants the vehicle.
+    function businessRecord() { return ['condition', 'conditionAt', 'past']; }
+    function ownerRecord() { return ['conditionOk', 'conditionOkAt', 'conditionNote', 'backOk', 'backAt', 'backNote']; }
+    function tripFields() { return ['readyFor', 'readyTime', 'deliverTo', 'deliverStation', 'deliverThen', 'byTaxi', 'bringAed', 'extras']; }
+    function hasTheJob() { return isHost() && request.resource.data.get('hostId', '') == me(); }
+    // the vehicle was handed over, and the business is checking it in again for the next trip
+    function backInStorage() {
+      return hasTheJob() && resource.data.status == 'ready' && request.resource.data.status == 'stored';
+    }
+    // Each side writes only its own part. Once the owner has answered, the record stays as it is
+    // until the vehicle comes back from a trip and is checked in again. "Mark done" (handedAt) belongs to the
+    // business, once the vehicle was ready; the owner only clears it, by asking for a new trip.
+    function recordOk() {
+      return (!changed().hasAny(businessRecord())
+          || (hasTheJob() && (resource.data.get('conditionOkAt', '') == '' || backInStorage())))
+        && (!changed().hasAny(ownerRecord()) || isOwner() || backInStorage())
+        && (!changed().hasAny(tripFields()) || isOwner())
+        && (!changed().hasAny(['handedAt'])
+          || (hasTheJob() && resource.data.status == 'ready')
+          || (isOwner() && request.resource.data.handedAt == ''));
+    }
 
     // A visitor creates their own request. It starts with no host and no review.
     // A request sent to one business names a host account.
@@ -37,6 +60,7 @@ service cloud.firestore {
         && request.resource.data.userId == me()
         && request.resource.data.status == firstStatus
         && !request.resource.data.keys().hasAny(reviewFields().concat(['hostId', 'helperId', 'declinedAt']))
+        && !request.resource.data.keys().hasAny(businessRecord().concat(ownerRecord()).concat(['handedAt']))
         && (!request.resource.data.keys().hasAny(['toHostId'])
           || get(/databases/$(database)/documents/users/$(request.resource.data.toHostId)).data.role == 'host')
         && (!request.resource.data.keys().hasAny(['priceAed'])
@@ -111,7 +135,7 @@ service cloud.firestore {
     match /storage/{id} {
       allow read: if signedIn();
       allow create: if cleanNew('requested');
-      allow update: if updateOk(['cancelled', 'preparing'], ['ready'], 'hostId', 'requested');
+      allow update: if updateOk(['cancelled', 'preparing'], ['ready'], 'hostId', 'requested') && recordOk();
       allow delete: if signedIn() && isOwner();
     }
     match /tyres/{id} {
@@ -125,6 +149,39 @@ service cloud.firestore {
       allow create: if cleanNew('open');
       allow update: if updateOk(['cancelled'], ['done'], 'helperId', 'open');
       allow delete: if signedIn() && isOwner();
+    }
+
+    // "Back by": where a visitor is driving and when they will be back. Only the visitor and the business that has
+    // their booking can read it: nobody else, signed in or not. The visitor sets the plan and can move the time.
+    // The business can only say "seen it" or "they are back". Once somebody is back, the outing is closed for good.
+    match /outings/{id} {
+      allow read: if signedIn() && (resource.data.userId == me() || resource.data.hostId == me());
+      allow create: if signedIn() && roleIs('visitor') && outingOk()
+        && theirBooking().userId == me() && theirBooking().hostId == request.resource.data.hostId;
+      allow update: if signedIn() && resource.data.back == ''
+        && ((resource.data.userId == me() && changed().hasOnly(['by', 'back', 'backBy']))
+          || (resource.data.hostId == me() && changed().hasOnly(['seen', 'back', 'backBy'])));
+      allow delete: if signedIn() && isOwner();
+    }
+    function outingOk() {
+      return request.resource.data.keys().hasOnly(['id', 'kind', 'bookingId', 'userId', 'hostId', 'to', 'by', 'at', 'seen', 'back', 'backBy'])
+        && request.resource.data.userId == me()
+        && request.resource.data.kind in ['storage', 'tyres']
+        && request.resource.data.to is string && request.resource.data.to.size() <= 80
+        && request.resource.data.seen == '' && request.resource.data.back == '';
+    }
+    function theirBooking() {
+      return get(/databases/$(database)/documents/$(request.resource.data.kind)/$(request.resource.data.bookingId)).data;
+    }
+
+    // A business's public card, for the page behind the QR code on its poster: its name, place, services and prices.
+    // Anyone can open one card by its address, without an account. Nobody can list them, and hasOnly keeps a phone
+    // number out of it.
+    match /cards/{uid} {
+      allow get: if true;
+      allow create, update: if isHost() && me() == uid
+        && request.resource.data.keys().hasOnly(['nameEn', 'nameAr', 'area', 'areaName', 'services', 'prices', 'offer', 'available']);
+      allow delete: if signedIn() && me() == uid;
     }
 
     // Photo check-ins. Only hosts add them. The host who took a photo, or the vehicle's owner, can delete it.

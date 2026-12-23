@@ -10,10 +10,10 @@ import {
   signOut, deleteUser, EmailAuthProvider, reauthenticateWithCredential
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {
-  getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+  getFirestore, collection, doc, getDoc, setDoc, deleteDoc, onSnapshot, query, where, enableNetwork, disableNetwork
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-const COLLECTIONS = ['users', 'storage', 'tyres', 'rescues', 'photos'];
+const COLLECTIONS = ['users', 'storage', 'tyres', 'rescues', 'photos'];   // plus "outings" and "cards", further down
 const RECORDS = ['storage', 'tyres', 'rescues', 'photos'];
 
 export function start(config, hooks) {
@@ -25,6 +25,7 @@ export function start(config, hooks) {
   let pending = 0;           // sign-up or account deletion in progress
 
   COLLECTIONS.forEach((c) => { known[c] = {}; });
+  known.outings = {};
 
   const emailFor = (phone) => String(phone).replace(/\D/g, '') + '@phone.dhafradock.app';
   const clean = (o) => JSON.parse(JSON.stringify(o));   // Firestore refuses undefined values
@@ -45,25 +46,75 @@ export function start(config, hooks) {
     unsubscribers.forEach((u) => u());
     unsubscribers = [];
     COLLECTIONS.forEach((c) => { known[c] = {}; });
+    known.outings = {};
+    cardThere = null;
   }
-  function listen() {
+  function listen(uid) {
     stopListening();
-    COLLECTIONS.forEach((c) => {
-      const unsub = onSnapshot(collection(fs, c), (snap) => {
-        const list = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }));
-        known[c] = {};
-        // keep separate copies: the app edits its own objects, and we compare against these
-        list.forEach((r) => { known[c][r.id] = clean(r); });
-        hooks.onData(c, list, !!(snap.metadata && snap.metadata.fromCache));
-      }, (err) => hooks.onError(codeOf(err)));
-      unsubscribers.push(unsub);
-    });
+    listenOutings(uid);
+    COLLECTIONS.forEach((c) => listenTo(uid, c, 0));
+  }
+  function listenTo(uid, c, tries) {
+    let failed = tries;      // in a row
+    unsubscribers.push(onSnapshot(collection(fs, c), (snap) => {
+      failed = 0;
+      const list = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }));
+      known[c] = {};
+      // keep separate copies: the app edits its own objects, and we compare against these
+      list.forEach((r) => { known[c][r.id] = clean(r); });
+      hooks.onData(c, list, !!(snap.metadata && snap.metadata.fromCache));
+    }, (err) => {            // an error ends a listener for good: say so once, and start a new one a little later
+      if (!failed) hooks.onError(codeOf(err));
+      later(uid, failed, () => listenTo(uid, c, failed + 1));
+    }));
+  }
+  function later(uid, failed, again) {
+    const wait = setTimeout(() => { if (auth.currentUser && auth.currentUser.uid === uid) again(); }, Math.min(60000, 5000 * 2 ** failed));
+    unsubscribers.push(() => clearTimeout(wait));
+  }
+  // "Back by": only the two people in an outing can read it, so a phone asks for its own, as the visitor and as the
+  // business, and passes them on once both answers are in. With older rules there are none, and the app leaves it out.
+  function listenOutings(uid) {
+    const part = { userId: null, hostId: null };
+    const listenFor = (field, tries) => {
+      let failed = tries;
+      unsubscribers.push(onSnapshot(query(collection(fs, 'outings'), where(field, '==', uid)), (snap) => {
+        failed = 0;
+        part[field] = snap.docs.map((d) => Object.assign({}, d.data(), { id: d.id }));
+        if (!part.userId || !part.hostId) return;
+        const list = part.userId.concat(part.hostId);
+        known.outings = {};
+        list.forEach((r) => { known.outings[r.id] = clean(r); });
+        hooks.onData('outings', list, !!(snap.metadata && snap.metadata.fromCache));
+      }, (err) => {
+        if (err && err.code === 'permission-denied') hooks.onOff('outings');
+        else later(uid, failed, () => listenFor(field, failed + 1));
+      }));
+    };
+    Object.keys(part).forEach((field) => listenFor(field, 0));
   }
 
   onAuthStateChanged(auth, (user) => {
-    if (user) listen(); else stopListening();
+    if (user) listen(user.uid); else stopListening();
     hooks.onAuth(user ? user.uid : null);
   });
+
+  // A phone that was locked for a while, or went from Wi-Fi to mobile data, can be left with a connection that looks open
+  // and is dead. It would then show an old screen ("waiting for them to accept") while the other phone has moved on. So
+  // when the page wakes up, hang up and connect again: whatever it missed comes in at once, and saved writes are sent.
+  let asleepAt = 0;
+  let calling = false;
+  function reconnect() {
+    if (!auth.currentUser || pending || calling) return;
+    calling = true;
+    disableNetwork(fs).then(() => enableNetwork(fs)).catch(() => enableNetwork(fs)).catch(() => {}).then(() => { calling = false; });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) asleepAt = Date.now();
+    else if (asleepAt && Date.now() - asleepAt > 5000) reconnect();
+  });
+  window.addEventListener('online', reconnect);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) reconnect(); });
 
   // Send only what changed since the last version seen, merged into the stored record.
   function changes(c, record) {
@@ -100,6 +151,31 @@ export function start(config, hooks) {
       if (w) writes.push(w);
     }
     Promise.all(writes).catch((e) => hooks.onError(codeOf(e)));
+  }
+
+  // One record, and whether it really arrived: "sent" in the app has to be true.
+  async function writeOne(c, record) {
+    try { await write(c, record); return true; } catch (e) { return false; }
+  }
+  function remove(c, id) { deleteDoc(doc(fs, c, id)).catch(() => {}); }
+
+  // A business's public card, for the page behind the QR code on its poster. Anyone can read one card by its address,
+  // without an account; nobody can list them, and there is no phone number in it (firebase/firestore.rules).
+  let cardThere = null;      // what the database has, as text, once it has been read
+  let cardQueue = Promise.resolve();
+  const inOrder = (v) => (Array.isArray(v) ? v.map(inOrder) : v && typeof v === 'object'
+    ? Object.keys(v).sort().reduce((o, k) => { o[k] = inOrder(v[k]); return o; }, {}) : v);
+  async function readCard(id) {
+    try { const s = await getDoc(doc(fs, 'cards', id)); return s.exists() ? s.data() : null; } catch (e) { return null; }
+  }
+  function syncCard(id, card) {
+    const text = JSON.stringify(inOrder(clean(card)));
+    cardQueue = cardQueue.then(async () => {
+      if (cardThere === null) { const now = await readCard(id); cardThere = now ? JSON.stringify(inOrder(now)) : ''; }
+      if (cardThere === text) return;
+      await setDoc(doc(fs, 'cards', id), clean(card));
+      cardThere = text;
+    }).catch(() => {});      // without the newest rules there is no card, and the page asks people to make an account
   }
 
   async function signUp(phone, pass, profile) {
@@ -152,6 +228,8 @@ export function start(config, hooks) {
       try {
         await Promise.all(photos.map((p) => deleteDoc(doc(fs, 'photos', p.id))));
         await Promise.all(['storage', 'tyres', 'rescues'].flatMap((c) => mine(c).map((r) => deleteDoc(doc(fs, c, r.id)))));
+        await Promise.all(mine('outings').map((r) => deleteDoc(doc(fs, 'outings', r.id)).catch(() => {})));
+        await deleteDoc(doc(fs, 'cards', uid)).catch(() => {});
         await deleteDoc(doc(fs, 'users', uid));
         await deleteUser(user);
       } catch (e) {
@@ -162,5 +240,5 @@ export function start(config, hooks) {
     }
   }
 
-  return { signUp, logIn, logOut, push, deleteAccount, busy: () => pending > 0 };
+  return { signUp, logIn, logOut, push, write: writeOne, remove, readCard, syncCard, deleteAccount, busy: () => pending > 0 };
 }

@@ -12,7 +12,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 |---|---|
 | ⚖️ **For judges** | [JUDGES.md](JUDGES.md): how it works, how to run it, what is new and what is real, on one page |
 | 📱📱 **See both sides at once** | **https://robinheera.github.io/dhafra-dock/app/two-phones.html**: the customer's phone and the garage's phone on one screen, in English, with live alerts between them. One tap turns either into Arabic. Nothing to sign up for |
-| 🆕 **The newest version in one minute** | [Watch it](https://robinheera.github.io/dhafra-dock/docs/demo-23-december.mp4): the customer and the garage side by side, both in English, from the price list to what happens when someone isn't back from the dunes (23 December, no sound) |
+| 🆕 **The newest version in one minute** | [Watch it](https://robinheera.github.io/dhafra-dock/docs/demo-23-december.mp4): the customer and the garage side by side, both in English, from the price list to what happens when someone isn't back from the dunes |
 | ▶️ **Or use it yourself** | https://robinheera.github.io/dhafra-dock/app/?demo: the demo with your own account, kept in your browser ([the steps](#1-working-mvp-try-it-in-2-minutes)) |
 | 🌐 **Live app** | https://robinheera.github.io/dhafra-dock/app/ (shared mode: accounts and requests go live between phones) |
 | 🎬 **Demo video** | [Watch it on YouTube](https://youtu.be/Xc5QMBtuNgc): the whole app, step by step, with a voice-over and captions (recorded on 18 December, before the [latest improvements](#what-we-improved-since-19-december)) |

@@ -1,5 +1,5 @@
 /* Dhafra Dock: keeps a copy of the app so it opens with a weak signal in the desert. */
-var CACHE = 'dhafra-dock-v16';
+var CACHE = 'dhafra-dock-v17';
 var FILES = ['./', 'index.html', 'two-phones.html', 'app.css', 'app.js', 'i18n.js', 'names.js', 'poster.js', 'scene.js', 'cloud.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'fonts/changa-latin.woff2', 'fonts/changa-arabic.woff2', 'fonts/rubik-latin.woff2', 'fonts/rubik-arabic.woff2'];
 // Firebase's own files: each version has its own address and never changes. Same version as in cloud.js.

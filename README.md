@@ -39,7 +39,7 @@ Built for the **Tatweer Hackathon, Edition 2, Track 2: Community**.
 
 ## What we improved since 19 December
 
-Finished on 23 December, after we read our own app the way a visitor and a garage owner would.
+Finished on 24 December, after we read our own app the way a visitor and a garage owner would.
 
 **The five that matter most**
 
@@ -83,9 +83,11 @@ Finished on 23 December, after we read our own app the way a visitor and a garag
 
 **Under the hood**
 
-- **Stricter database rules.** Only the owner can change where their vehicle goes. Only the garage that has it can write its condition, and not after the owner has answered.
+- **Stricter database rules.** Only the owner can change where their vehicle goes. Only the garage that has it can write its condition, and not after the owner has answered. Nobody can change what was booked once the price is agreed, and a garage can't touch another garage's jobs.
+- **"Sent" means sent.** With no signal, a request says *Not sent yet*, and goes by itself as soon as there is one. If it's a call for help, the app shows right away who to call or text.
+- **Two helpers, one job.** When two of them take the same call at the same moment, one gets it, and the other is told that somebody was faster.
 - **A phone that was asleep catches up.** When a phone wakes up or changes network, the app hangs up and connects again, so both sides always say the same.
-- **Fixed:** a weak signal at the start could sign you out, opening the page again on a booking form could leave it on "Loading", and sharing a location could fail without saying why.
+- **Fixed:** a weak signal at the start could sign you out, opening the page again on a booking form could leave it on "Loading", and sharing a location could fail without saying why. An offer changed to "until I turn it off" kept its old end date, and on small phones a long status could cut a title in the middle of a word.
 - **News comes from the top,** like any message on a phone, so it never covers the button you need next. On a small phone the pictures give way to the buttons.
 - **Easier to read:** every screen checked at seven widths, in both languages, for cut-off text, small buttons, weak contrast and screen readers.
 - **Clearer terms in the live app,** with where the data is kept and who can see what.
@@ -144,7 +146,7 @@ At Milestone 3 on 15 December, two outside testers had tried a full tyre booking
 
 | Claim | Evidence | Status |
 |---|---|---|
-| The app works end to end: storage with a condition record, Get it ready (by taxi to the desert, or at either train station), tyre points, recovery, accept and decline, the busy switch, reviews, points, English and Arabic | The two links above; our [automated test](tests/last_run.txt) of every main flow, both links and the no-internet screen (84 of 84 checks passed, 0 errors, 23 December); the [demo video](https://youtu.be/Xc5QMBtuNgc) | ✅ Proven |
+| The app works end to end: storage with a condition record, Get it ready (by taxi to the desert, or at either train station), tyre points, recovery, accept and decline, the busy switch, reviews, points, English and Arabic | The two links above; our [automated test](tests/last_run.txt) of every main flow, both links and the no-internet screen (84 of 84 checks passed, 0 errors, 24 December); the [demo video](https://youtu.be/Xc5QMBtuNgc) | ✅ Proven |
 | Real people can use it without help | Two people outside our team, a tyre shop worker and a 4x4 owner from Al Ain, booked and did a tyre job on their own phones, both without help ([their answers](proof/testers/README.md), [video](https://www.youtube.com/watch?v=UH3eGjff3qE)) | ✅ Proven, small test |
 | Prices are clear before booking | Both testers said yes; every form shows each business's price before booking | ✅ Proven |
 | We change it for its users | Both testers' requests were built within a day: the *Taking new requests* switch, and a shared GPS location for off-road places ([what we changed](proof/testers/README.md#what-we-learned)) | ✅ Proven |
@@ -274,6 +276,7 @@ The app's own record of their booking is in [`proof/dhafra_dock_activity.csv`](p
 | More than a few hundred active users | Each phone loads only its own area's requests instead of everything, so it stays inside the free plan |
 | More businesses join | Check phone numbers by SMS, and show a business's phone number only after a booking |
 | Costs appear | Firebase's pay-as-you-go plan, covered by a small monthly fee for busy businesses or a local sponsor. Visitors always use it free |
+| Businesses ask for it | Online payment through a licensed payment company. Until then visitors pay the business directly, and that stays possible |
 | Trains change after the festival | Nothing: the app stores no timetable. The visitor types the time on their ticket, and a new station is one line in the settings |
 | Storage for money grows | Work with licensed garages first (see [Limits](#limits)) |
 

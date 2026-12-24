@@ -46,7 +46,7 @@ Payments never go through the app: visitors pay each business directly.
 | The team WhatsApp number | `app/app.js` → `TEAM_WHATSAPP`, digits only, e.g. `9715XXXXXXXX` |
 | The colour of a garage's sign | It comes from the garage's account by itself. The list of colours is `SIGNS` in `app/scene.js` |
 | Any text, in English and Arabic | `app/i18n.js` (change both languages) |
-| After changing any app file | Raise the number in `app/sw.js` (`dhafra-dock-v16` → `v17`) so phones load the new version |
+| After changing any app file | Raise the number in `app/sw.js` (`dhafra-dock-v17` → `v18`) so phones load the new version |
 | After changing `firebase/firestore.rules` | Firebase console → Firestore → Rules → paste the whole file → **Publish**. The app keeps working with the older rules, but "Back by" stays hidden, poster pages ask people to sign up first, and the stricter protection starts only after you publish |
 
 Edit a file on GitHub with the pencil icon, then **Commit changes**. GitHub Pages updates the app within a few minutes.

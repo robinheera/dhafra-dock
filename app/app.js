@@ -821,6 +821,9 @@
     var bs = sheetEl.querySelectorAll('button'), first = bs[0], last = bs[bs.length - 1], at = document.activeElement;
     if (e.shiftKey ? at === first || !sheetEl.contains(at) || at.id === 'sh-t' : at === last || !sheetEl.contains(at)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
   });
+  // Shared mode: has the database got this record? 0 yes, 1 on its way, 2 still on this phone because there is no internet
+  function unsent(x) { return CLOUD_ON && cloud && x ? cloud.unsent(x.id) : 0; }
+  function told(key, v) { return t(CLOUD_ON && navigator.onLine === false ? 'ok.notYet' : key, v); }   // a message that says "done", when it can be
   function sendRequest(service, x) {
     x = Object.assign({ id: uid(), userId: db.session, created: now() }, x, cameFrom(service, x));
     db[service === 'storage' ? 'storage' : service === 'tyre' ? 'tyres' : 'rescues'].push(x); save();
@@ -858,7 +861,7 @@
   }
   // lines under a request: the price, the business it was sent to, the voucher, and who was asked first
   function bookingNotes(x, hostView, noPrice) {
-    var out = '';
+    var out = unsent(x) > 1 ? '<p class="small note-line declined">' + icon('clock') + '<span>' + esc(t('ok.notYet')) + '</span></p>' : '';
     if (x.status !== 'cancelled' && !noPrice) {
       out += '<p class="small note-line price-line">' + icon('tag') + '<span>' + esc(priceLine(x)) + '</span></p>';
     }
@@ -1480,7 +1483,7 @@
   function screenEarn() {
     var user = me(), host = user && user.role === 'host';
     var slider = function (id, key, min, max, step, val) {
-      return '<label class="field slide"><span>' + esc(t(key)) + '<output id="' + id + '-v" for="' + id + '"></output></span><input type="range" id="' + id + '" data-earn="1" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
+      return '<label class="field slide"><span>' + esc(t(key)) + '<output id="' + id + '-v" for="' + id + '"></output></span><input type="range" id="' + id + '" aria-label="' + esc(t(key)) + '" data-earn="1" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
     };
     return {
       title: t('en.title'), back: host ? 'profile' : user ? 'home' : 'welcome', after: showEarn,
@@ -1694,9 +1697,7 @@
     if (raw === '' || raw === '0') return { offer: null };
     if (!/^\d{1,2}$/.test(raw) || Number(raw) < 1 || Number(raw) > CONFIG.OFFERS.maxPct) return { error: 'err.offerPct', focus: prefix + '-offer' };
     var forEl = document.getElementById(prefix + '-for'), until = offerEnd(forEl ? forEl.value : 'always', current);
-    var o = { pct: Number(raw) };
-    if (until) o.until = until;
-    return { offer: o };
+    return { offer: { pct: Number(raw), until: until || '' } };   // '' = no end: left out, an earlier end date would stay in the shared database
   }
   function syncPriceGroups() {   // sign-up: show the price boxes for the services ticked
     ['storage', 'tyre', 'rescue'].forEach(function (sv) {
@@ -1915,7 +1916,7 @@
       },
       body: '<div class="hero st-pic" id="st-pic"></div><p class="muted">' + esc(t('st.lead')) + '</p><form data-form="storage" novalidate>' +
         vehicleField('st-vehicle', 'st.vehicle') +
-        '<label class="field"><span>' + esc(t('st.nick')) + '</span><input type="text" id="st-nick" placeholder="' + esc(t('st.nickPh')) + '"' + (PHONE ? ' value="Red buggy"' : '') + '></label>' +
+        '<label class="field"><span>' + esc(t('st.nick')) + '</span><input type="text" id="st-nick" maxlength="40" placeholder="' + esc(t('st.nickPh')) + '"' + (PHONE ? ' value="Red buggy"' : '') + '></label>' +
         '<label class="field"><span>' + esc(t('st.loc')) + '</span><select id="st-loc" data-place="st">' + options(locIds(), locName, at) +
         '<option value="other">' + esc(t('pl.other')) + '</option></select>' +
         '<small class="hint loc-dir" id="st-loc-dir">' + dirLink(locById(at)) + '<span>' + esc(t('st.locHint')) + '</span></small></label>' +
@@ -1965,6 +1966,7 @@
     if (plan === 'other' && !days) return { error: 'err.days', focus: 'st-days' };
     var start = document.getElementById('st-start').value, where = document.getElementById('st-loc').value;
     if (!start) return { error: 'err.date', focus: 'st-start' };
+    if (start < todayStr()) return { error: 'err.timePast', focus: 'st-start' };   // some phones let you pick a day before today
     var place = where === 'other' ? readVisitorPlace('st') : {};
     if (place.error) return place;
     return withHost('storage', { plan: plan, days: days }, Object.assign({ nickname: document.getElementById('st-nick').value.trim(), location: where,
@@ -2158,6 +2160,7 @@
     var veh = readVehicle('ty-vehicle'), when = document.getElementById('ty-when').value;
     if (veh.error) return veh;
     if (!when) return { error: 'err.date', focus: 'ty-when' };
+    if (new Date(when).getTime() < nowMs() - 12 * 3600e3) return { error: 'err.timePast', focus: 'ty-when' };
     var service = document.querySelector('input[name=tyreSvc]:checked').value, point = document.querySelector('input[name=point]:checked').value;
     var place = point === 'other' ? readVisitorPlace('ty') : {};
     if (place.error) return place;
@@ -2182,10 +2185,10 @@
           return '<label class="option"><input type="radio" name="rsKind" id="rsk-' + k + '" value="' + k + '"' + (i === 0 ? ' checked' : '') + '>' + picBox(PIC.pic(k)) +
             '<div><b>' + esc(t('rs.' + k)) + '</b><small>' + esc(t('rs.' + k + 'D')) + (from ? ' · ' + esc(from) : '') + '</small></div></label>';
         }).join('') + '</div>' +
-        '<label class="field"><span>' + esc(t('rs.landmark')) + '</span><input type="text" id="rs-landmark" placeholder="' + esc(t('rs.landmarkPh')) + '"></label>' +
+        '<label class="field"><span>' + esc(t('rs.landmark')) + '</span><input type="text" id="rs-landmark" maxlength="80" placeholder="' + esc(t('rs.landmarkPh')) + '"></label>' +
         vehicleField('rs-vehicle', 'rs.vehicle', '4x4') +
         '<label class="field"><span>' + esc(t('rs.people')) + '</span><input type="number" id="rs-people" min="1" max="20" value="2" inputmode="numeric"></label>' +
-        '<label class="field"><span>' + esc(t('rs.notes')) + '</span><textarea id="rs-notes" rows="3"></textarea></label>' +
+        '<label class="field"><span>' + esc(t('rs.notes')) + '</span><textarea id="rs-notes" rows="3" maxlength="300"></textarea></label>' +
         '<div class="notice amber">' + icon('sun') + '<span>' + esc(t('rs.stay')) + '</span></div>' +
         priceBox('rescue') +
         '<p class="small muted">' + esc(t('pay.direct')) + '</p>' +
@@ -2265,13 +2268,13 @@
     var list = kind === 'tyre' ? db.tyres : kind === 'rescue' ? db.rescues : db.storage;
     var x = list.find(function (r) { return r.id === id; });
     if (!x) return screenHome(me());
-    var text = summaryText(kind, x, me());
+    var text = summaryText(kind, x, me()), wait = unsent(x), head = t(wait > 1 ? 'ok.notSent' : wait ? 'ok.sending' : 'ok.title');
     var wa = CONFIG.TEAM_WHATSAPP.replace(/\D/g, ''), host = waitingOn(kind, x), hostWa = waToHost(kind, x);
     var hostSms = kind === 'rescue' && host ? smsUrl(host.phone, text) : '';   // a text message often gets through when the internet doesn't
     return {
-      title: t('ok.title'), back: 'home', open: kind === 'storage' || kind === 'ready',
-      body: '<div class="done-screen">' + (kind === 'storage' || kind === 'ready' ? '<div class="hero low">' + sceneOf(x, 160) + '</div>' : '') + '<div class="tick">' + icon('check') + '</div><h2>' + esc(t('ok.title')) + '</h2><p class="muted">' + esc(t('ok.saved')) + '</p></div>' +
-        '<div class="summary">' + esc(text) + '</div>' +
+      title: head, back: 'home', open: kind === 'storage' || kind === 'ready',
+      body: '<div class="done-screen">' + (kind === 'storage' || kind === 'ready' ? '<div class="hero low">' + sceneOf(x, 160) + '</div>' : '') + '<div class="tick' + (wait ? ' wait' : '') + '">' + icon(wait ? 'clock' : 'check') + '</div><h2>' + esc(head) + '</h2><p class="muted" role="status">' + esc(t(wait > 1 ? 'ok.noNet' : wait ? 'ok.wait' : 'ok.saved')) + '</p></div>' +
+        (wait > 1 && kind === 'rescue' ? callNow(x, text) : '') + '<div class="summary">' + esc(text) + '</div>' +
         (hostWa ? '<a class="btn block green" target="_blank" rel="noopener" href="' + esc(hostWa) + '">' + icon('send') + esc(t('ok.waHost', { n: nameOf(host) })) + '</a>' +
           '<p class="small muted" style="text-align:center;margin:8px 0 14px">' + esc(t('ok.waHostHint')) + '</p>' : '') +
         (wa ? '<a class="btn block green" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(text) + '">' + esc(t('ok.wa')) + '</a><p class="small muted" style="text-align:center;margin-top:8px">' + esc(t('ok.waHint')) + '</p>'
@@ -2528,7 +2531,7 @@
     if (cloud) cloud.write('outings', o).then(function (ok) {
       delete sending[o.id];
       if (ok && then) then();
-      if (!ok) { if (fresh) db.outings = db.outings.filter(function (y) { return y.id !== o.id; }); toast(t('out.fail', { n: outName(o.hostId) }), 8000, '', 'urgent'); }
+      if (!ok) { if (fresh) db.outings = db.outings.filter(function (y) { return y.id !== o.id; }); if (fresh) toast(t('out.fail', { n: outName(o.hostId) }), 8000, '', 'urgent'); else toast(t('err.late'), 6000); }
       refresh();
     });
   }
@@ -2628,6 +2631,16 @@
       (hostView ? '' : goingOut('tyres', x)) + bookingNotes(x, hostView) + (!hostView ? reviewBlock('tyres', x) : '') +
       (actions ? '<div class="btn-row">' + actions + '</div>' : '') + '</div>';
   }
+  // Stuck in the sand, and this phone has no internet: the call for help is still here, so show who to call and text now.
+  // The one they chose comes first, then the nearest
+  function callNow(x, text) {
+    var list = providers('rescue', rescueSpot(x), x.kind || 'pull').sort(function (a, b) { return (b.user.id === x.toHostId ? 1 : 0) - (a.user.id === x.toHostId ? 1 : 0) || byDistance(a, b) || byPrice(a, b); }).slice(0, 4);
+    return '<div class="cond out late"><p class="c-head">' + icon('phone') + '<b>' + esc(t(list.length ? 'ok.callNow' : 'na.none')) + '</b></p>' + list.map(function (h) {
+      var sms = smsUrl(h.user.phone, text);
+      return '<div class="na-row"><span><b>' + esc(firstName(nameOf(h.user)) + ' · ' + hostShort(h.user)) + '</b><small>' + esc(h.dist !== null ? (h.dist < 1 ? t('sp.kmNear') : t('sp.km', { d: Math.round(h.dist) })) : priceText(h.q.price)) + '</small></span>' +
+        '<span class="na-two">' + (sms ? '<a class="btn ghost sm" href="' + esc(sms) + '">' + icon('send') + esc(t('nosig.sms')) + '</a>' : '') + callBtn(h.user.phone) + '</span></div>';
+    }).join('') + '<div class="btn-row"><a class="btn ghost sm" href="tel:999">' + icon('phone') + esc(t('out.call999')) + '</a></div></div>';
+  }
   // five minutes without an answer: don't leave them waiting, show who else to call and ask every helper
   function noAnswer(x) {
     var waited = nowMs() - Date.parse(x.created);
@@ -2661,7 +2674,7 @@
     if (!hostView && helper) meta.push(t('rq.helper', { n: nameOf(helper) }) + (ratingText(helper.id) ? ' ' + ratingText(helper.id) : ''));
     return '<div class="item"><div class="item-head">' + picBox(PIC.pic(x.kind === 'tow' ? 'tow' : 'pull')) + '<div class="grow"><b>' + esc(x.landmark || (spot && spot.near) || t('svc.rescue.t')) + '</b><span class="meta">' + esc(meta.join(' · ')) + '</span></div>' + pill(x.status) + '</div>' +
       (x.notes ? '<p class="small" style="margin:8px 0 0">' + esc(x.notes) + '</p>' : '') +
-      (hostView ? '' : noAnswer(x)) + bookingNotes(x, hostView) +
+      (hostView ? '' : x.status === 'open' && unsent(x) > 1 ? callNow(x, summaryText('rescue', x, me())) : noAnswer(x)) + bookingNotes(x, hostView) +
       (!hostView ? reviewBlock('rescues', x) : '') +
       (actions ? '<div class="btn-row">' + actions + '</div>' : '') + '</div>';
   }
@@ -2926,9 +2939,10 @@
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         var p = { id: uid(), bookingId: bookingId, by: db.session, date: now(), src: c.toDataURL('image/jpeg', 0.6) };
         db.photos.push(p);
-        if (!save()) { db.photos.pop(); toast('Storage full'); return; }
+        if (!save()) { db.photos.pop(); toast(t('err.photoFull'), 6000); return; }
         render();
       };
+      img.onerror = function () { toast(t('err.photo'), 5000); };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
@@ -3082,7 +3096,7 @@
         var wide = { id: uid(), userId: x.userId, lat: x.lat, lon: x.lon, landmark: x.landmark || '', kind: x.kind || 'pull', people: x.people, notes: x.notes || '', vehicle: x.vehicle, status: 'open', created: now() };
         if (x.vehicleOther) wide.vehicleOther = x.vehicleOther;
         if (x.near) wide.near = x.near;
-        db.rescues.push(wide); save(); render(); toast(t('na.sent')); return;
+        db.rescues.push(wide); save(); render(); toast(told('na.sent')); return;
       case 'out-cal':     // the business wants its own phone to ring when the time is up
         x = find(db.outings, id); if (!x) { render(); return; }
         var who = userById(x.userId), cv = { n: outName(x.userId), p: rideName(x.to), t: whenText(x.by), m: who && who.phone && !DEMO ? showPhone(who.phone) : '' };
@@ -3102,7 +3116,7 @@
         x.status = 'ready'; break;
       case 'hand-over':   // the owner has the vehicle: the business finishes the job itself, without waiting for the owner
         x = find(db.storage, id); if (!x || x.hostId !== db.session || x.status !== 'ready' || gone(x)) { render(); return; }
-        x.handedAt = now(); save(); render(); toast(t('hd.toast', { n: outName(x.userId) }), 4000); return;
+        x.handedAt = now(); save(); render(); toast(told('hd.toast', { n: outName(x.userId) }), 4000); return;
       case 'cancel-storage':
         x = find(db.storage, id); if (!x || (x.status !== 'requested' && x.status !== 'accepted')) { render(); return; }
         x.status = 'cancelled'; break;
@@ -3147,6 +3161,7 @@
         ['storage', 'tyres', 'rescues'].forEach(function (k) { db[k] = db[k].filter(function (r) { return r.userId !== uidMe; }); });
         var ids = db.storage.map(function (b) { return b.id; });
         db.photos = db.photos.filter(function (p) { return ids.indexOf(p.bookingId) >= 0; });
+        db.outings = db.outings.filter(function (o) { return o.userId !== uidMe && o.hostId !== uidMe; });
         db.users = db.users.filter(function (u) { return u.id !== uidMe; });
         db.session = null; deleteArmed = false; save(); go('welcome'); return;
       case 'install':
@@ -3241,7 +3256,7 @@
     var keep = typedIn('prices');   // prices typed but not saved yet stay in their boxes
     setPlace(user, pl);
     save(); render(); putBack(keep);
-    toast(t('pl.saved'));
+    toast(told('pl.saved'));
   }
   // the values typed in one profile form, to put back after the screen is redrawn
   function typedIn(form) {
@@ -3265,7 +3280,7 @@
     user.offer = of.offer;
     pricesDirty = false;
     save(); render(); putBack(keep);
-    toast(t('pr.saved'));
+    toast(told('pr.saved'));
   }
   function doNames() {
     var user = me(), names = readNames('pf');
@@ -3353,11 +3368,14 @@
         },
         // the newest database rules aren't published yet: leave "Back by" out instead of showing errors
         onOff: function () { cloudState.noOutings = true; refresh(); },
-        onError: function (code) { toast(t(code === 'setup' ? 'err.setup' : 'err.net')); }
+        // a change has reached the database, or is taking long: the screens that say "sent" follow
+        onSent: function (long) { if (long || route()[0] === 'done') refresh(); },
+        onError: function (code) { toast(t(code === 'setup' ? 'err.setup' : code === 'late' ? 'err.late' : 'err.net'), code === 'late' ? 6000 : 0); }
       });
     }).catch(function () { cloudState.failed = true; render(); });
     // still waiting after a few seconds: show the saved helpers' numbers instead of only "Loading"
     setTimeout(function () { if (waiting()) { cloudState.slow = true; render(); } }, 7000);
+    ['online', 'offline'].forEach(function (e) { window.addEventListener(e, function () { if (me()) refresh(); }); });
   }
   // two phones: hear what the other phone saved, and show it like an update from another phone
   function hearOther() {

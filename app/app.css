@@ -51,7 +51,7 @@ svg { flex: none; }
 .brand-mini img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 2px rgb(255 255 255 / .5); }
 
 /* content */
-main { flex: 1; padding: 16px 16px calc(var(--tab-h) + 28px); }
+main { flex: 1; padding: 16px 16px calc(var(--tab-h) + 28px); overflow-wrap: break-word; }
 main.no-tabs { padding-bottom: 32px; }
 main.plain { padding: 0; }
 h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.25; }
@@ -217,12 +217,12 @@ details.terms summary { cursor: pointer; color: var(--sign); font-weight: 600; }
 
 /* ---------- requests and jobs ---------- */
 .item { background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px; padding: 13px 14px 14px; margin-bottom: 12px; overflow: clip; }
-.item-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: start; align-content: center; }
+.item-head { display: grid; grid-template-columns: auto minmax(92px, 1fr) minmax(min-content, max-content); column-gap: 12px; align-items: start; align-content: center; }
 .item-head .grow { display: contents; }
 .item-head .grow b { grid-area: 1 / 2; align-self: end; }
 .item-head .grow .meta { grid-area: 2 / 2 / 3 / 4; }
 .item-head .o-pic { grid-area: 1 / 1 / 3 / 2; }
-.item-head .pill { grid-area: 1 / 3; }
+.item-head .pill { grid-area: 1 / 3; white-space: normal; line-height: 1.3; justify-self: end; }
 .strip + .item-head { grid-template-columns: minmax(0, 1fr); }
 .strip + .item-head .grow b { grid-area: 1 / 1; }
 .strip + .item-head .grow .meta { grid-area: 2 / 1; }
@@ -339,6 +339,9 @@ main > .cond.out { margin: 14px 0; }
 .na-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid rgb(255 255 255 / .28); }
 .na-row b, .na-row small { display: block; }
 .na-row small { font-size: 13.5px; }
+.na-row:has(.na-two) { flex-wrap: wrap; }
+.na-row > span:first-child { flex: 1 1 128px; min-width: 0; overflow-wrap: break-word; }
+.na-two { display: flex; flex: none; gap: 7px; }
 .cond details.reviews { margin: 10px 0 0; }
 
 /* ---------- choosing a garage: a street of painted signs ---------- */
@@ -475,6 +478,7 @@ input[type=range] { width: 100%; height: 40px; margin: 0; accent-color: var(--ac
 .done-screen .hero { margin-bottom: 16px; }
 .done-screen .tick { width: 64px; height: 64px; border-radius: 20px; background: var(--go); color: #fff; display: grid; place-items: center; margin: 0 auto 10px; box-shadow: 0 0 0 6px #fff; }
 .done-screen .hero + .tick { margin-top: -50px; position: relative; }
+.done-screen .tick.wait { background: var(--sun); color: var(--ink); }
 .done-screen .tick svg { width: 36px; height: 36px; stroke-width: 3.2; }
 .summary { text-align: start; white-space: pre-wrap; background: var(--mist); border-radius: 16px; padding: 14px 16px; font-size: 14.5px; margin: 16px 0; }
 
@@ -535,7 +539,9 @@ input[type=range] { width: 100%; height: 40px; margin: 0; accent-color: var(--ac
 @keyframes sheet-up { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sheet-dim { from { background: transparent; } to { background: rgb(27 23 64 / .6); } }
 
-@media (max-width: 359px) { .topbar h1 { font-size: 18px; } .is-yard .hello h2 { font-size: 17px; } .hello h2 { font-size: 22px; } .is-yard .hello p { font-size: 12px; } }
+@media (max-width: 420px) { .item-head .pill.open, .item-head .pill.onway { max-width: 112px; } }
+@media (max-width: 380px) { .item-head .pill { max-width: 106px; } }
+@media (max-width: 359px) { .item-head { column-gap: 9px; } .item-head .v-icon, .item-head .o-pic { width: 54px; height: 44px; } .item-head .pill { max-width: 92px; font-size: 12px; gap: 5px; padding: 3px 7px; } .topbar h1 { font-size: 18px; } .is-yard .hello h2 { font-size: 17px; } .hello h2 { font-size: 22px; } .is-yard .hello p { font-size: 12px; } }
 /* a short screen (a small phone with the browser's bars, or one half of the two-phones page): the pictures give way to the buttons */
 @media (max-height: 640px) {
   :root { --tab-h: 56px; }

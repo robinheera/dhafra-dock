@@ -20,12 +20,14 @@ service cloud.firestore {
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
     function reviewFields() { return ['rating', 'ratedAt', 'review', 'reviewedAt']; }
-    // set once when a visitor books: the points voucher, the business they chose (toHostId),
-    // the recovery option (kind), where it is (a named place, or one the visitor typed with its
-    // map position), whether they came from a garage's poster (via), and on older requests the host they asked first
+    // set once when a visitor books, and nobody changes it after: the points voucher, the business they chose (toHostId),
+    // the recovery option (kind), where it is (a named place, or one the visitor typed with its map position), whether
+    // they came from a garage's poster (via), on older requests the host they asked first, and what was booked and when
     function bookingFields() {
       return ['pointsUsed', 'voucherAed', 'askHostId', 'askUntil', 'toHostId', 'kind', 'via',
-        'location', 'point', 'placeName', 'placeLat', 'placeLon'];
+        'location', 'point', 'placeName', 'placeLat', 'placeLon',
+        'vehicle', 'vehicleOther', 'nickname', 'plan', 'days', 'start', 'service', 'when',
+        'lat', 'lon', 'near', 'landmark', 'notes', 'people', 'created'];
     }
     // the agreed price: set when the visitor books, or by the host who takes a request sent to everyone
     function priceFields() { return ['priceAed', 'listAed', 'offerPct']; }
@@ -110,14 +112,16 @@ service cloud.firestore {
           && request.resource.data.get('review', '') is string
           && request.resource.data.get('review', '').size() <= 300);
     }
-    // Hosts never write reviews or vouchers, and nobody changes a voucher, the chosen business, the
-    // recovery option or the place after booking.
+    // Hosts never write reviews or vouchers, and nobody changes a voucher, the chosen business or what was
+    // booked after booking.
     function fixedFields() {
       return !changed().hasAny(bookingFields())
         && (isOwner() || !changed().hasAny(reviewFields()));
     }
+    // A business touches only requests that nobody has yet, and its own jobs: never another business's.
+    function theirJob(provider) { return isOwner() || resource.data.get(provider, '') in ['', me()]; }
     function updateOk(visitorMay, finished, provider, firstStatus) {
-      return ownerOrHost() && sameOwner() && fixedFields()
+      return ownerOrHost() && sameOwner() && fixedFields() && theirJob(provider)
         && providerOk(provider) && priceOk(provider) && statusOk(visitorMay, provider, firstStatus)
         && reviewOk(finished, provider)
         && (!changed().hasAny(['declinedAt']) || declineOk(provider, firstStatus));

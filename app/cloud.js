@@ -27,6 +27,21 @@ export function start(config, hooks) {
   COLLECTIONS.forEach((c) => { known[c] = {}; });
   known.outings = {};
 
+  // What this phone has written and the database hasn't confirmed yet, by record. With no signal a change waits here
+  // and goes by itself when there is one again, so the screen has to say "not sent yet" instead of "sent".
+  const SLOW = 4000;
+  const waiting = {};        // record id -> { n: how many changes, long: true once it has taken a few seconds }
+  function follow(id, written) {
+    const w = waiting[id] = waiting[id] || { n: 0, long: false };
+    w.n += 1;
+    const end = () => { w.n -= 1; if (!w.n && waiting[id] === w) { delete waiting[id]; hooks.onSent(w.long); } };
+    written.then(end, end);
+    setTimeout(() => { if (waiting[id] === w && !w.long) { w.long = true; hooks.onSent(true); } }, SLOW);
+    return written;
+  }
+  // 0: the database has it. 1: on its way. 2: still on this phone, because there is no internet
+  function unsent(id) { const w = waiting[id]; return !w ? 0 : w.long || navigator.onLine === false ? 2 : 1; }
+
   const emailFor = (phone) => String(phone).replace(/\D/g, '') + '@phone.dhafradock.app';
   const clean = (o) => JSON.parse(JSON.stringify(o));   // Firestore refuses undefined values
 
@@ -131,7 +146,7 @@ export function start(config, hooks) {
     const data = changes(c, record);
     if (!data) return null;
     known[c][record.id] = Object.assign({}, known[c][record.id] || {}, clean(record));
-    return setDoc(doc(fs, c, record.id), data, { merge: true });
+    return follow(record.id, setDoc(doc(fs, c, record.id), data, { merge: true }));
   }
 
   function push(db) {
@@ -150,7 +165,8 @@ export function start(config, hooks) {
       const w = write('users', profile);
       if (w) writes.push(w);
     }
-    Promise.all(writes).catch((e) => hooks.onError(codeOf(e)));
+    // refused by the rules: usually somebody else was faster, for example two helpers who took a call at the same moment
+    Promise.all(writes).catch((e) => hooks.onError(e && e.code === 'permission-denied' ? 'late' : codeOf(e)));
   }
 
   // One record, and whether it really arrived: "sent" in the app has to be true.
@@ -240,5 +256,5 @@ export function start(config, hooks) {
     }
   }
 
-  return { signUp, logIn, logOut, push, write: writeOne, remove, readCard, syncCard, deleteAccount, busy: () => pending > 0 };
+  return { signUp, logIn, logOut, push, unsent, write: writeOne, remove, readCard, syncCard, deleteAccount, busy: () => pending > 0 };
 }
